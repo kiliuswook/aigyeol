@@ -4,9 +4,9 @@
 
 | 광고 | 언제 | 코드 |
 |---|---|---|
-| 보상형 | 검사를 시작할 때 1번(첫 검사, 다른 양육자, 다시 검사하기 모두). 끝까지 보면 검사가 열리고, 중간에 닫으면 열리지 않는다. 보여 줄 광고가 없으면(인터넷 끊김, 재고 없음, 광고 미지원) 검사를 막지 않고 그냥 연다. | `lib/ui/pay.dart` → `ads.showRewarded()` |
+| 보상형 | 검사를 시작할 때 1번(첫 검사, 다른 양육자, 다시 검사하기 모두). 첫 검사는 아이 등록 2/2 의 '광고 보고 무료로 검사 시작'에서 바로(2026-11-28 따로 있던 무료 검사 화면을 합침), 다른 양육자·다시 검사는 검사 시작 화면에서. 끝까지 보면 검사가 열리고, 중간에 닫으면 열리지 않는다. 보여 줄 광고가 없으면(인터넷 끊김, 재고 없음, 광고 미지원) 검사를 막지 않고 그냥 연다. | `lib/ui/pay.dart` `adThenTest()` → `ads.showRewarded()` |
 | 배너 | 아래 메뉴(홈·기질·성격·성장 발달·오늘·더보기) 바로 위, 적응형 앵커 배너 | `BannerBox` (`lib/main.dart` Shell) |
-| 앱 오프닝 | 페이지가 바뀔 때(화면 이동, 아래 메뉴 이동). 마지막 전면 광고(앱 오프닝·보상형)에서 3분이 지났을 때만. 앱을 켠 뒤 첫 3분은 나오지 않는다. 팝업창은 페이지로 치지 않는다. | `AdRouteObserver`, `ads.onPageChange` |
+| 앱 오프닝 | 2026-11-28 바꿈: 앱이 뒤로 갔다가(10초 이상) 다시 앞으로 올 때만. 마지막 전면 광고(앱 오프닝·보상형)에서 3분이 지났을 때만, 앱을 켠 뒤 첫 3분은 나오지 않는다. 검사 화면이 열려 있는 동안(`ads.hold`)과 결과 공개 뒤 2분(`ads.quietFor`)은 나오지 않는다. 전에는 화면·아래 메뉴를 옮길 때마다 띄웠는데, 검사 끝→결과 사이에도 끼어들 수 있고 구글의 앱 오프닝 광고 안내(앱을 열거나 돌아올 때)와 어긋나 바꿨다. | `main.dart` `AppLifecycleListener(onHide/onResume)` → `ads.onResume()` → `ads.onPageChange()` |
 
 - 광고 ID: `app/lib/ads.dart` 의 `AdIds` 한곳. 디버그 빌드(`flutter run`)는 구글 테스트 광고 ID, 릴리스 빌드만 실제 ID.
 - 앱 ID: 안드로이드 `android/app/src/main/AndroidManifest.xml`, iOS `ios/Runner/Info.plist`(`GADApplicationIdentifier`, `SKAdNetworkItems`).

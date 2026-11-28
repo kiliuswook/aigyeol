@@ -52,7 +52,8 @@ Future<void> main() async {
   unawaited(notify.reschedule());
   // 미션은 매일 오전 9시에 바뀐다: 켜 둔 동안 9시가 지나면, 그리고 앱을 다시 열 때마다 새 미션으로
   daily.startClock();
-  AppLifecycleListener(onResume: () {
+  AppLifecycleListener(onHide: ads.onBackground, onResume: () {
+    ads.onResume();
     unawaited(fam.pull());
     daily.refresh();
     daily.startClock();
@@ -66,8 +67,6 @@ Future<void> main() async {
   }
   introDone.addListener(askOnce);
   askOnce();
-  // 아래 메뉴를 옮기는 것도 페이지 전환으로 센다
-  tab.addListener(ads.onPageChange);
   // 스토어 새 버전 확인(안드로이드는 뒤에서 받아 두기, iOS 는 업데이트 창): 인트로가 끝난 뒤 한 번
   void checkUpdate() {
     if (introDone.value) unawaited(Future.delayed(const Duration(seconds: 3), upgrade.check));
@@ -95,7 +94,6 @@ class App extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         navigatorKey: navKey,
         scaffoldMessengerKey: messengerKey,
-        navigatorObservers: [AdRouteObserver()],
         // 날짜·시각 고르기 창도 앱 언어로
         locale: localeOf(l),
         supportedLocales: [for (final c in kLangs.keys) localeOf(c)],

@@ -68,9 +68,10 @@ Map<String, Widget> sibTab(BuildContext context, void Function(String) open, Hub
   Widget axRow(({Ax a, String key, String la, String lb, SibAx t}) x) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(children: [
-          SizedBox(width: 66, child: Text('${x.a.hi}·${x.a.lo}', style: const TextStyle(fontSize: 13, color: kMuted))),
+          // 긴 언어에서 낱말이 두 줄로 쪼개지지 않게 칸에 맞춰 줄인다(2026-11-28)
+          SizedBox(width: 66, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text('${x.a.hi}·${x.a.lo}', maxLines: 1, style: const TextStyle(fontSize: 13, color: kMuted)))),
           Expanded(child: Text(poleName(x.la), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: x.a.color))),
-          SizedBox(width: 40, child: Text(x.key == 'mix' ? tr('다름') : tr('같음'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: x.key == 'mix' ? kColors['c1'] : kColors['c2']))),
+          SizedBox(width: 48, child: FittedBox(fit: BoxFit.scaleDown, child: Text(x.key == 'mix' ? tr('다름') : tr('같음'), maxLines: 1, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: x.key == 'mix' ? kColors['c1'] : kColors['c2'])))),
           Expanded(child: Text(poleName(x.lb), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: x.a.color))),
         ]),
       );

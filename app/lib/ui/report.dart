@@ -56,21 +56,22 @@ class _ReportViewState extends State<ReportView> {
       );
     }
     final r = score(cur.ans);
+    // 탭은 같은 폭으로 한 줄에 다 들어간다(360폭·긴 언어에서 넘치지 않게, 2026-11-28). 글자는 칸에 맞춰 줄어든다
     Widget tabBtn(String id, String t) => Expanded(
-        flex: _twoLine(t).split('\n').map((x) => x.length).reduce(max) + 2,
         child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => setState(() => rtab = id),
             child: NineBox(rtab == id ? nChipOn : nChip,
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
                 child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(_twoLine(t), maxLines: 2, textAlign: TextAlign.center, style: disp(_twoLine(t) == t ? 17 : 15, color: rtab == id ? kOnAccent : kMuted).copyWith(height: 1.1)))))));
     return Frame(
       top: col(gap: 8, [
         switcher(),
         Row(children: [
-          tabBtn('temp', tr('기질')), const SizedBox(width: 6), tabBtn('grow', tr('자라는 힘')),
-          const SizedBox(width: 6), tabBtn('cg', tr('양육자 비교')), const SizedBox(width: 6), tabBtn('chg', tr('달라진 점')),
+          tabBtn('temp', tr('기질')), const SizedBox(width: 4), tabBtn('grow', tr('자라는 힘')),
+          const SizedBox(width: 4), tabBtn('cg', tr('양육자 비교')), const SizedBox(width: 4), tabBtn('chg', tr('달라진 점')),
           // 아이가 둘 이상이면 형제 궁합
-          if (store.kids.length > 1 && store.demo == null) ...[const SizedBox(width: 6), tabBtn('sib', tr('형제'))],
+          if (store.kids.length > 1 && store.demo == null) ...[const SizedBox(width: 4), tabBtn('sib', tr('형제'))],
         ]),
       ]),
       // 탭·아이·양육자가 바뀌면 요약 화면부터
@@ -81,23 +82,40 @@ class _ReportViewState extends State<ReportView> {
   }
 
   /// 요약 한 장 + 줄마다 '자세히 보기'. pages[0] 이 요약, 나머지는 제목 줄로 들어간다.
+  /// 줄이 넷 이상이면 앞의 두 줄만 강조하고 나머지는 연한 '자세히 보기'(2026-11-28)
   Map<String, Widget> hub(void Function(String) open, List<String> titles, List<Widget> pages) => {
         'root': col([
           pages[0],
-          for (var i = 1; i < pages.length; i++) Row(children: [Expanded(child: Text(titles[i], style: disp(19))), MoreBtn(() => open('p$i'))]),
+          for (var i = 1; i < pages.length; i++) Row(children: [Expanded(child: Text(titles[i], style: disp(19))), MoreBtn(() => open('p$i'), light: pages.length > 4 && i > 2)]),
         ], gap: 8),
         for (var i = 1; i < pages.length; i++) 'p$i': pages[i],
       };
 
-  /// 지금 아이(홈에서 고름)와 양육자 고르기: 한 줄, 옆으로 밀어 보기
+  /// 지금 아이(홈에서 고름)와 양육자 고르기. 2026-11-28: 양육자 칩을 하나로 묶어 360폭에서도 넘치지 않게 했다.
+  /// 양육자 칩을 누르면 가운데 팝업에서 다른 양육자를 고르거나 답하는 사람을 추가한다.
   Widget switcher() {
     final kid = store.kid, ks = store.kids, all = kid.cgs;
+    String lab(MapEntry<String, Rec> e) => '${cg(e.key)} · ${fullDone(e.value.ans) ? score(e.value.ans).code : '${answered(e.value.ans)}/${C.items.length}'}';
+    final cur = all.where((e) => e.key == kid.who).firstOrNull;
     return chipRow([
       // 아이는 홈에서 고른다. 아이가 둘 이상이면 이름 칩을 누르면 홈으로
       if (ks.length > 1 && store.demo == null) ChipBtn('${store.nm} ▸', onTap: () => tab.value = 0),
-      for (final e in all)
-        ChipBtn('${cg(e.key)} · ${fullDone(e.value.ans) ? score(e.value.ans).code : '${answered(e.value.ans)}/${C.items.length}'}', on: e.key == kid.who, onTap: () => store.setWho(e.key)),
-      if (store.demo == null) ChipBtn(tr('+ 추가'), onTap: () => addWho(context, invite: () => inviteCg(context))),
+      if (cur != null)
+        ChipBtn('${lab(cur)}  ▾', on: true, onTap: () => popup(context, title: tr('누구의 답을 볼까요?'), (c, set) => [
+              chips([
+                for (final e in all)
+                  ChipBtn(lab(e), on: e.key == kid.who, onTap: () {
+                    store.setWho(e.key);
+                    Navigator.of(c).pop();
+                  }),
+              ]),
+              if (store.demo == null)
+                Btn(tr('+ 답하는 사람 추가'), () {
+                  Navigator.of(c).pop();
+                  addWho(context, invite: () => inviteCg(context));
+                }, kind: BtnKind.ghost),
+            ])),
+      if (all.length < 2 && store.demo == null) ChipBtn(tr('+ 추가'), onTap: () => addWho(context, invite: () => inviteCg(context))),
     ]);
   }
 
@@ -121,8 +139,9 @@ class _ReportViewState extends State<ReportView> {
       // 요약: 유형과 네 축. 축마다 자세히 보기
       'root': col([
         Row(children: [
-          mascot(r.code, size: 92),
-          const SizedBox(width: 12),
+          // 홈·결과 공개와 같은 '글자 안기' 그림(2026-11-28)
+          hugImg(r.code, size: 120),
+          const SizedBox(width: 8),
           Expanded(
               child: col([
             eyebrow(tr('정밀검사 결과 · {0}', [cur.date])),
@@ -326,10 +345,11 @@ class _ReportViewState extends State<ReportView> {
         for (var i = 0; i < r.gr.length; i++)
           col([
             Row(children: [
-              Flexible(child: Text(r.gr[i].g.n, maxLines: 1, overflow: TextOverflow.ellipsis, style: disp(19))),
+              // 이름은 줄이지 않고(360폭 '스스...' 잘림 고침, 2026-11-28) 옆의 단계 글자가 줄어든다
+              Text(r.gr[i].g.n, maxLines: 1, softWrap: false, style: disp(19)),
               if (r.gr[i].sc != null) avgBtn(r.gr[i].g.id, r.gr[i].g.n, r.gr[i].sc!, 'g'),
               const SizedBox(width: 4),
-              Expanded(child: Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], style: smallMuted)),
+              Expanded(child: Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted)),
               MoreBtn(() => open('g$i')),
             ]),
             if (r.gr[i].sc != null)

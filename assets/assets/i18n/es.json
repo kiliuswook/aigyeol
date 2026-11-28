@@ -98,7 +98,7 @@
  "샘플": "Ejemplo",
  "예시 아이 콩이의 리포트예요.": "Este es el informe de Kongi, un peque de ejemplo.",
  "샘플 닫고 내 아이 검사하기": "Cerrar ejemplo y evaluar a mi peque",
- "리포트 보기": "Ver informe",
+ "리포트 보기": "Ver el informe",
  "검사 이어서 하기 ({0}/{1})": "Seguir la prueba ({0}/{1})",
  "광고 보고 무료로 검사 시작": "Mira un anuncio y empieza gratis",
  "{0}의 결과가 준비됐어요": "Los resultados de {0} están listos",
@@ -732,5 +732,16 @@
  "원더휠의 다른 앱": "Más apps de WonderWheel",
  "냠냠 미로": "NyamNyam Maze",
  "한글·수학·영어를 배우는 미로 놀이": "Aprende jugando en laberintos",
- "받기": "Obtener"
+ "받기": "Obtener",
+ "{0}/4 끝났어요": "{0}/4 listo",
+ "약 {0}분 남았어요": "Quedan unos {0} min",
+ "{0}의 결과가 나왔어요": "Ya están los resultados de {0}",
+ "결과 카드 공유": "Compartir tarjeta",
+ "기록 지키기 · 메일로 로그인": "Guarda tus registros · Inicia sesión con email",
+ "**무료** · 광고 1번 보고 66문항 · 약 10분": "**Gratis** · 1 anuncio y 66 preguntas · unos 10 min",
+ "앱 아래쪽 배너와 앱을 다시 열 때 가끔 나오는 광고로 무료 검사를 이어 갑니다.": "El test gratuito se mantiene con un banner abajo y un anuncio ocasional al volver a abrir la app.",
+ "누구의 답을 볼까요?": "¿Qué respuestas quieres ver?",
+ "+ 답하는 사람 추가": "+ Añadir quien responde",
+ "체크 전": "Sin revisar",
+ "오늘 미션 1개": "1 misión hoy"
 }

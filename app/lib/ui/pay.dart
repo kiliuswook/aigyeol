@@ -16,9 +16,23 @@ Widget priceNote() => rich(
 Future<void> priceSheet(BuildContext context) => popup(context, title: tr('이용 안내'), (c, set) => [
       priceNote(),
       muted(tr("결과는 기간 없이 계속 볼 수 있습니다. 엄마, 아빠, 할머니처럼 양육자마다 따로 답하면 리포트의 '양육자 비교'에서 서로 다르게 본 점을 정리해 드립니다.")),
-      muted(tr('앱 아래쪽 배너와 화면을 옮길 때 가끔 나오는 광고로 무료 검사를 이어 갑니다.')),
+      muted(tr('앱 아래쪽 배너와 앱을 다시 열 때 가끔 나오는 광고로 무료 검사를 이어 갑니다.')),
       Btn(tr('확인'), () => Navigator.of(c).pop(), kind: BtnKind.ghost),
     ]);
+
+/// 보상형 광고를 보여 주고 검사를 연다. 광고를 중간에 닫으면 false(안내만 띄움).
+/// 아이 등록 2/2 와 검사 시작 화면이 함께 쓴다(2026-11-28 아이 등록 끝에서 바로 시작).
+Future<bool> adThenTest(BuildContext context, {required bool retest}) async {
+  final r = await ads.showRewarded();
+  if (!context.mounted) return false;
+  if (r == RewardResult.skipped) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('광고를 끝까지 보면 검사가 열려요.'))));
+    return false;
+  }
+  store.buy(retest);
+  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const TestScreen()));
+  return true;
+}
 
 class PayScreen extends StatefulWidget {
   final bool retest;
@@ -33,15 +47,8 @@ class _PayScreenState extends State<PayScreen> {
   Future<void> go() async {
     if (busy) return;
     setState(() => busy = true);
-    final r = await ads.showRewarded();
-    if (!mounted) return;
-    setState(() => busy = false);
-    if (r == RewardResult.skipped) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('광고를 끝까지 보면 검사가 열려요.'))));
-      return;
-    }
-    store.buy(widget.retest);
-    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const TestScreen()));
+    final ok = await adThenTest(context, retest: widget.retest);
+    if (!ok && mounted) setState(() => busy = false);
   }
 
   @override
@@ -61,7 +68,7 @@ class _PayScreenState extends State<PayScreen> {
           body: Fit(
               align: Alignment.center,
               col([
-                Center(child: Image.asset('assets/img/mascot_child.webp', width: 88, height: 88)),
+                Center(child: Image.asset('assets/img/g_free.webp', width: 170, height: 170)),
                 col([eyebrow(tr('{0} · {1} 답함', [nm, cg(who)])), h1(head)], gap: 4),
                 PaperCard([
                   Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [

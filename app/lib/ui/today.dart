@@ -59,7 +59,7 @@ class TodayView extends StatelessWidget {
           top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             // 아이는 홈에서 고른다
             tabTitle(tr('오늘'), right: kidTag(store.nm, many: ks.length > 1, onTap: () => tab.value = 0)),
-            chipRow([for (var i = 0; i < _segs.length; i++) ChipBtn(_segs[i], on: seg == i, onTap: () => todaySeg.value = i)]),
+            chipFill([for (var i = 0; i < _segs.length; i++) (_segs[i], seg == i, () => todaySeg.value = i)]),
           ]),
           body: switch (seg) { 0 => _MissionPane(k), 1 => _PlanPane(k), _ => _CardPane(k) },
         );
@@ -123,6 +123,9 @@ class _MissionPane extends StatelessWidget {
               Expanded(
                   child: Fit(
                       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        // 미션 위 빈자리에 이 아이의 유형 그림(검사 전이면 마스코트), 2026-11-28
+                        Align(alignment: Alignment.centerLeft, child: mascot(kidResult(k)?.code, size: 96)),
+                        const SizedBox(height: 6),
                         Text(m.t, style: disp(25)),
                         const SizedBox(height: 8),
                         Text(m.w, style: smallMuted),
@@ -155,7 +158,8 @@ class _MissionPane extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
               Expanded(child: Text(tr('엄마·아빠 스티커판'), style: disp(19))),
-              Flexible(child: Text(tr('연속 {0}일 · 이번 달 {1}개', [daily.streak(k), daily.stickers(k, from: DateTime(t0.year, t0.month))]), maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted)),
+              // 연속 기록을 크게(2026-11-28)
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(tr('연속 {0}일 · 이번 달 {1}개', [daily.streak(k), daily.stickers(k, from: DateTime(t0.year, t0.month))]), maxLines: 1, style: disp(17, color: kAccentInk)))),
             ]),
             const SizedBox(height: 4),
             Row(children: [
@@ -167,9 +171,9 @@ class _MissionPane extends StatelessWidget {
                   return Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(_wd[i], style: TextStyle(fontSize: 12, fontWeight: isToday ? FontWeight.w700 : FontWeight.w400, color: isToday ? kAccentInk : kMuted)),
                     SizedBox(
-                        width: 36, height: 36,
+                        width: 44, height: 44,
                         child: s?.done ?? false
-                            ? _sticker(s!.st, size: 36)
+                            ? _sticker(s!.st, size: 44)
                             : Padding(padding: const EdgeInsets.all(6), child: Image.asset(isToday ? 'assets/ui/dot_ring_blue.webp' : 'assets/ui/dot_ring.webp', fit: BoxFit.contain))),
                   ]);
                 }()),

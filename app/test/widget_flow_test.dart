@@ -119,16 +119,27 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('아빠'));
       await t.pump();
-      await t.tap(find.text('검사 준비 끝'));
+      // 2026-11-28: 따로 있던 무료 검사 화면을 없애고 아이 등록 2/2 에서 바로 광고 → 검사
+      expect(find.text('검사 준비 끝'), findsNothing);
+      await t.tap(find.textContaining('광고 보고 무료로 검사 시작'));
       await t.pumpAndSettle();
       expect(store.kid.name, '콩이');
       expect(store.kid.who, '아빠');
-      await t.tap(find.textContaining('광고 보고 무료로 검사 시작'));
-      await t.pumpAndSettle();
+      var rests = 0;
       for (var i = 0; i < C.items.length; i++) {
         await t.tap(find.text(C.opt[i % 5]));
         await t.pumpAndSettle();
+        // 1/4 지점마다 쉼표 카드가 잠깐 나온다
+        if (find.textContaining('/4 끝났어요').evaluate().isNotEmpty) rests++;
+        await t.pump(const Duration(milliseconds: 1400));
+        await t.pumpAndSettle();
       }
+      expect(rests, 3);
+      // 다 마치면 결과 공개 화면 → 리포트 보기
+      expect(find.text('리포트 보기'), findsOneWidget);
+      expect(find.text('결과 카드 공유'), findsOneWidget);
+      await t.tap(find.text('리포트 보기'));
+      await t.pumpAndSettle();
       expect(tab.value, 1);
       expect(find.textContaining('정밀검사 결과'), findsOneWidget);
       // 홈의 결과 공유는 더보기로 가지 않고 공유 창을 바로 연다
@@ -261,12 +272,17 @@ void main() {
       await t.pumpAndSettle();
       await walk(t);
     }
-    // 양육자를 바꾸면 그 사람의 결과로 바뀐다
-    await t.tap(find.textContaining('아빠 · ').first);
+    // 양육자를 바꾸면 그 사람의 결과로 바뀐다(2026-11-28: 양육자 칩 하나 → 가운데 팝업에서 고른다)
+    await t.tap(find.textContaining('엄마 · ').first);
+    await t.pumpAndSettle();
+    expect(find.text('누구의 답을 볼까요?'), findsOneWidget);
+    await t.tap(find.textContaining('아빠 · ').last);
     await t.pumpAndSettle();
     expect(store.kid.who, '아빠');
     expect(find.textContaining(store.kid.who == '아빠' ? 'ESTP' : 'ISTJ'), findsWidgets);
-    await t.tap(find.textContaining('엄마 · ').first);
+    await t.tap(find.textContaining('아빠 · ').first);
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('엄마 · ').last);
     await t.pumpAndSettle();
     expect(find.textContaining(store.kid.who == '아빠' ? 'ESTP' : 'ISTJ'), findsWidgets);
     await t.tap(find.byKey(const Key('sample-close')));

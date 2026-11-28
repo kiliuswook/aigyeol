@@ -118,7 +118,7 @@ class _DevScreenState extends State<DevScreen> {
       body: Fit(
           align: Alignment.center,
           col([
-            Center(child: Image.asset('assets/img/mascot_child.webp', width: 84, height: 84)),
+            Center(child: Image.asset('assets/img/g_measure.webp', width: 150, height: 150)),
             col([
               eyebrow([nm, if (kid.ageText.isNotEmpty) ageTx(kid.ageText), if (mo != null && !est) tr('{0}개월', [mo]), sexTx(kid.sex)].where((x) => x.isNotEmpty).join(' · ')),
               h1(tr('{0}, 잘 자라고 있을까요?', [nm])),

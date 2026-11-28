@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import '../content.dart';
 
 const kBg = Color(0xFFFBF5EA), kSurface = Color(0xFFFFFDF8), kSunk = Color(0xFFF5EDE0), kLine = Color(0xFFE2D4BF);
@@ -184,7 +185,11 @@ class Btn extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: dense ? 6 : 18, vertical: 12),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
                 if (icon != null) ...[icon!, const SizedBox(width: 8)],
-                Flexible(child: Text(label, textAlign: TextAlign.center, maxLines: dense ? 1 : null, softWrap: !dense, style: TextStyle(fontSize: dense ? 14 : 16, fontWeight: kind == BtnKind.ghost ? FontWeight.w500 : FontWeight.w700, color: fg))),
+                // 좁은 버튼은 글자를 잘라 내지 않고 칸에 맞춰 줄인다(긴 언어 'Another missio' 잘림 고침, 2026-11-28)
+                Flexible(
+                    child: dense
+                        ? FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: TextStyle(fontSize: 14, fontWeight: kind == BtnKind.ghost ? FontWeight.w500 : FontWeight.w700, color: fg)))
+                        : Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: kind == BtnKind.ghost ? FontWeight.w500 : FontWeight.w700, color: fg))),
               ])),
         ),
       ),
@@ -227,6 +232,26 @@ class ChipBtn extends StatelessWidget {
 }
 
 Widget chips(List<Widget> c) => Wrap(spacing: 8, runSpacing: 8, children: c);
+
+/// 칩을 같은 폭으로 한 줄에 다 놓는다. 글자가 길면 칸에 맞춰 줄어든다(오늘 탭 위 구분처럼 개수가 정해진 줄, 2026-11-28)
+Widget chipFill(List<(String, bool, VoidCallback)> c) => Row(children: [
+      for (var i = 0; i < c.length; i++) ...[
+        if (i > 0) const SizedBox(width: 6),
+        Expanded(
+            child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: c[i].$3,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 42),
+                  child: NineBox(c[i].$2 ? nChipOn : nChip,
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+                      child: Center(
+                          child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(c[i].$1, maxLines: 1, style: TextStyle(fontSize: 14, fontWeight: c[i].$2 ? FontWeight.w700 : FontWeight.w400, color: c[i].$2 ? kOnAccent : kFg))))),
+                ))),
+      ],
+    ]);
 
 /// 칩 한 줄: 넘치면 옆으로 밀어 보기(세로 길이를 늘리지 않음)
 Widget chipRow(List<Widget> c) => SingleChildScrollView(
@@ -394,7 +419,81 @@ class Fit extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
       builder: (c, bc) => SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
-          child: ConstrainedBox(constraints: BoxConstraints(minHeight: bc.maxHeight, minWidth: bc.maxWidth, maxWidth: bc.maxWidth), child: Align(alignment: align, child: child))));
+          child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: bc.maxHeight, minWidth: bc.maxWidth, maxWidth: bc.maxWidth),
+              child: Align(alignment: align, child: _Shrink(maxH: bc.maxHeight, child: child)))));
+}
+
+/// 한 화면 규칙(2026-11-28): 내용이 화면보다 조금 길면(긴 언어·360폭) 스크롤 대신 통째로 줄여 넣는다.
+/// 최대 80% 까지만 줄이고, 그래도 넘치면 바깥 스크롤로 본다(긴 안내문 같은 드문 경우).
+class _Shrink extends SingleChildRenderObjectWidget {
+  final double maxH;
+  const _Shrink({required this.maxH, required super.child});
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderShrink(maxH);
+  @override
+  void updateRenderObject(BuildContext context, _RenderShrink r) => r.maxH = maxH;
+}
+
+class _RenderShrink extends RenderProxyBox {
+  _RenderShrink(this._maxH);
+  double _maxH;
+  double _s = 1;
+  set maxH(double v) {
+    if (v == _maxH) return;
+    _maxH = v;
+    markNeedsLayout();
+  }
+
+  static const minScale = .8;
+
+  @override
+  void performLayout() {
+    final c = child;
+    if (c == null) {
+      size = constraints.smallest;
+      return;
+    }
+    final w = constraints.maxWidth;
+    _s = 1;
+    c.layout(BoxConstraints(maxWidth: w), parentUsesSize: true);
+    if (_maxH.isFinite && _maxH > 0 && c.size.height > _maxH + .5) {
+      _s = (_maxH / c.size.height).clamp(minScale, 1.0);
+      // 줄인 만큼 넓은 폭으로 다시 놓으면 줄바꿈이 줄어 더 잘 들어간다
+      c.layout(BoxConstraints(maxWidth: w / _s), parentUsesSize: true);
+      if (c.size.height * _s > _maxH + .5) {
+        _s = (_maxH / c.size.height).clamp(minScale, 1.0);
+        c.layout(BoxConstraints(maxWidth: w / _s), parentUsesSize: true);
+      }
+    }
+    size = constraints.constrain(Size(c.size.width * _s, c.size.height * _s));
+  }
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) => child == null ? constraints.smallest : constraints.constrain(child!.getDryLayout(BoxConstraints(maxWidth: constraints.maxWidth)));
+
+  Matrix4 get _m => Matrix4.diagonal3Values(_s, _s, 1);
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final c = child;
+    if (c == null) return;
+    if (_s == 1) {
+      context.paintChild(c, offset);
+    } else {
+      context.pushTransform(needsCompositing, offset, _m, (ctx, o) => ctx.paintChild(c, o));
+    }
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    final c = child;
+    if (c == null) return false;
+    return result.addWithPaintTransform(transform: _m, position: position, hitTest: (r, p) => c.hitTest(r, position: p));
+  }
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) => transform.scaleByDouble(_s, _s, 1, 1);
 }
 
 /// 화면 하나: 위 줄(top) · 남는 높이를 채우는 가운데(body) · 아래에 붙는 버튼(foot). 최대 폭 480.
@@ -518,7 +617,9 @@ class ProgressBar extends StatelessWidget {
 class MoreBtn extends StatefulWidget {
   final VoidCallback onTap;
   final String label;
-  const MoreBtn(this.onTap, {super.key, this.label = '자세히 보기'});
+  /// 한 화면에 '자세히 보기'가 여럿일 때 덜 중요한 줄은 연하게(튀는 연출·그림자 없이, 2026-11-28)
+  final bool light;
+  const MoreBtn(this.onTap, {super.key, this.label = '자세히 보기', this.light = false});
   @override
   State<MoreBtn> createState() => _MoreBtnState();
 }
@@ -534,7 +635,7 @@ class _MoreBtnState extends State<MoreBtn> with SingleTickerProviderStateMixin {
       if (st == AnimationStatus.completed) c.reverse();
       if (st == AnimationStatus.dismissed && ++n < 3) c.forward();
     });
-    c.forward();
+    if (!widget.light) c.forward();
   }
 
   @override
@@ -544,7 +645,22 @@ class _MoreBtnState extends State<MoreBtn> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => widget.light
+      ? GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(4, 2, 5, 4),
+            child: NineBox(nChip,
+                padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(tr(widget.label), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: kAccentInk)),
+                  const SizedBox(width: 4),
+                  Image.asset('assets/ui/i_arrow_r.webp', width: 16, height: 16),
+                ])),
+          ),
+        )
+      : GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
         child: AnimatedBuilder(

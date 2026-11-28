@@ -3,8 +3,9 @@ import '../i18n.dart';
 import 'package:flutter/material.dart';
 import '../stats.dart';
 import '../store.dart';
-import 'flow.dart';
 import 'kit.dart';
+import 'links.dart';
+import 'pay.dart';
 
 /// 태어난 해와 달 고르기. 만 나이는 앱이 계산해서 아래에 보여 준다(만 나이를 헷갈리지 않게).
 Widget birthPicker(VoidCallback changed) {
@@ -17,7 +18,7 @@ Widget birthPicker(VoidCallback changed) {
   }
 
   // 고르기 칸: 손그림 입력칸 + 손그림 ▼. 누르면 가운데 팝업에 손그림 선택지 격자가 뜬다(기본 드롭다운 메뉴는 톤이 안 맞아서 쓰지 않음)
-  Widget drop(String hint, String value, List<(String, String)> items, ValueChanged<String> on, {int cols = 2, bool scroll = false}) => Builder(builder: (ctx) {
+  Widget drop(String hint, String value, List<(String, String)> items, ValueChanged<String> on, {int cols = 2, bool scroll = false, String? start, bool Function(String)? dim}) => Builder(builder: (ctx) {
         final label = [for (final (v, t) in items) if (v == value) t].firstOrNull;
         return Semantics(
           button: true,
@@ -33,7 +34,7 @@ Widget birthPicker(VoidCallback changed) {
                           // 칸 높이(가로 폭 ÷ 열 수 ÷ 비율)로 몇 줄이 보일지 정한다. 해는 4줄 반만 보이고 나머지는 스크롤
                           final ratio = cols == 2 ? 2.6 : 1.9, rowH = (box.maxWidth - 8 * (cols - 1)) / cols / ratio + 8;
                           final rows = (items.length / cols).ceil();
-                          final sel = items.indexWhere((e) => e.$1 == value);
+                          final sel = items.indexWhere((e) => e.$1 == (value.isEmpty ? start ?? '' : value));
                           final ctl = scroll ? ScrollController(initialScrollOffset: sel < 0 ? 0 : ((sel ~/ cols) - 1).clamp(0, rows) * rowH) : null;
                           final grid = GridView.count(
                             crossAxisCount: cols,
@@ -52,7 +53,7 @@ Widget birthPicker(VoidCallback changed) {
                                       child: Center(
                                           child: FittedBox(
                                               fit: BoxFit.scaleDown,
-                                              child: Text(t, style: disp(20, color: v == value ? kOnAccent : kFg))))),
+                                              child: Text(t, style: disp(20, color: v == value ? kOnAccent : dim != null && dim(v) ? kMuted.withValues(alpha: .55) : kFg))))),
                                 ),
                             ],
                           );
@@ -78,7 +79,8 @@ Widget birthPicker(VoidCallback changed) {
   final age = ageOf(kid.birth).$2, yrs = int.tryParse(RegExp(r'\d+').firstMatch(ageOf(kid.birth).$1)?.group(0) ?? '');
   return col([
     Row(children: [
-      Expanded(flex: 6, child: drop(tr('태어난 해'), y, [for (var k = now.year; k >= now.year - 9; k--) ('$k', tr('{0}년', [k]))], (v) => set(v, m), scroll: true)),
+      // 검사 대상(만 2~7세)에 맞춰 작년~9년 전만 두고, 처음 열면 4년 전 근처가 보인다. 대상 밖 해는 흐리게(2026-11-28)
+      Expanded(flex: 6, child: drop(tr('태어난 해'), y, [for (var k = now.year - 1; k >= now.year - 9; k--) ('$k', tr('{0}년', [k]))], (v) => set(v, m), scroll: true, start: '${now.year - 4}', dim: (v) => int.parse(v) > now.year - 2 || int.parse(v) < now.year - 8)),
       const SizedBox(width: 10),
       Expanded(flex: 5, child: drop(tr('태어난 달'), m, [for (var k = 1; k <= 12; k++) ('$k', tr('{0}월', [k]))], (v) => set(y, v), cols: 3)),
     ]),
@@ -119,7 +121,7 @@ class _SetupState extends State<SetupScreen> {
   late final String kidId = store.kid.id;
   late final name = TextEditingController(text: store.kid.name);
   int step = 0;
-  bool done = false;
+  bool done = false, busy = false;
 
   void back() {
     if (step > 0) {
@@ -141,7 +143,7 @@ class _SetupState extends State<SetupScreen> {
     final kid = store.kid;
     final pages = [
       col([
-        Center(child: Image.asset('assets/img/mascot_child.webp', width: 72, height: 72)),
+        Center(child: Image.asset('assets/img/mascot_child.webp', width: 120, height: 120)),
         h1(tr('어떤 아이인가요?')),
         muted(tr('이름은 이 휴대폰에만 저장됩니다. 별명이어도 좋아요.')),
         PaperField(name, hint: tr('아이 이름 또는 별명 (예: 콩이)'), onChanged: (v) => store.setInfo(name: v)),
@@ -151,7 +153,7 @@ class _SetupState extends State<SetupScreen> {
         sexPicker(() => setState(() {})),
       ], gap: 8),
       col([
-        Center(child: Image.asset('assets/img/mascot_parent.webp', width: 96, height: 96)),
+        Center(child: Image.asset('assets/img/mascot_parent.webp', width: 130, height: 130)),
         h1(tr('누가 답하나요?')),
         muted(tr('{0}를 가장 가까이에서 보는 사람이 답해 주세요. 다른 양육자는 나중에 따로 검사하고 비교할 수 있어요.', [store.nm])),
         chips([
@@ -162,6 +164,8 @@ class _SetupState extends State<SetupScreen> {
             if (n != null) setState(() => store.setWho(n));
           }),
         ]),
+        // 검사 시작 안내(2026-11-28): 따로 있던 '무료 검사' 화면을 이 자리 한 줄로 합쳤다
+        Note(rich(tr('**무료** · 광고 1번 보고 66문항 · 약 10분'), style: small)),
       ]),
     ];
     return PopScope(
@@ -176,16 +180,23 @@ class _SetupState extends State<SetupScreen> {
             body: AnimatedSwitcher(duration: const Duration(milliseconds: 200), child: Fit(key: ValueKey(step), pages[step])),
             foot: [
               Dots(2, step),
-              Btn(step == 0 ? tr('다음') : tr('검사 준비 끝'), () {
+              Btn(step == 0 ? tr('다음') : busy ? tr('광고를 불러오는 중…') : tr('광고 보고 무료로 검사 시작'), () async {
                 if (step == 0) {
                   FocusScope.of(context).unfocus();
                   setState(() => step = 1);
-                } else {
+                } else if (!busy) {
                   done = true;
-                  Navigator.of(context).pop();
-                  startFull(context);
+                  setState(() => busy = true);
+                  final ok = await adThenTest(context, retest: false);
+                  if (!ok && mounted) setState(() => busy = false);
                 }
               }, kind: BtnKind.dark),
+              if (step == 1)
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  linkBtn(tr('이용 안내'), () => priceSheet(context)),
+                  const SizedBox(width: 16),
+                  linkBtn(tr('개인정보처리방침'), openPrivacy),
+                ]),
             ],
           ),
         ),

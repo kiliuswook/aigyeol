@@ -151,7 +151,33 @@ class Ads {
     _loadRewarded();
   }
 
-  // ---------- 앱 오프닝: 페이지 전환 때 3분에 한 번 ----------
+  // ---------- 앱 오프닝: 앱으로 돌아올 때만, 3분에 한 번 (2026-11-28) ----------
+  // 화면을 옮길 때 띄우던 것을 바꿨다: 구글 안내대로 앱을 다시 열 때만 쓰고, 검사·결과 흐름을 끊지 않는다.
+  DateTime? _bgAt;
+  DateTime _quietUntil = DateTime.fromMillisecondsSinceEpoch(0);
+  int _hold = 0;
+
+  /// 검사 화면처럼 광고로 끊으면 안 되는 화면이 열려 있는 동안 막는다(열 때 hold(true), 닫을 때 hold(false)).
+  void hold(bool on) => _hold = (_hold + (on ? 1 : -1)).clamp(0, 99);
+
+  /// 지금부터 [d] 동안 앱 오프닝 광고를 띄우지 않는다(결과 공개·리포트 첫 화면).
+  void quietFor(Duration d) {
+    final t = DateTime.now().add(d);
+    if (t.isAfter(_quietUntil)) _quietUntil = t;
+  }
+
+  /// 앱이 뒤로 갔을 때(main 의 AppLifecycleListener)
+  void onBackground() {
+    if (!_showing) _bgAt = DateTime.now();
+  }
+
+  /// 앱으로 돌아왔을 때. 잠깐 다른 앱을 보고 온 것(10초 미만)이나 광고를 닫고 돌아온 것은 세지 않는다.
+  void onResume() {
+    final bg = _bgAt;
+    _bgAt = null;
+    if (bg == null || DateTime.now().difference(bg) < const Duration(seconds: 10)) return;
+    Future.delayed(const Duration(milliseconds: 400), onPageChange);
+  }
   bool get _openFresh => _open != null && _openLoadedAt != null && DateTime.now().difference(_openLoadedAt!) < const Duration(hours: 4);
 
   void _loadOpen() {
@@ -176,9 +202,9 @@ class Ads {
     );
   }
 
-  /// 페이지가 바뀔 때마다 부른다. 마지막 전면 광고(앱 오프닝·보상형)에서 3분이 지났을 때만 보여 준다.
+  /// 앱으로 돌아왔을 때 부른다. 마지막 전면 광고(앱 오프닝·보상형)에서 3분이 지났고, 막아 둔 화면이 아닐 때만 보여 준다.
   void onPageChange() {
-    if (!ready.value || _showing) return;
+    if (!ready.value || _showing || _hold > 0 || DateTime.now().isBefore(_quietUntil)) return;
     if (DateTime.now().difference(_lastFull) < kOpenGap) return;
     if (!_openFresh) {
       _loadOpen();
@@ -207,22 +233,6 @@ class Ads {
 enum RewardResult { shown, skipped, none }
 
 final ads = Ads();
-
-/// 화면 이동을 지켜보다가 앱 오프닝 광고를 띄운다. 가운데 팝업창(대화상자)은 페이지 전환으로 치지 않는다.
-class AdRouteObserver extends NavigatorObserver {
-  @override
-  void didPush(Route route, Route? previousRoute) {
-    if (route is PageRoute && previousRoute != null) _later();
-  }
-
-  @override
-  void didPop(Route route, Route? previousRoute) {
-    if (route is PageRoute) _later();
-  }
-
-  // 화면 전환 애니메이션이 끝난 뒤에 띄운다
-  void _later() => Future.delayed(const Duration(milliseconds: 400), ads.onPageChange);
-}
 
 /// 아래 메뉴 위에 붙는 배너. 광고가 없으면 자리를 차지하지 않는다.
 class BannerBox extends StatefulWidget {

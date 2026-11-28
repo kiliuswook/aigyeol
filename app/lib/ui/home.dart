@@ -85,7 +85,8 @@ class HomeView extends StatelessWidget {
   (String, Color?) tempLine(Kid k, int i, {bool big = false}) {
     if (fullDone(k.cur.ans) && k.cur.paid) {
       final r = score(k.cur.ans);
-      if (big) return (tr('{0}가 본 {1} · {2}', [cg(k.who), k.label(i), k.cur.date]), null);
+      // 줄마다 한 가지만(말줄임 없이, 2026-11-28): 누가 언제 답했는지
+      if (big) return (tr('{0} · {1}', [cg(k.who), k.cur.date]), null);
       return ('${r.code} · ${C.nick[r.code]!}', kAccentInk);
     }
     final r = kidResult(k);
@@ -98,7 +99,7 @@ class HomeView extends StatelessWidget {
   String devLine(Kid k) {
     final last = k.devLast, open = k.devOpen;
     if (open != null && open.band == devBand(devMonths(k.birth, k.age).$1 ?? -1)) return tr('체크 중 · {0}/{1}', [open.ans.length, open.items.length]);
-    if (last == null) return tr('아직 체크 전 · 6개 영역 + 키·몸무게');
+    if (last == null) return tr('체크 전');
     final r = devScore(last), good = r.count('fast') + r.count('ok');
     return [tr('6개 중 {0}개 또래만큼', [good]), if (last.h != null) '${last.h}cm'].join(' · ');
   }
@@ -107,7 +108,7 @@ class HomeView extends StatelessWidget {
   String todayLine(Kid k) {
     final up = daily.plansOf(k).where((p) => !p.done && !p.date.isBefore(today0)).toList();
     final rec = daily.peek(k, missionDay);
-    final mission = rec?.done == true ? tr('오늘 미션 완료') : tr('미션: {0}', [daily.mission(k, missionDay).$2.t]);
+    final mission = rec?.done == true ? tr('오늘 미션 완료') : tr('오늘 미션 1개');
     if (up.isEmpty) return mission;
     final p = up.first, dd = p.date.difference(today0).inDays;
     final when = dd == 0 ? tr('오늘') : dd == 1 ? tr('내일') : tr('{0}일 뒤', [dd]);
