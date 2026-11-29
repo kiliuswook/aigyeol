@@ -60,7 +60,7 @@ Map<String, Widget> sibTab(BuildContext context, void Function(String) open, Hub
 
   Widget face(String code, String name) => Expanded(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        mascot(code, size: 72),
+        mascot(code, size: tight(context) ? 56 : 72),
         Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: kFg)),
         Text('$code · ${C.nick[code]}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: kMuted)),
       ]));
@@ -68,10 +68,10 @@ Map<String, Widget> sibTab(BuildContext context, void Function(String) open, Hub
   Widget axRow(({Ax a, String key, String la, String lb, SibAx t}) x) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(children: [
-          // 긴 언어에서 낱말이 두 줄로 쪼개지지 않게 칸에 맞춰 줄인다(2026-11-28)
-          SizedBox(width: 66, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text('${x.a.hi}·${x.a.lo}', maxLines: 1, style: const TextStyle(fontSize: 13, color: kMuted)))),
+          // 축 이름은 양옆 유형 이름과 같은 말이라, 이름이 긴 언어에서는 빼고 자리를 양옆에 준다(2026-11-29)
+          if (isKo) SizedBox(width: 66, child: Text('${x.a.hi}·${x.a.lo}', maxLines: 1, style: const TextStyle(fontSize: 13, color: kMuted))),
           Expanded(child: Text(poleName(x.la), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: x.a.color))),
-          SizedBox(width: 48, child: FittedBox(fit: BoxFit.scaleDown, child: Text(x.key == 'mix' ? tr('다름') : tr('같음'), maxLines: 1, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: x.key == 'mix' ? kColors['c1'] : kColors['c2'])))),
+          SizedBox(width: isKo ? 40 : 64, child: Text(x.key == 'mix' ? tr('다름') : tr('같음'), maxLines: 1, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: x.key == 'mix' ? kColors['c1'] : kColors['c2']))),
           Expanded(child: Text(poleName(x.lb), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: x.a.color))),
         ]),
       );
@@ -97,14 +97,14 @@ Map<String, Widget> sibTab(BuildContext context, void Function(String) open, Hub
       chipRow([for (final o in ready) ChipBtn('$meN × ${_nm(o.k, o.i)}', on: o.k.id == kb.id, onTap: () => sibOther.value = o.k.id)]),
     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       face(ra.code, meN),
-      Padding(padding: const EdgeInsets.only(top: 24), child: Text('×', style: disp(28, color: kMuted))),
+      Padding(padding: EdgeInsets.only(top: tight(context) ? 12 : 24), child: Text('×', style: disp(28, color: kMuted))),
       face(rb.code, bN),
     ]),
     Center(child: Text(lv[0], style: disp(28, color: kAccentInk))),
     Text(lv[1], textAlign: TextAlign.center, style: small),
     NineBox(nSoft, padding: const EdgeInsets.fromLTRB(12, 8, 12, 8), child: Column(mainAxisSize: MainAxisSize.min, children: [for (final x in cmp) axRow(x)])),
     if (_over(me) || _over(kb)) muted(tr('검사는 만 2~7세 기준이에요. 만 8세 이상 아이의 결과는 참고로만 봐 주세요.')),
-  ], gap: 8);
+  ], gap: tight(context) ? 4 : 8);
 
   final pGood = col([
     eyebrow(tr('잘 맞는 점')),

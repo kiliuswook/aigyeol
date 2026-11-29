@@ -86,8 +86,8 @@ class _ReportViewState extends State<ReportView> {
   Map<String, Widget> hub(void Function(String) open, List<String> titles, List<Widget> pages) => {
         'root': col([
           pages[0],
-          for (var i = 1; i < pages.length; i++) Row(children: [Expanded(child: Text(titles[i], style: disp(19))), MoreBtn(() => open('p$i'), light: pages.length > 4 && i > 2)]),
-        ], gap: 8),
+          for (var i = 1; i < pages.length; i++) Row(children: [Expanded(child: Text(titles[i], style: disp(tight(context) ? 17 : 19).copyWith(height: 1.1))), MoreBtn(() => open('p$i'), light: pages.length > 4 && i > 2, slim: tight(context))]),
+        ], gap: tight(context) ? 2 : 8),
         for (var i = 1; i < pages.length; i++) 'p$i': pages[i],
       };
 
@@ -140,7 +140,7 @@ class _ReportViewState extends State<ReportView> {
       'root': col([
         Row(children: [
           // 홈·결과 공개와 같은 '글자 안기' 그림(2026-11-28)
-          hugImg(r.code, size: 120),
+          hugImg(r.code, size: tight(context) ? 84 : 108),
           const SizedBox(width: 8),
           Expanded(
               child: col([
@@ -151,17 +151,27 @@ class _ReportViewState extends State<ReportView> {
         ]),
         Text(tr('{0}{1} {2}', [store.nm, eun(store.nm), oneLine(r)]), style: small),
         for (var i = 0; i < r.ax.length; i++)
-          col([
-            Row(children: [
-              Expanded(
-                  child: Row(children: [
-                Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text('${r.ax[i].a.hi} · ${r.ax[i].a.lo}', maxLines: 1, style: disp(19)))),
+          // 이름(막대와 같은 왼쪽 · 오른쪽 순서, 기운 쪽 진하게)과 막대를 한 묶음으로, 자세히 보기는 그 옆에(2026-11-29 한 화면에 담기)
+          Row(children: [
+            Expanded(
+                child: col([
+              Row(children: [
+                Flexible(
+                    child: Text.rich(
+                        TextSpan(children: [
+                          TextSpan(text: r.ax[i].a.lo, style: TextStyle(color: r.ax[i].sc < 50 ? kFg : kMuted)),
+                          const TextSpan(text: ' · ', style: TextStyle(color: kMuted)),
+                          TextSpan(text: r.ax[i].a.hi, style: TextStyle(color: r.ax[i].sc >= 50 ? kFg : kMuted)),
+                        ]),
+                        maxLines: 2,
+                        style: disp(17).copyWith(height: 1.1))),
                 avgBtn(r.ax[i].a.id, '${r.ax[i].a.hi} · ${r.ax[i].a.lo}', r.ax[i].sc, r.ax[i].a.c, lo: r.ax[i].a.lo, hi: r.ax[i].a.hi),
-              ])),
-              MoreBtn(() => open('ax$i')),
-            ]),
-            axisBar(r.ax[i].a, r.ax[i].sc),
-          ], gap: 4),
+              ]),
+              Track(r.ax[i].sc, r.ax[i].a.c, thin: tight(context), fill: true),
+            ], gap: 2)),
+            const SizedBox(width: 6),
+            MoreBtn(() => open('ax$i'), slim: true),
+          ]),
         Row(children: [
           Expanded(child: Btn(tr('잘 통하는 말'), () => open('say'), kind: BtnKind.ghost, dense: true)),
           const SizedBox(width: 8),
@@ -171,7 +181,7 @@ class _ReportViewState extends State<ReportView> {
           linkBtn(tr('검사 정보와 읽는 법'), () => info(r)),
           if (store.demo == null) linkBtn(tr('공유 · 다시 검사'), () => open('next')),
         ]),
-      ], gap: 10),
+      ], gap: tight(context) ? 4 : 10),
       for (var i = 0; i < r.ax.length; i++) 'ax$i': axisPage(r.ax[i]),
       'say': col([
         h2(tr('{0}에게 잘 통하는 말', [store.nm])),
@@ -345,11 +355,15 @@ class _ReportViewState extends State<ReportView> {
         for (var i = 0; i < r.gr.length; i++)
           col([
             Row(children: [
-              // 이름은 줄이지 않고(360폭 '스스...' 잘림 고침, 2026-11-28) 옆의 단계 글자가 줄어든다
-              Text(r.gr[i].g.n, maxLines: 1, softWrap: false, style: disp(19)),
-              if (r.gr[i].sc != null) avgBtn(r.gr[i].g.id, r.gr[i].g.n, r.gr[i].sc!, 'g'),
-              const SizedBox(width: 4),
-              Expanded(child: Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted)),
+              // 이름도 단계 글자도 줄이거나 자르지 않게 단계는 이름 아래 줄에(2026-11-29)
+              Expanded(
+                  child: col([
+                Row(children: [
+                  Flexible(child: Text(r.gr[i].g.n, style: disp(19).copyWith(height: 1.15))),
+                  if (r.gr[i].sc != null) avgBtn(r.gr[i].g.id, r.gr[i].g.n, r.gr[i].sc!, 'g'),
+                ]),
+                Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], style: smallMuted.copyWith(height: 1.2)),
+              ], gap: 0)),
               MoreBtn(() => open('g$i')),
             ]),
             if (r.gr[i].sc != null)
@@ -524,7 +538,8 @@ class _ReportViewState extends State<ReportView> {
           const SizedBox(width: 6),
           stat('${split.length}', tr('크게 갈린 문항')),
         ]),
-        if (agree != null) muted(tr('함께 답한 {0}문항 중 {1}문항이 한 칸 이내로 같았습니다. {2}.', [both.length, close, level])),
+        // 짧은 화면에서는 위 '답 일치도' 칸과 겹치는 설명 줄을 뺀다
+        if (agree != null && !tight(context)) muted(tr('함께 답한 {0}문항 중 {1}문항이 한 칸 이내로 같았습니다. {2}.', [both.length, close, level])),
       ], gap: 8),
       col([
         h2(tr('기질 4축, 사람마다')),

@@ -424,6 +424,9 @@ class Fit extends StatelessWidget {
               child: Align(alignment: align, child: _Shrink(maxH: bc.maxHeight, child: child)))));
 }
 
+/// 세로가 짧은 휴대폰(360x640 같은)인지. 이때는 그림을 줄이거나 빼고 간격을 좁혀 한 화면에 담는다(2026-11-29)
+bool tight(BuildContext c) => MediaQuery.sizeOf(c).height < 720;
+
 /// 한 화면 규칙(2026-11-28): 내용이 화면보다 조금 길면(긴 언어·360폭) 스크롤 대신 통째로 줄여 넣는다.
 /// 최대 80% 까지만 줄이고, 그래도 넘치면 바깥 스크롤로 본다(긴 안내문 같은 드문 경우).
 class _Shrink extends SingleChildRenderObjectWidget {
@@ -619,7 +622,9 @@ class MoreBtn extends StatefulWidget {
   final String label;
   /// 한 화면에 '자세히 보기'가 여럿일 때 덜 중요한 줄은 연하게(튀는 연출·그림자 없이, 2026-11-28)
   final bool light;
-  const MoreBtn(this.onTap, {super.key, this.label = '자세히 보기', this.light = false});
+  /// 줄이 많은 화면에서 위아래를 얇게
+  final bool slim;
+  const MoreBtn(this.onTap, {super.key, this.label = '자세히 보기', this.light = false, this.slim = false});
   @override
   State<MoreBtn> createState() => _MoreBtnState();
 }
@@ -652,7 +657,7 @@ class _MoreBtnState extends State<MoreBtn> with SingleTickerProviderStateMixin {
           child: Container(
             margin: const EdgeInsets.fromLTRB(4, 2, 5, 4),
             child: NineBox(nChip,
-                padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+                padding: EdgeInsets.fromLTRB(14, widget.slim ? 5 : 8, 10, widget.slim ? 5 : 8),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Text(tr(widget.label), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: kAccentInk)),
                   const SizedBox(width: 4),
@@ -670,7 +675,7 @@ class _MoreBtnState extends State<MoreBtn> with SingleTickerProviderStateMixin {
             margin: const EdgeInsets.fromLTRB(4, 2, 5, 4),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: const [BoxShadow(color: Color(0x552D6C98), blurRadius: 8, offset: Offset(0, 3))]),
             child: NineBox(nChipOn,
-                padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+                padding: EdgeInsets.fromLTRB(14, widget.slim ? 5 : 8, 10, widget.slim ? 5 : 8),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Text(tr(widget.label), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: kOnAccent)),
                   const SizedBox(width: 4),

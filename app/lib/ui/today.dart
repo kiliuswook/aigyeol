@@ -124,10 +124,10 @@ class _MissionPane extends StatelessWidget {
                   child: Fit(
                       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         // 미션 위 빈자리에 이 아이의 유형 그림(검사 전이면 마스코트), 2026-11-28
-                        Align(alignment: Alignment.centerLeft, child: mascot(kidResult(k)?.code, size: 96)),
-                        const SizedBox(height: 6),
-                        Text(m.t, style: disp(25)),
-                        const SizedBox(height: 8),
+                        // (세로가 짧은 화면에서는 미션 글이 먼저라 그림을 뺀다, 2026-11-29)
+                        if (!tight(context)) ...[Align(alignment: Alignment.centerLeft, child: mascot(kidResult(k)?.code, size: 96)), const SizedBox(height: 6)],
+                        Text(m.t, style: disp(tight(context) ? 22 : 25)),
+                        SizedBox(height: tight(context) ? 4 : 8),
                         Text(m.w, style: smallMuted),
                       ]),
                       align: Alignment.centerLeft)),
@@ -171,9 +171,9 @@ class _MissionPane extends StatelessWidget {
                   return Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(_wd[i], style: TextStyle(fontSize: 12, fontWeight: isToday ? FontWeight.w700 : FontWeight.w400, color: isToday ? kAccentInk : kMuted)),
                     SizedBox(
-                        width: 44, height: 44,
+                        width: tight(context) ? 34 : 44, height: tight(context) ? 34 : 44,
                         child: s?.done ?? false
-                            ? _sticker(s!.st, size: 44)
+                            ? _sticker(s!.st, size: tight(context) ? 34 : 44)
                             : Padding(padding: const EdgeInsets.all(6), child: Image.asset(isToday ? 'assets/ui/dot_ring_blue.webp' : 'assets/ui/dot_ring.webp', fit: BoxFit.contain))),
                   ]);
                 }()),
