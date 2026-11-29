@@ -1,4 +1,5 @@
-// 더보기: 함께 보기(초대·공유) + 계정·가격·기록 지우기 + 만든 사람. 한 화면.
+// 더보기(설정): 같은 모양의 줄 한 묶음(아이콘 · 이름 · 지금 값 · 화살표). 설명은 줄을 눌러 가운데 팝업에서 본다. 한 화면.
+// 2026-11-29 단순하게: 홈에도 있는 양육자 초대·결과 공유 칸, 줄마다 달린 설명, 묶음 제목, 아래 안내 문단을 뺐다.
 import '../i18n.dart';
 import 'package:flutter/material.dart';
 import '../ads.dart';
@@ -16,7 +17,9 @@ import '../notify.dart';
 import 'pay.dart';
 import '../upgrade.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'links.dart';
 
 /// 언어 고르기. 처음에는 휴대폰 언어를 따른다.
 Future<void> langPopup(BuildContext context) => popup(context, title: langCode == 'en' ? 'Language' : '${tr('언어')} · Language', (c, set) => [
@@ -56,81 +59,117 @@ class MoreView extends StatelessWidget {
     }
   }
 
-  /// 함께 보기 칸: 아이콘 + 이름
-  Widget cell(ShareItem it) => Expanded(
-      child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: it.onTap,
-          child: Opacity(
-              opacity: it.onTap == null ? .55 : 1,
-              child: NineBox(nCard,
-                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 11),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Image.asset('assets/ui/${it.icon}.webp', width: 28, height: 28),
-                    const SizedBox(height: 4),
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(it.title, maxLines: 1, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: kFg))),
-                  ])))));
+  /// 앱 정보: 버전 · 이용 안내 · 참고용 안내 · 만든 사람
+  Future<void> about(BuildContext context, String? ver) => popup(context, title: tr('앱 정보'), (c, set) => [
+        if (ver != null) Text('${tr('내 아이의 MBTI')} $ver', style: body),
+        priceNote(),
+        muted(tr('양육 참고용이며 의학적 진단이 아닙니다. 검사는 광고를 보고 무료로 이용합니다.')),
+        Row(children: [
+          Image.asset('assets/img/wonderwheel.png', height: 30, errorBuilder: (_, _, _) => const SizedBox()),
+          const SizedBox(width: 8),
+          Flexible(child: Text('${tr('만든 사람')} ${tr('원더휠 WonderWheel')}', style: smallMuted)),
+        ]),
+      ]);
 
   @override
   Widget build(BuildContext context) {
-    final sh = const ShareActions().items(context);
+    final items = const ShareActions().items(context);
+    // 양육자 초대·결과 공유는 홈에 있어 여기서는 빼고, 이 화면에만 있는 것(결과 보내기 · 앱 추천)만 남긴다
+    ShareItem? item(String t) => items.where((x) => x.title == t).firstOrNull;
+    final back = item(tr('결과 보내기')), rec = item(tr('앱 추천'));
     return Frame(
       top: tabTitle(tr('더보기')),
-      body: Fit(col([
-        eyebrow(tr('함께 보기')),
-        Row(children: [
-          for (var i = 0; i < sh.length; i++) ...[if (i > 0) const SizedBox(width: 6), cell(sh[i])],
-        ]),
-        Tile(tr('초대 코드 입력'), icon: 'i_send', sub: tr('가족에게 받은 초대를 이어서 검사해요'), onTap: () => enterCode(context)),
-        eyebrow(tr('내 정보')),
-        ListenableBuilder(
-            listenable: sync,
-            builder: (context, _) {
-              final (t, d) = !sync.signedIn
-                  ? (tr('메일로 로그인·가입'), tr('휴대폰을 바꿔도 기록이 이어져요 (선택)'))
-                  : !sync.verified
-                      ? (tr('메일 인증이 남았어요'), sync.email)
-                      : (tr('내 계정 · 동기화 중'), sync.email);
-              return Tile(t, icon: 'i_lock', sub: d, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AccountScreen())));
-            }),
-        if (notify.supported)
-          ListenableBuilder(
-              listenable: daily,
-              builder: (context, _) => Tile(tr('푸시 알림'), icon: 'i_bulb',
-                  sub: daily.anyAlarm ? [if (daily.alarm) tr('미션 오전 9시'), if (daily.eve) tr('저녁 확인'), if (daily.planAlarm) tr('약속 하루 전·1시간 전')].join(' · ') : tr('꺼짐'),
-                  onTap: () => alarmPopup(context))),
-        Tile(tr('이용 안내'), icon: 'i_bulb', sub: tr('검사는 광고 1번 보고 무료'), onTap: () => priceSheet(context)),
-        // 언어: 다른 언어로 잘못 바뀌어도 찾을 수 있게 영어 이름을 함께 적는다
-        Tile(langCode == 'en' ? 'Language' : '${tr('언어')} · Language', icon: 'i_chat', sub: langPick.isEmpty ? tr('{0} (휴대폰 언어)', [kLangs[langCode]]) : kLangs[langCode], onTap: () => langPopup(context)),
-        // 유럽·영국 등 광고 동의가 필요한 곳에서만 보인다
-        FutureBuilder<bool>(
-            future: ads.privacyOptionsRequired(),
-            builder: (context, s) => s.data == true
-                ? Tile(tr('광고 개인정보 설정'), icon: 'i_lock', sub: tr('맞춤 광고 동의 바꾸기'), onTap: ads.showPrivacyOptions)
-                : const SizedBox.shrink()),
-        Tile(tr('앱 평가하기'), icon: 'i_star', sub: tr('별점과 한 줄 후기가 큰 힘이 돼요'), onTap: upgrade.openStore),
-        Tile(tr('{0}의 기록 지우기', [store.nm]), icon: 'i_close', sub: tr('이 휴대폰에서 이 아이의 기록 초기화'), onTap: () => reset(context)),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4),
-          child: Text(tr('양육 참고용이며 의학적 진단이 아닙니다. 검사는 광고를 보고 무료로 이용합니다.'), style: smallMuted),
-        ),
-      ], gap: 8)),
-      // 원더휠의 다른 앱(늘 보이게 아래에 고정) + 만든 사람
+      body: Fit(ListenableBuilder(
+          listenable: Listenable.merge([sync, daily]),
+          builder: (context, _) => FutureBuilder<(bool, String?)>(
+              future: _info,
+              builder: (context, snap) {
+                final adOpt = snap.data?.$1 ?? false, ver = snap.data?.$2;
+                final rows = <Widget>[
+                  SetRow(tr('내 계정'), 'i_lock',
+                      value: !sync.signedIn ? tr('로그인') : !sync.verified ? tr('메일 인증이 남았어요') : sync.email,
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AccountScreen()))),
+                  if (notify.supported) SetRow(tr('푸시 알림'), 'i_bulb', value: daily.anyAlarm ? tr('켜짐') : tr('꺼짐'), onTap: () => alarmPopup(context)),
+                  // 다른 언어로 잘못 바뀌어도 찾을 수 있게 영어 이름을 함께 적는다
+                  SetRow(langCode == 'en' ? 'Language' : '${tr('언어')} · Language', 'i_chat', value: kLangs[langCode], onTap: () => langPopup(context)),
+                  SetRow(tr('초대 코드 입력'), 'i_send', onTap: () => enterCode(context)),
+                  if (back != null) SetRow(back.title, 'i_send', onTap: back.onTap),
+                  if (rec != null) SetRow(rec.title, 'i_share', onTap: rec.onTap),
+                  SetRow(tr('앱 평가하기'), 'i_star', onTap: upgrade.openStore),
+                  // 유럽·영국 등 광고 동의가 필요한 곳에서만 보인다
+                  if (adOpt) SetRow(tr('광고 개인정보 설정'), 'i_lock', onTap: ads.showPrivacyOptions),
+                  SetRow(tr('개인정보처리방침'), 'i_doc', onTap: openPrivacy),
+                  SetRow(tr('앱 정보'), 'i_heart', value: ver, onTap: () => about(context, ver)),
+                ];
+                return NineBox(nCard,
+                    padding: const EdgeInsets.fromLTRB(16, 5, 14, 6),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      for (var i = 0; i < rows.length; i++) ...[if (i > 0) Container(height: 1, color: kLine), rows[i]],
+                    ]));
+              }))),
+      // 위험한 동작은 맨 아래 작게, 그 아래 원더휠의 다른 앱(작은 한 줄)
       foot: [
+        Center(
+            child: GestureDetector(
+                key: const Key('more-reset'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => reset(context),
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('{0}의 기록 지우기', [store.nm]), maxLines: 1, style: smallMuted.copyWith(decoration: TextDecoration.underline)))))),
         const NyamPromo(),
-        Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 4),
-          child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset('assets/img/wonderwheel.png', height: 34, errorBuilder: (_, _, _) => const SizedBox()),
-            const SizedBox(width: 8),
-            Text(tr('만든 사람'), style: TextStyle(fontSize: 12.5, color: kMuted)),
-            const SizedBox(width: 6),
-            Text(tr('원더휠 WonderWheel'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kFg)),
-          ])),
-        ),
       ],
     );
   }
+}
+
+/// 광고 동의 설정이 필요한 곳인지 · 앱 버전. 한 번만 읽는다(그릴 때마다 다시 읽지 않게).
+final Future<(bool, String?)> _info = () async {
+  var ad = false;
+  String? ver;
+  try {
+    ad = await ads.privacyOptionsRequired();
+  } catch (_) {}
+  try {
+    ver = (await PackageInfo.fromPlatform()).version;
+  } catch (_) {}
+  return (ad, ver);
+}();
+
+/// 설정 한 줄: 아이콘 · 이름 · 지금 값 · 화살표. 글자가 길면 칸에 맞춰 줄어든다(잘리지 않게).
+class SetRow extends StatelessWidget {
+  final String title, icon;
+  final String? value;
+  final VoidCallback? onTap;
+  const SetRow(this.title, this.icon, {super.key, this.value, this.onTap});
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+            height: 40,
+            child: Row(children: [
+              Image.asset('assets/ui/$icon.webp', width: 22, height: 22),
+              const SizedBox(width: 12),
+              Expanded(
+                  flex: 3,
+                  child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(title, maxLines: 1, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: kFg)))),
+              if (value != null && value!.isNotEmpty) ...[
+                const SizedBox(width: 10),
+                Expanded(
+                    flex: 2,
+                    child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(value!, maxLines: 1, style: const TextStyle(fontSize: 13.5, color: kMuted)))),
+              ],
+              const SizedBox(width: 8),
+              Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
+            ])),
+      );
 }
 
 /// 원더휠의 다른 앱 '냠냠 미로' 홍보 카드. 안드로이드는 구글 플레이, 아이폰·아이패드는 앱스토어로 연결.
@@ -152,26 +191,18 @@ class NyamPromo extends StatelessWidget {
         key: const Key('promo-nyam'),
         behavior: HitTestBehavior.opaque,
         onTap: () => launchUrl(Uri.parse(nyamStoreUrl()), mode: LaunchMode.externalApplication),
-        child: NineBox(nCard,
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
+        child: NineBox(nSoft,
+            padding: const EdgeInsets.fromLTRB(10, 6, 12, 7),
             child: Row(children: [
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset('assets/img/promo_nyamnyam.webp', width: 50, height: 50)),
-              const SizedBox(width: 12),
+              ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.asset('assets/img/promo_nyamnyam.webp', width: 30, height: 30)),
+              const SizedBox(width: 10),
               Expanded(
                   child: col([
-                Text(tr('원더휠의 다른 앱'), maxLines: 1, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: kAccentInk, height: 1.2)),
-                Text(tr('냠냠 미로'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: kFg, height: 1.3)),
-                Text(tr('한글·수학·영어를 배우는 미로 놀이'),
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: kMuted, height: 1.35)),
+                Text(tr('냠냠 미로'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kFg, height: 1.2)),
+                Text(tr('원더휠의 다른 앱'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5, color: kMuted, height: 1.2)),
               ], gap: 1)),
               const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: kAccent, borderRadius: BorderRadius.circular(20)),
-                child: Text(tr('받기'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kOnAccent)),
-              ),
+              Text(tr('받기'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kAccentInk)),
             ])),
       );
 }

@@ -294,11 +294,21 @@ void main() {
     expect(find.text('시작하기'), findsOneWidget);
     tab.value = 2;
     await t.pumpAndSettle();
-    expect(find.text('함께 보기'), findsOneWidget);
-    expect(find.text('원더휠 WonderWheel'), findsOneWidget);
-    expect(find.text('받은 링크 열기'), findsNothing);
-    expect(find.text('개인정보처리방침'), findsNothing);
-    await t.tap(find.text('양육자 초대'));
+    // 2026-11-29 설정 단순하게: 줄 한 묶음, 홈과 겹치는 칸·설명 문단 없음
+    for (final x in ['내 계정', '언어 · Language', '초대 코드 입력', '앱 추천', '앱 평가하기', '개인정보처리방침', '앱 정보']) {
+      expect(find.text(x), findsOneWidget, reason: x);
+    }
+    for (final x in ['함께 보기', '내 정보', '양육자 초대', '결과 공유', '이용 안내', '받은 링크 열기']) {
+      expect(find.text(x), findsNothing, reason: x);
+    }
+    expect(find.byKey(const Key('more-reset')), findsOneWidget);
+    expect(find.byKey(const Key('promo-nyam')), findsOneWidget);
+    await t.tap(find.text('앱 정보'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('의학적 진단이 아닙니다'), findsOneWidget);
+    await t.tap(find.byKey(const Key('popup-close')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('앱 추천'));
     await t.pumpAndSettle();
     expect(find.text('카카오톡'), findsOneWidget);
   });

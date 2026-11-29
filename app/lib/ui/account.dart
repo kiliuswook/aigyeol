@@ -55,7 +55,6 @@ class _AccountState extends State<AccountScreen> {
 
   List<Widget> _signIn() => [
     PaperCard([
-      muted(joining ? tr('가입하면 인증 메일을 보내 드려요. 메일의 링크를 누르면 이 휴대폰의 기록이 계정에 저장됩니다.') : tr('가입한 메일로 로그인하면 계정에 저장된 기록과 이 휴대폰의 기록을 합칩니다.')),
       PaperField(mail, hint: tr('메일 주소'), maxLength: 100, keyboard: TextInputType.emailAddress),
       PaperField(pw, hint: joining ? tr('비밀번호(6자 이상)') : tr('비밀번호'), maxLength: 64, obscure: true),
       Btn(
@@ -89,7 +88,6 @@ class _AccountState extends State<AccountScreen> {
 
   List<Widget> _signedIn() => [
     PaperCard([
-      eyebrow(tr('로그인한 메일')),
       h3(sync.email),
       muted(sync.lastError ?? (sync.lastSync != null ? tr('마지막 동기화 {0} · 아이 {1}명', [_hm(sync.lastSync!), store.kids.length]) : tr('동기화 준비 중'))),
       Btn(
@@ -110,15 +108,12 @@ class _AccountState extends State<AccountScreen> {
         if (mounted) toast(context, tr('로그아웃했어요. 이 휴대폰의 기록은 그대로 남아 있어요.'));
       }, kind: BtnKind.ghost),
     ]),
-    PaperCard([
-      h3(tr('계정 삭제')),
-      muted(tr('계정과 서버에 저장된 검사 기록이 모두 지워지고 되돌릴 수 없습니다. 이 휴대폰 안의 기록은 남으며, 더보기의 기록 지우기로 지울 수 있어요.')),
-      Btn(tr('계정 삭제'), () => _delete(), kind: BtnKind.ghost),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton(onPressed: openDeletePage, child: Text(tr('앱 없이 웹에서 삭제하기'))),
-      ),
-    ]),
+    Center(
+        child: GestureDetector(
+            key: const Key('account-delete'),
+            behavior: HitTestBehavior.opaque,
+            onTap: _delete,
+            child: Padding(padding: const EdgeInsets.all(12), child: Text(tr('계정 삭제'), style: smallMuted.copyWith(decoration: TextDecoration.underline))))),
   ];
 
   Future<void> _delete() async {
@@ -131,6 +126,8 @@ class _AccountState extends State<AccountScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Text(tr('계정과 서버에 저장된 검사 기록이 모두 지워지고 되돌릴 수 없습니다. 이 휴대폰 안의 기록은 남으며, 더보기의 기록 지우기로 지울 수 있어요.')),
+            const SizedBox(height: 8),
             Text(tr('확인을 위해 비밀번호를 적어 주세요. 삭제하면 되돌릴 수 없어요.')),
             const SizedBox(height: 12),
             TextField(
@@ -138,6 +135,7 @@ class _AccountState extends State<AccountScreen> {
               obscureText: true,
               decoration: InputDecoration(hintText: tr('비밀번호')),
             ),
+            TextButton(onPressed: openDeletePage, child: Text(tr('앱 없이 웹에서 삭제하기'))),
           ],
         ),
         actions: [
