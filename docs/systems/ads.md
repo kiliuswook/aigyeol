@@ -29,3 +29,10 @@
 ## 스토어 신고
 - 플레이: 앱 콘텐츠 → 광고 '예', 데이터 보안에 광고 ID·기기 ID·앱 상호작용·진단(AdMob, 광고 목적, 제3자 공유) 추가.
 - 앱스토어: 앱 개인정보 설문에 기기 ID·광고 데이터·제품 상호작용·진단(제3자 광고, 추적 아님).
+
+## 아이폰 앱 추적 허용(ATT) (2026-11-30)
+
+- 애플 5.1.2 리젝(유럽 동의 창이 추적을 안내하는데 ATT 창이 없음) 대응. `lib/ads.dart` `_askTracking()` 이 UMP 동의 다음, `MobileAds.initialize` 전에 `childmbti/att` 채널로 iOS `ATTrackingManager.requestTrackingAuthorization` 을 부른다(`ios/Runner/AppDelegate.swift`, 패키지 없이).
+- 거부해도 광고는 그대로 나오고 구글 SDK 가 광고 ID 없이 요청한다.
+- 설명 문구 `NSUserTrackingUsageDescription` 은 `Info.plist`(한국어 기본)와 `ios/Runner/<언어>.lproj/InfoPlist.strings`(7개 언어).
+- 앱스토어 앱 개인정보: 기기 ID(광고 ID)·광고 데이터를 "추적에 사용"으로 표시.

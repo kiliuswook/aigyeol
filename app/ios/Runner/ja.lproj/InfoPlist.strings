@@ -1,0 +1,4 @@
+/* 홈 화면 앱 이름: 앱스토어 이름과 비슷하게(애플 2.3.8) */
+"CFBundleDisplayName" = "子育てMBTI";
+/* 앱 추적 허용(ATT) 창 설명 */
+"NSUserTrackingUsageDescription" = "あなたに合った広告の表示と広告効果の測定に使われます。許可しなくてもアプリのすべての機能を使えます。";

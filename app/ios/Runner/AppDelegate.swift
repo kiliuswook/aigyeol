@@ -1,3 +1,4 @@
+import AppTrackingTransparency
 import Flutter
 import UIKit
 
@@ -14,5 +15,30 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // 앱 추적 허용(ATT) 창. 광고 SDK 를 켜기 전에 lib/ads.dart 가 부른다(애플 5.1.2).
+    // 결과: 0 아직 안 정함, 1 제한됨, 2 거부, 3 허용
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "WWTracking") {
+      let channel = FlutterMethodChannel(name: "childmbti/att", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "request" else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        if #available(iOS 14, *) {
+          let now = ATTrackingManager.trackingAuthorizationStatus
+          if now != .notDetermined {
+            result(Int(now.rawValue))
+            return
+          }
+          DispatchQueue.main.async {
+            ATTrackingManager.requestTrackingAuthorization { status in
+              DispatchQueue.main.async { result(Int(status.rawValue)) }
+            }
+          }
+        } else {
+          result(3)
+        }
+      }
+    }
   }
 }

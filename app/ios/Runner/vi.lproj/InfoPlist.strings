@@ -1,0 +1,4 @@
+/* 홈 화면 앱 이름: 앱스토어 이름과 비슷하게(애플 2.3.8) */
+"CFBundleDisplayName" = "MBTI cha mẹ";
+/* 앱 추적 허용(ATT) 창 설명 */
+"NSUserTrackingUsageDescription" = "Dùng để hiển thị quảng cáo phù hợp hơn và đo lường hiệu quả quảng cáo. Bạn vẫn dùng được mọi tính năng của ứng dụng dù không cho phép.";

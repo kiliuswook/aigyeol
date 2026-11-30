@@ -1,0 +1,4 @@
+/* 홈 화면 앱 이름: 앱스토어 이름과 비슷하게(애플 2.3.8) */
+"CFBundleDisplayName" = "MBTI crianza";
+/* 앱 추적 허용(ATT) 창 설명 */
+"NSUserTrackingUsageDescription" = "Se usa para mostrarte anuncios más relevantes y medir su rendimiento. Puedes usar todas las funciones de la app aunque no lo permitas.";

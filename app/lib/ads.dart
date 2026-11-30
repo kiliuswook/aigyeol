@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// 앱 ID 는 AndroidManifest.xml(com.google.android.gms.ads.APPLICATION_ID)과 Info.plist(GADApplicationIdentifier)에 있다.
@@ -55,6 +56,7 @@ class Ads {
     try {
       await _consent();
       if (!await ConsentInformation.instance.canRequestAds()) return;
+      await _askTracking();
       await MobileAds.instance.initialize();
       // 부모용 앱이지만 아이를 다루는 앱이라 광고 수위는 PG 까지로 둔다
       await MobileAds.instance.updateRequestConfiguration(RequestConfiguration(
@@ -80,6 +82,24 @@ class Ads {
       ConsentForm.loadAndShowConsentFormIfRequired(finish);
     }, finish);
     return done.future.timeout(const Duration(seconds: 15), onTimeout: () {});
+  }
+
+  /// 아이폰: 광고 SDK 를 켜기 전에 "앱 추적 허용" 창을 띄운다(애플 5.1.2, 2026-11-30 리젝).
+  /// 거부해도 광고는 나오고, 구글 SDK 가 광고 ID 를 쓰지 않는 맞춤형이 아닌 광고로 바뀐다.
+  static const _att = MethodChannel('childmbti/att');
+  Future<void> _askTracking() async {
+    if (!Platform.isIOS) return;
+    try {
+      // 앱이 막 앞으로 나온 순간에는 창이 안 뜨고 0(아직)으로 돌아올 수 있어 한 번 더 묻는다
+      var s = await _att.invokeMethod<int>('request');
+      if (s == 0) {
+        await Future.delayed(const Duration(seconds: 1));
+        s = await _att.invokeMethod<int>('request');
+      }
+      debugPrint('ATT: $s');
+    } catch (e) {
+      debugPrint('ATT: $e');
+    }
   }
 
   /// 광고 설정 다시 열기(동의를 바꾸고 싶을 때). 필요 없는 지역이면 false.

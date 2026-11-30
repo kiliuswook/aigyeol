@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>내 아이의 MBTI</string>
+	<string>육아 MBTI</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -45,6 +45,8 @@
 		<string>kakaoplus</string>
 		<string>kakaotalk</string>
 	</array>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>맞춤형 광고를 보여 주고 광고 성과를 측정하는 데 쓰여요. 허용하지 않아도 앱의 모든 기능을 쓸 수 있어요.</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-8781487635021961~5169480780</string>
 	<key>SKAdNetworkItems</key>
@@ -223,6 +225,12 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>ko</string>
+		<string>en</string>
+		<string>ja</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>es</string>
+		<string>vi</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

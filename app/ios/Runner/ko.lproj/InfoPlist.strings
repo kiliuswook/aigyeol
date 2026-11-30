@@ -1,0 +1,4 @@
+/* 홈 화면 앱 이름: 앱스토어 이름과 비슷하게(애플 2.3.8) */
+"CFBundleDisplayName" = "육아 MBTI";
+/* 앱 추적 허용(ATT) 창 설명 */
+"NSUserTrackingUsageDescription" = "맞춤형 광고를 보여 주고 광고 성과를 측정하는 데 쓰여요. 허용하지 않아도 앱의 모든 기능을 쓸 수 있어요.";

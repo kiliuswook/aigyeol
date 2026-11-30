@@ -39,3 +39,7 @@
 - 정식 심사 제출은 하지 않는다(결제가 시제품). 인앱결제를 붙이고 원더가 내라고 할 때 등록정보·스크린샷(`store/appstore/`, appstore-connect 스킬)과 함께 낸다.
 - 외부 테스터는 내부 그룹에 못 넣는다(내부 그룹은 ASC 팀 사용자만). 새 빌드도 외부 그룹에 붙이고 베타 심사를 다시 받아야 외부 테스터에게 간다.
 - iOS 계정 기능은 다음 TestFlight 빌드부터 들어간다(빌드 1 에는 없음).
+
+## 홈 화면 앱 이름 (2026-11-30)
+
+- 애플 2.3.8(기기 이름과 스토어 이름이 너무 다름) 대응. 앱스토어 이름이 부모용(예: '육아 MBTI - 부모용 기질검사', 'Parenting MBTI: Temperament')으로 바뀌어서 홈 화면 이름도 언어별로 맞춘다: `ios/Runner/<언어>.lproj/InfoPlist.strings` 의 `CFBundleDisplayName`(ko 육아 MBTI, en Parenting MBTI, ja 子育てMBTI, zh-Hans 育儿MBTI, zh-Hant 育兒MBTI, es MBTI crianza, vi MBTI cha mẹ). `CFBundleLocalizations` 에 7개 언어. 앱 안 제목은 그대로.
