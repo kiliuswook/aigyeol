@@ -34,3 +34,9 @@
 - 올리기: `python tools_store/store_images.py show|push [--validate]`. 아이콘·피처 그래픽은 기본 언어(ko-KR)에만 있어 거기만 바꾸고, 휴대전화 스크린샷은 언어마다 지우고 다시 올린다. 등록정보 글자는 바꾸지 않는다.
 - 2026-11-27 `--validate` 통과. 2026-11-28 원더 확인("프로덕션 출시랑 스토어 그림 반영 진행해") 뒤 반영(commit): 9개 등록정보 휴대전화 스크린샷 6장씩, ko-KR 아이콘·피처 그래픽. API 로 sha256 이 올린 파일과 같은지 확인.
 - 같은 날 프로덕션 출시: Actions Play deploy(run 46082539316, mode=upload, track=production) 성공 → production 1.3.1 (11) completed, 출시 노트 8개 언어, 국가 177개 + 기타 국가 그대로. 관리형 게시가 꺼져 있어 Google 검토가 끝나면 바로 공개된다.
+
+## 앱스토어 새 캐릭터 스크린샷 (2026-12-01)
+
+원더: "앱스토어 앱 등록정보가 이전 아트 컨셉으로 들어가있어. 새로 변경된 이미지로 변경해야해." 통과한 버전(1.3.1)의 스크린샷은 못 바꿔서 1.3.2(+12)를 새로 낸다.
+- `iphone-6.9/<ASC 언어>/1..5.jpg` 1290x2796, `ipad-13/<ASC 언어>/1..5.jpg` 2064x2752. 화면: 홈, 기질 리포트, 양육자 비교, 형제 궁합, 오늘 미션. 제목 화면('내 아이의 MBTI' 큰 글씨)은 애플 2.3.8 때문에 뺐다.
+- 만든 법(클라우드에서 가능): 저장소 루트를 `python3 -m http.server 8767` 로 띄우고 `node tools_store/probe.js <lang> 430 932 2.5 raw/<lang> 215,600 k 128,900 k 214,80 k 372,80 k 302,900 k` (state_<lang>.json 은 PC `higgsfield/characters_f/store/`), 그다음 `tools_store/compose_ios.py`.
