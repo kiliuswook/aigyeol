@@ -142,7 +142,7 @@ class Shell extends StatelessWidget {
               child: SafeArea(
                 top: false,
                 child: Row(children: [
-                  for (final (k, label, icon) in [(0, tr('홈'), 'i_home'), (1, tr('기질·성격'), 'i_doc'), (4, tr('성장 발달'), 'i_check'), (3, tr('오늘'), 'i_chat'), (2, tr('더보기'), 'i_star')])
+                  for (final (k, label, icon) in [(0, tr('홈'), 'tab_home'), (1, tr('기질·성격'), 'tab_temp'), (4, tr('성장 발달'), 'tab_grow'), (3, tr('오늘'), 'tab_today'), (2, tr('더보기'), 'tab_more')])
                     Expanded(
                       child: InkWell(
                         onTap: () => tab.value = k,

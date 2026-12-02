@@ -1,6 +1,6 @@
 # 그림(아트) 세부 기획서
 
-- 최종 수정일: 2026-11-26
+- 최종 수정일: 2026-12-02
 - 버전: 앱 1.3.0+10 (웹 main 배포본)
 - 상위 문서: [전체 기획서](../GDD.md)
 
@@ -52,6 +52,7 @@
 - 크기에 따라 전신/얼굴을 고르는 것은 `app/lib/ui/kit.dart` 의 `mascot(code, size)` 한 곳(64 미만이면 얼굴). 글자 안기 그림은 `hugImg(code)`.
 - `banner_result.webp` 는 앱에서 쓰지 않아 지웠다. `paper_tile.webp`, `wonderwheel.png`(회사 로고)는 그대로.
 - 손그림 UI 조각(`assets/ui/`, 카드·버튼·아이콘 9-slice)은 크레용 손그림이라 새 캐릭터와 어울려 그대로 둔다.
+- 아래 메뉴 아이콘(2026-12-02 원더 요청으로 새로 그림): 홈 `tab_home`(작은 집), 기질·성격 `tab_temp`(잎 달린 아이 얼굴 = 마스코트 머리), 성장 발달 `tab_grow`(새싹 + 키 재는 눈금자), 오늘 `tab_today`(웃는 해), 더보기 `tab_more`(크레용 점 세 개). 고른 칸은 `<이름>.webp`, 안 고른 칸은 `<이름>_off.webp`(같은 그림에서 색을 뺀 연한 회갈색, 새로 생성하지 않음), 둘 다 96x96 투명 WebP, 화면에서는 28px. 쓰는 곳은 `lib/main.dart` Shell 한 곳. 예전 메뉴 아이콘 `i_doc`·`i_check`·`i_chat`·`i_star` 는 홈 카드·더보기 등 다른 곳에서 계속 쓰고, `i_home`·`i_*_off` 는 이제 쓰는 곳이 없지만 남겨 둔다.
 - 실행 아이콘: 마스코트 얼굴 + 크림 바탕(#FBF5EA). 안드로이드 `mipmap-*/ic_launcher.png`, 적응형 전경 `ic_launcher_foreground.png`(66% 크기), 배경색 `values/ic_launcher_background.xml` #FBF5EA, iOS `AppIcon.appiconset` 전부, 웹 `web/icons/*`·`favicon.png`. 스토어 등록 아이콘·그래픽 이미지는 아직 예전 그림이다(다음 스토어 업데이트 때 함께).
 
 ## 만든 방법
@@ -59,3 +60,4 @@
 - 힉스필드 GPT Image 2.5(high, 1k, 투명 바탕), 1장 1.25 크레딧. 참조 그림은 1차 시안 F1·F2 와 처음 만든 ENFP.
 - 원본·프롬프트·job id·변환 스크립트: PC `E:\WonderWheel\Apps\MyChildTemperament\higgsfield\characters_f\`(ART.md, ASSETS.md, prompts.json, jobs.json, process.py, install.py).
 - 2026-11-26: 40장, 50 크레딧(4,238.67 → 4,188.67). 다시 만든 것: ENTJ(햇살과 헷갈림 → 왕관), ISFP(브로콜리처럼 보임 → 다섯 꽃잎), ESTJ(깃발이 안 보임 → 위로 선 깃발), 시험 때 INTJ·ISTJ(머리가 모자처럼 보임).
+- 2026-12-02 아래 메뉴 아이콘 5개: 같은 설정(GPT Image 2.5 high, 1k, 1:1), 참조는 기존 UI 아이콘 묶음과 마스코트 그림, 소재마다 2장씩 10장 12.5 크레딧(2,531.7 → 2,519.2), 다시 만든 것 없음. 고른 시안: 집 a, 얼굴 a, 새싹 a, 해 b, 점 a. 원본·프롬프트(`prompts.json`)·job id(`jobs.json`)·변환(`process.py`: 흰 바탕 제거 → 여백 맞춰 96x96 → 색 뺀 _off): PC `E:\WonderWheel\Apps\MyChildTemperament\higgsfield\c4_tabicons\`. 바꾸기 전후 하단 메뉴 캡처: `ux-review\tabicons\compare_360.png`·`compare_390.png`.
