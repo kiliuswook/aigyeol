@@ -751,5 +751,8 @@
  "받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.": "Se conectan abriendo el enlace en la app o introduciendo el código en Más > 'Introducir código'.",
  "가족 연결하기": "Conectar como familia",
  "연결하고 검사 시작하기": "Conectar y empezar el test",
- "{0}의 결과 보기": "Ver los resultados de {0}"
+ "{0}의 결과 보기": "Ver los resultados de {0}",
+ "이 아이 삭제": "Eliminar este perfil",
+ "{0} 정보를 삭제할까요?": "¿Eliminar el perfil de {0}?",
+ "이 아이의 정보와 검사·성장 발달 기록이 모두 지워집니다. 되돌릴 수 없어요.": "Se borrarán el perfil y todos los registros de test y desarrollo. No se puede deshacer."
 }

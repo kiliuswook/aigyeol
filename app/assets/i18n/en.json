@@ -751,5 +751,8 @@
  "받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.": "They connect by opening the link in the app, or entering the code under More > 'Enter invite code'.",
  "가족 연결하기": "Connect as family",
  "연결하고 검사 시작하기": "Connect and start the test",
- "{0}의 결과 보기": "See {0}'s results"
+ "{0}의 결과 보기": "See {0}'s results",
+ "이 아이 삭제": "Delete this child",
+ "{0} 정보를 삭제할까요?": "Delete {0}'s profile?",
+ "이 아이의 정보와 검사·성장 발달 기록이 모두 지워집니다. 되돌릴 수 없어요.": "This child's profile and all test and growth records will be erased. This can't be undone."
 }

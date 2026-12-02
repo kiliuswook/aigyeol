@@ -177,12 +177,27 @@ class Store extends ChangeNotifier {
     onSaved?.call();
   }
 
-  Map<String, dynamic> toJson() => {'v': 2, 'kid': kidId, 'kids': [for (final k in kids) k.toJson()]};
+  /// 지운 아이의 key. 로그인 동기화로 서버·다른 기기에서 되살아나지 않게 남겨 둔다.
+  Set<String> gone = {};
+
+  Map<String, dynamic> toJson() => {'v': 2, 'kid': kidId, 'kids': [for (final k in kids) k.toJson()], if (gone.isNotEmpty) 'gone': gone.toList()};
   void fromJson(Map j) {
     final ks = [for (final k in (j['kids'] ?? []) as List) Kid.fromJson(k)];
     if (ks.isEmpty) return;
     kids = ks;
     kidId = '${j['kid'] ?? ks.first.id}';
+    gone = {for (final g in (j['gone'] ?? []) as List) '$g'};
+  }
+
+  /// 아이 지우기: 그 아이의 정보와 검사·발달·결제 기록을 이 휴대폰에서 모두 없앤다. 마지막 한 명이면 빈 아이로 돌아간다.
+  void removeKid(String id) {
+    final k = kids.where((k) => k.id == id).firstOrNull;
+    if (k == null) return;
+    gone.add(k.key);
+    kids.remove(k);
+    if (kids.isEmpty) kids = [Kid()];
+    if (!kids.any((x) => x.id == kidId)) kidId = kids.first.id;
+    save();
   }
 
   /// 기록 파일(백업) 불러오기: 앱 형식(v2)과 웹 시제품 형식(v1) 모두
@@ -214,8 +229,15 @@ class Store extends ChangeNotifier {
 
   /// 다른 기기(서버)의 기록과 합치기. 같은 아이(key)는 양육자별로 더 최근(같은 날이면 답이 더 많은) 기록을 남기고, 결제 기록은 합친다.
   void mergeFrom(Map j) {
-    final remote = [for (final k in (j['kids'] ?? []) as List) Kid.fromJson(k)];
-    if (remote.isEmpty) return;
+    // 어느 기기에서든 지운 아이는 양쪽에서 지워진 채로 둔다
+    gone.addAll([for (final g in (j['gone'] ?? []) as List) '$g']);
+    kids.removeWhere((k) => gone.contains(k.key));
+    final remote = [for (final k in (j['kids'] ?? []) as List) Kid.fromJson(k)].where((k) => !gone.contains(k.key)).toList();
+    if (remote.isEmpty) {
+      if (kids.isEmpty) kids = [Kid()];
+      if (!kids.any((k) => k.id == kidId)) kidId = kids.first.id;
+      return;
+    }
     if (kids.length == 1 && kids.first.isBlank) kids = [];
     for (final r in remote) {
       final l = kidByKey(r.key);

@@ -217,6 +217,23 @@ Future<void> editKid(BuildContext context) {
           Navigator.of(c).pop();
           stats.submitPending();
         }),
+        Center(key: const Key('kid-delete'), child: linkBtn(tr('이 아이 삭제'), () async {
+          final id = store.kid.id;
+          final ok = await showDialog<bool>(
+            context: c,
+            builder: (d) => AlertDialog(
+              title: Text(tr('{0} 정보를 삭제할까요?', [store.nm])),
+              content: Text(tr('이 아이의 정보와 검사·성장 발달 기록이 모두 지워집니다. 되돌릴 수 없어요.')),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(d, false), child: Text(tr('취소'))),
+                TextButton(onPressed: () => Navigator.pop(d, true), child: Text(tr('삭제'), style: const TextStyle(color: Color(0xFFC0392B)))),
+              ],
+            ),
+          );
+          if (ok != true) return;
+          store.removeKid(id);
+          if (c.mounted) Navigator.of(c).pop();
+        })),
       ]);
 }
 

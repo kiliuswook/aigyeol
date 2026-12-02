@@ -186,4 +186,26 @@ void main() {
     expect(((cw[2]['update'] as Map)['fields'] as Map)['cc'], {'stringValue': 'US'});
     expect(flagOf('KR'), '🇰🇷');
   });
+
+  test('아이 삭제: 지운 아이는 동기화로 되살아나지 않고, 마지막 아이를 지우면 빈 아이', () {
+    final a = Kid(name: '하늘'), b = Kid(name: '잘못');
+    store.kids = [a, b];
+    store.kidId = b.id;
+    store.gone = {};
+    store.removeKid(b.id);
+    expect(store.kids.map((k) => k.name), ['하늘']);
+    expect(store.kidId, a.id);
+    // 서버에 남아 있던 같은 아이가 와도 다시 생기지 않는다
+    store.mergeFrom({'kids': [b.toJson()]});
+    expect(store.kids.map((k) => k.name), ['하늘']);
+    // 다른 기기에서 지운 아이는 이 기기에서도 지워진다
+    final c = Kid(name: '셋째');
+    store.kids.add(c);
+    store.mergeFrom({'kids': [a.toJson()], 'gone': [c.key]});
+    expect(store.kids.map((k) => k.name), ['하늘']);
+    store.removeKid(a.id);
+    expect(store.kids.length, 1);
+    expect(store.kids.first.isBlank, isTrue);
+    store.gone = {};
+  });
 }
