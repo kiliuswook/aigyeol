@@ -1,10 +1,11 @@
-// 양육 태도 검사 화면: 시작(나이 묶음·답하는 사람, 보상형 광고) → 문항 한 개씩(더 나은 방법이 있는 답이면 '알아 두기') → 결과
+// 육아 스타일 검사 화면: 시작(나이 묶음·답하는 사람, 보상형 광고) → 문항 한 개씩(더 나은 방법이 있는 답이면 '알아 두기') → 결과
 // 결과: 양육 유형 · 양육 점수 · 6개 영역 막대(누르면 영역 상세) · 양육 유형 지도 · 이번 주 해 볼 것 · 지난 기록.
 // 화면 틀은 발달 체크와 같다: 한 화면(Frame) + 요약에서 한 단계 들어가기(Drill) + 설명은 가운데 팝업.
 import '../i18n.dart';
 import 'package:flutter/material.dart';
 import '../ads.dart';
 import '../dev.dart' show devMonths;
+import '../main.dart' show tab;
 import '../par.dart';
 import '../store.dart';
 import 'kit.dart';
@@ -13,8 +14,11 @@ import 'setup.dart' show editKid;
 
 String parLvName(String lv) => PV.lv[lv]![0];
 
-/// 양육 태도 검사 열기
-void openPar(BuildContext ctx) => Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => const ParScreen()));
+/// 육아 스타일 검사 열기: 아래 메뉴 '육아 스타일' 탭으로
+void openPar(BuildContext ctx) {
+  Navigator.of(ctx).popUntil((r) => r.isFirst);
+  tab.value = 5;
+}
 
 /// 홈 줄에 쓰는 지금 상태 한 줄(지금 양육자 기준)
 String parStatus(Kid k) {
@@ -28,7 +32,9 @@ String parStatus(Kid k) {
 }
 
 class ParScreen extends StatefulWidget {
-  const ParScreen({super.key});
+  /// 아래 메뉴 '육아 스타일' 탭 안에 놓일 때(닫기 대신 탭 제목과 아이 이름)
+  final bool inTab;
+  const ParScreen({super.key, this.inTab = false});
   @override
   State<ParScreen> createState() => _ParScreenState();
 }
@@ -71,14 +77,27 @@ class _ParScreenState extends State<ParScreen> {
       ]);
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-      body: SafeArea(
-          child: ListenableBuilder(
-              listenable: store,
-              builder: (c, _) {
-                final last = store.kid.parLast;
-                return last != null && !fresh ? result(last) : intro();
-              })));
+  Widget build(BuildContext context) => widget.inTab ? body() : Scaffold(
+      body: SafeArea(child: body()));
+
+  String kidId = '';
+
+  Widget body() => ListenableBuilder(
+      listenable: store,
+      builder: (c, _) {
+        // 아이를 바꾸면 그 아이의 결과부터
+        if (store.kid.id != kidId) {
+          kidId = store.kid.id;
+          fresh = false;
+        }
+        final last = store.kid.parLast;
+        return last != null && !fresh ? result(last) : intro();
+      });
+
+  /// 위 줄: 탭이면 제목 + 지금 아이 이름(누르면 홈), 따로 연 화면이면 닫기 줄
+  Widget bar() => widget.inTab
+      ? tabTitle(tr('육아 스타일'), right: kidTag(store.nm, many: store.kids.length > 1, onTap: () => tab.value = 0))
+      : TopBar(tr('육아 스타일 검사'), close: true);
 
   /// 답하는 사람(누르면 바꾸기)
   Widget whoChip() => GestureDetector(
@@ -98,7 +117,7 @@ class _ParScreenState extends State<ParScreen> {
           Expanded(child: rich('**$t** $d', style: small)),
         ]);
     return Frame(
-      top: TopBar(tr('양육 태도 검사'), close: true),
+      top: bar(),
       body: Fit(
           align: Alignment.center,
           col([
@@ -137,10 +156,10 @@ class _ParScreenState extends State<ParScreen> {
     final prev = store.kid.pars.where((x) => x.done && x.who == r.who && x.id != r.id && x.t < r.t).lastOrNull;
     final pres = prev == null ? null : parScore(prev);
     return Frame(
-      top: TopBar(tr('양육 태도 검사'), close: true),
+      top: bar(),
       body: Drill(
           key: ValueKey('par-${r.id}'),
-          tabIndex: -1,
+          tabIndex: widget.inTab ? 5 : -1,
           (open) => {
                 'root': col([
                   Row(children: [Expanded(child: eyebrow(tr('{0} · {1}', [r.date, parGroupLabel(r.g)]))), whoChip()]),
@@ -206,7 +225,7 @@ class _ParScreenState extends State<ParScreen> {
     );
   }
 
-  void info() => popup(context, title: tr('양육 태도 검사 읽는 법'), (c, set) => [
+  void info() => popup(context, title: tr('육아 스타일 검사 읽는 법'), (c, set) => [
         Text(tr('아이 나이에 맞춘 24문항으로 6개 영역을 봅니다. 영역 점수는 네 문항에서 가장 바람직한 답을 100점으로 놓고 계산합니다.'), style: small),
         for (final lv in kParLv)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 118, child: Pill(parLvName(lv), kParLvColor[lv]!)), const SizedBox(width: 6), Expanded(child: Text(PV.lv[lv]![1], style: smallMuted))]),
@@ -309,7 +328,7 @@ class _ParScreenState extends State<ParScreen> {
     final all = store.kid.pars.where((r) => r.done && r.who == who).toList().reversed.toList();
     return col([
       eyebrow(tr('지난 기록')),
-      h2(tr('{0}의 양육 태도 검사 {1}번', [cg(who), all.length])),
+      h2(tr('{0}의 육아 스타일 검사 {1}번', [cg(who), all.length])),
       for (final r in all)
         PaperCard([
           Row(children: [

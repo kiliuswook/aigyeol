@@ -85,7 +85,7 @@ class Kid {
   List<Buy> buys;
   /// 성장 발달 체크 기록(오래된 것부터). dev.dart
   List<DevRec> devs;
-  /// 양육 태도 검사 기록(오래된 것부터, 양육자 여럿 섞임). par.dart
+  /// 육아 스타일 검사 기록(오래된 것부터, 양육자 여럿 섞임). par.dart
   List<ParRec> pars;
   Map<String, dynamic>? ext, inv;
   Kid({String? id, String? key, this.name = '', this.age = '', this.birth = '', this.sex = '', this.fam = '', this.who = '엄마', Map<String, Rec>? recs, List<Buy>? buys, List<DevRec>? devs, List<ParRec>? pars, this.ext, this.inv})
@@ -106,7 +106,7 @@ class Kid {
   DevRec? get devLast => devs.where((r) => r.done).lastOrNull;
   DevRec? get devOpen => devs.where((r) => !r.done).lastOrNull;
 
-  /// 지금 양육자(who)가 마지막으로 끝낸 양육 태도 검사, 하다 만 검사
+  /// 지금 양육자(who)가 마지막으로 끝낸 육아 스타일 검사, 하다 만 검사
   ParRec? get parLast => pars.where((r) => r.done && r.who == who).lastOrNull;
   ParRec? get parOpen => pars.where((r) => !r.done && r.who == who).lastOrNull;
 
@@ -403,7 +403,7 @@ class Store extends ChangeNotifier {
     save();
   }
 
-  // ---------- 양육 태도 검사 ----------
+  // ---------- 육아 스타일 검사 ----------
   /// 새 검사 시작(보상형 광고를 본 뒤). 지금 아이 개월 수로 나이 묶음을 정한다. 같은 양육자의 하다 만 검사는 지우고 새로.
   ParRec? startPar() {
     final mo = devMonths(kid.birth, kid.age).$1;

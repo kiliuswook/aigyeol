@@ -1,4 +1,4 @@
-// 양육 태도 검사 채점·문항 구성
+// 육아 스타일 검사 채점·문항 구성
 import 'package:flutter_test/flutter_test.dart';
 import 'package:childmbti/i18n.dart';
 import 'package:childmbti/par.dart';

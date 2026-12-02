@@ -436,15 +436,16 @@ void main() {
     }
   });
 
-  // 양육 태도 검사: 아이 나이 묶음에 맞는 24문항, 답마다 알아 두기, 양육 유형·영역·해 볼 것·지난 기록
+  // 육아 스타일 검사: 아이 나이 묶음에 맞는 24문항, 답마다 알아 두기, 양육 유형·영역·해 볼 것·지난 기록
   for (final size in const [Size(360, 640), Size(390, 844)]) {
-    testWidgets('양육 태도 검사: 홈 → 광고 → 24문항(알아 두기) → 결과 → 상세 (${size.width.round()}x${size.height.round()})', (t) async {
+    testWidgets('육아 스타일 검사: 홈 → 광고 → 24문항(알아 두기) → 결과 → 상세 (${size.width.round()}x${size.height.round()})', (t) async {
       await boot(t, size);
       final now = DateTime.now(), b = DateTime(now.year, now.month - 40);
       store.setInfo(name: '콩이', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}');
       await t.pumpAndSettle();
       expect(find.text('검사 전 · 나이 맞춤 24문항'), findsOneWidget);
       await t.tap(find.byKey(const Key('home-par-0')));
+      expect(tab.value, 5);
       await t.pumpAndSettle();
       expect(find.textContaining('만 2~3세'), findsWidgets);
       await t.tap(find.text('광고 보고 무료로 검사 시작'));
@@ -480,16 +481,18 @@ void main() {
       expect(find.text('민주적'), findsOneWidget);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
-      await t.tap(find.text('해 볼 것 3가지'));
+      await t.ensureVisible(find.byKey(const Key('par-next')));
+      await t.tap(find.byKey(const Key('par-next')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(Key('par-goal-${res.next.first.id}')));
       await t.pumpAndSettle();
       expect(store.kid.parLast!.goals, [res.next.first.id]);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
+      await t.ensureVisible(find.text('지난 기록'));
       await t.tap(find.text('지난 기록'));
       await t.pumpAndSettle();
-      expect(find.textContaining('양육 태도 검사 1번'), findsOneWidget);
+      expect(find.textContaining('육아 스타일 검사 1번'), findsOneWidget);
     });
   }
 

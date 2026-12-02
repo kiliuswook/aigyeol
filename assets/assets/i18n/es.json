@@ -763,7 +763,7 @@
  "{0} · {1}점": "{0} · {1} pts",
  "검사 전 · 나이 맞춤 24문항": "Sin hacer · 24 preguntas por edad",
  "{0} 답함 ▾": "Responde: {0} ▾",
- "양육 태도 검사": "Test de estilo de crianza",
+ "육아 스타일 검사": "Test de estilo de crianza",
  "나는 {0}에게 어떤 양육자일까요?": "¿Qué tipo de madre o padre soy para {0}?",
  "아이 나이에 맞춰 문항을 고릅니다. {0}의 태어난 해와 달을 넣어 주세요.": "Las preguntas se ajustan a la edad. Añade el año y mes de nacimiento de {0}.",
  "광고 1번을 끝까지 보면 검사가 열려요 · 결제 없음": "Mira un anuncio completo para abrir el test · sin pago",
@@ -779,7 +779,7 @@
  "**이번 주 먼저** {0}": "**Primero esta semana** {0}",
  "때리거나 거칠게 대한 적이 있다고 솔직하게 답해 주셨어요. 그 순간을 돌아본 것만으로도 변화는 시작돼요. 긍정 훈육에서 바꿀 방법을 확인해 보세요.": "Compartiste con honestidad que has pegado o tratado con brusquedad a tu peque. Reflexionar sobre ese momento ya es el inicio del cambio. Revisa Disciplina positiva para ver qué probar.",
  "해 볼 것 {0}가지": "{0} cosas para probar",
- "양육 태도 검사 읽는 법": "Cómo leer el test de crianza",
+ "육아 스타일 검사 읽는 법": "Cómo leer el test de crianza",
  "아이 나이에 맞춘 24문항으로 6개 영역을 봅니다. 영역 점수는 네 문항에서 가장 바람직한 답을 100점으로 놓고 계산합니다.": "24 preguntas según la edad cubren 6 áreas. Cada área toma como 100 las mejores respuestas de sus cuatro preguntas.",
  "양육 유형은 발달심리학자 바움린드(Baumrind)의 양육 유형 이론을 바탕으로, 따뜻함(애정·함께하기·공감)과 체계(규칙·미디어)의 두 축, 그리고 거친 훈육이 있는지로 나눕니다.": "El estilo de crianza se basa en la teoría de la psicóloga Diana Baumrind: dos ejes, calidez (cariño, tiempo juntos, empatía) y estructura (reglas, pantallas), y si hay disciplina dura.",
  "문항과 판정 기준은 공개된 양육 연구와 소아과 권고(WHO·미국소아과학회 등)를 참고해 만든 자체 문항이며, 진단 도구가 아닙니다. 한두 달 뒤 다시 검사해 달라진 점을 확인해 보세요.": "Las preguntas y criterios son propios, basados en investigación publicada y recomendaciones pediátricas (OMS, Academia Americana de Pediatría, etc.). No es una herramienta de diagnóstico. Repite el test en uno o dos meses para ver qué cambió.",
@@ -799,11 +799,11 @@
  "이번 주 해 볼 것": "Para probar esta semana",
  "작은 것 하나부터 바꿔 봐요": "Empieza con un pequeño cambio",
  "해 볼 것을 누르면 다짐으로 남아요. 한두 달 뒤 다시 검사해 점수가 어떻게 달라졌는지 확인해 보세요.": "Toca una acción para guardarla como compromiso. Repite el test en uno o dos meses para ver cómo cambian tus puntajes.",
- "{0}의 양육 태도 검사 {1}번": "Tests de crianza de {0}: {1}",
+ "{0}의 육아 스타일 검사 {1}번": "Tests de crianza de {0}: {1}",
  "{0}점": "{0} pts",
  "{0} · 최근 한 달의 나": "{0} · Yo en el último mes",
  "알아 두기": "Bueno saber",
  "결과 보기": "Ver resultados",
  "답 바꾸기": "Cambiar respuesta",
- "양육 태도": "Crianza"
+ "육아 스타일": "Crianza"
 }

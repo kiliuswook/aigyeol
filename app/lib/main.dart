@@ -21,6 +21,7 @@ import 'ui/report.dart';
 import 'ui/more.dart';
 import 'ui/today.dart';
 import 'ui/dev.dart' show DevScreen;
+import 'ui/par.dart' show ParScreen;
 import 'ui/sibling.dart' show sibOther;
 import 'ui/links.dart' show initKakao;
 import 'deeplink.dart';
@@ -83,7 +84,7 @@ Future<void> main() async {
 
 /// 아래 메뉴: 0 홈(모든 아이 요약·바로 가기), 1 기질·성격(검사·리포트), 2 더보기(가족 초대·공유, 계정, 안내),
 /// 3 오늘(미션·약속·상황 카드), 4 성장 발달(발달 체크·키 몸무게).
-/// 화면에 놓이는 순서는 홈 · 기질·성격 · 성장 발달 · 오늘 · 더보기(번호는 예전 그대로 두어 tab.value = 1 이 기질·성격).
+/// 화면에 놓이는 순서는 홈 · 기질·성격 · 성장 발달 · 육아 스타일 · 오늘 · 더보기(번호는 예전 그대로 두어 tab.value = 1 이 기질·성격, 5 가 육아 스타일).
 final tab = ValueNotifier<int>(0);
 
 class App extends StatelessWidget {
@@ -132,7 +133,7 @@ class Shell extends StatelessWidget {
               listenable: Listenable.merge([store, sibOther]),
               // 보고 있는 탭만 다시 그린다. 안 보이는 탭은 열 때 한 번 다시 그린다(검사 중 답할 때마다 세 탭을 모두 그리지 않게).
               builder: (ctx, _) => IndexedStack(index: i, children: [
-                for (var k = 0; k < 5; k++) _TabPage(active: i == k, build: () => switch (k) { 0 => HomeView(), 1 => ReportView(), 2 => MoreView(), 3 => TodayView(), _ => DevScreen(inTab: true) }),
+                for (var k = 0; k < 6; k++) _TabPage(active: i == k, build: () => switch (k) { 0 => HomeView(), 1 => ReportView(), 2 => MoreView(), 3 => TodayView(), 4 => DevScreen(inTab: true), _ => ParScreen(inTab: true) }),
               ]),
             ),
           ),
@@ -143,7 +144,7 @@ class Shell extends StatelessWidget {
               child: SafeArea(
                 top: false,
                 child: Row(children: [
-                  for (final (k, label, icon) in [(0, tr('홈'), 'tab_home'), (1, tr('기질·성격'), 'tab_temp'), (4, tr('성장 발달'), 'tab_grow'), (3, tr('오늘'), 'tab_today'), (2, tr('더보기'), 'tab_more')])
+                  for (final (k, label, icon) in [(0, tr('홈'), 'tab_home'), (1, tr('기질·성격'), 'tab_temp'), (4, tr('성장 발달'), 'tab_grow'), (5, tr('육아 스타일'), 'tab_par'), (3, tr('오늘'), 'tab_today'), (2, tr('더보기'), 'tab_more')])
                     Expanded(
                       child: InkWell(
                         onTap: () => tab.value = k,

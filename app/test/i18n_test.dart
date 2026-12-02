@@ -152,9 +152,9 @@ void main() {
     await check(t, 'dev info');
   });
 
-  // 양육 태도 검사: 나이 묶음마다(만 2세 전·만 6세 이상) 문항·알아 두기·결과·상세
+  // 육아 스타일 검사: 나이 묶음마다(만 2세 전·만 6세 이상) 문항·알아 두기·결과·상세
   for (final mo in [10, 80]) {
-    testWidgets('$code: 양육 태도 검사 $mo개월 (360x640)', (t) async {
+    testWidgets('$code: 육아 스타일 검사 $mo개월 (360x640)', (t) async {
       await boot(t, code);
       final now = DateTime.now(), b = DateTime(now.year, now.month - mo);
       store.setInfo(name: 'Kongi', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}', sex: 'F');

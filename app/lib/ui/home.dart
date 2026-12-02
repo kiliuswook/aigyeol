@@ -9,7 +9,7 @@ import '../main.dart';
 import '../scoring.dart';
 import '../store.dart';
 import 'flow.dart';
-import 'par.dart' show openPar, parStatus;
+import 'par.dart' show parStatus;
 import 'kit.dart';
 import 'share.dart' show enterCode, inviteCg, openShare;
 import 'setup.dart';
@@ -146,10 +146,7 @@ class HomeView extends StatelessWidget {
       line(Key('home-temp-$i'), 'i_doc', tr('기질·성격'), tv, () => go(k.id, 1), color: tc),
       line(Key('home-dev-$i'), 'i_check', tr('성장 발달'), devLine(k), () => go(k.id, 4)),
       line(Key('home-today-$i'), 'i_chat', tr('오늘'), todayLine(k), () => go(k.id, 3)),
-      line(Key('home-par-$i'), 'i_heart', tr('양육 태도'), parStatus(k), () {
-        store.setKid(k.id);
-        openPar(context);
-      }),
+      line(Key('home-par-$i'), 'i_heart', tr('육아 스타일'), parStatus(k), () => go(k.id, 5)),
     ];
     return NineBox(nCard,
         padding: const EdgeInsets.fromLTRB(16, 10, 12, 12),
