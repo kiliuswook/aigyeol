@@ -21,6 +21,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatf
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'links.dart';
+import 'report.dart' show reportInfo;
 
 /// 언어 고르기. 처음에는 휴대폰 언어를 따른다.
 Future<void> langPopup(BuildContext context) => popup(context, title: langCode == 'en' ? 'Language' : '${tr('언어')} · Language', (c, set) => [
@@ -98,6 +99,8 @@ class MoreView extends StatelessWidget {
                   SetRow(tr('초대 코드 입력'), 'i_send', onTap: () => enterCode(context)),
                   if (back != null) SetRow(back.title, 'i_send', onTap: back.onTap),
                   if (rec != null) SetRow(rec.title, 'i_share', onTap: rec.onTap),
+                  // 2026-12-02 원더: 기질·성격 탭에서 옮김
+                  SetRow(tr('검사 정보와 읽는 법'), 'i_doc', onTap: () => reportInfo(context)),
                   SetRow(tr('앱 평가하기'), 'i_star', onTap: upgrade.openStore),
                   // 유럽·영국 등 광고 동의가 필요한 곳에서만 보인다
                   if (adOpt) SetRow(tr('광고 개인정보 설정'), 'i_lock', onTap: ads.showPrivacyOptions),

@@ -11,7 +11,7 @@ import 'insight.dart';
 import '../stats.dart';
 import 'kit.dart';
 import 'peer.dart';
-import 'share.dart' show inviteCg, openShare;
+import 'share.dart' show inviteCg;
 import 'setup.dart';
 import 'sibling.dart';
 
@@ -31,7 +31,7 @@ class _ReportViewState extends State<ReportView> {
       final n = answered(cur.ans), nm = store.nm;
       final other = store.demo != null ? null : store.kid.recs.entries.where((e) => e.key != store.kid.who && fullDone(e.value.ans) && e.value.paid).firstOrNull;
       return Frame(
-        top: col(gap: 8, [tabTitle(tr('기질·성격')), switcher()]),
+        top: tabTitle(tr('기질·성격')),
         body: NineBox(nCard,
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
             child: Column(children: [
@@ -49,6 +49,8 @@ class _ReportViewState extends State<ReportView> {
                 const SizedBox(height: 6),
                 FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [Tag(tr('무료')), const SizedBox(width: 6), Tag(tr('66문항')), const SizedBox(width: 6), Tag(tr('약 10분'))])),
               ],
+              // 답하는 사람: 누르면 양육자를 골라 검사(2026-12-02 원더)
+              if (store.demo == null) Center(key: const Key('rep-who'), child: linkBtn(tr('답하는 사람: {0} ▾', [cg(store.kid.who)]), () => testPicker(context))),
             ])),
         foot: [
           Btn(cur.paid ? tr('검사 이어서 하기 ({0}/{1})', [n, C.items.length]) : tr('광고 보고 무료로 검사 시작'), () => startFull(context), kind: BtnKind.dark),
@@ -62,23 +64,27 @@ class _ReportViewState extends State<ReportView> {
     }
     final r = score(cur.ans);
     // 탭은 같은 폭으로 한 줄에 다 들어간다(360폭·긴 언어에서 넘치지 않게, 2026-11-28). 글자는 칸에 맞춰 줄어든다
-    Widget tabBtn(String id, String t) => Expanded(
-        child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => setState(() => rtab = id),
-            child: NineBox(rtab == id ? nChipOn : nChip,
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
-                child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(_twoLine(t), maxLines: 2, textAlign: TextAlign.center, style: disp(_twoLine(t) == t ? 17 : 15, color: rtab == id ? kOnAccent : kMuted).copyWith(height: 1.1)))))));
+    // 2026-12-02 원더: 버튼처럼 보여 탭 같지 않다 → 한 줄 틀 안에서 고른 칸만 채운 탭 막대(세그먼트)로
+    Widget tabBtn(String id, String t) {
+      final on = rtab == id;
+      final label = Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(_twoLine(t), maxLines: 2, textAlign: TextAlign.center, style: disp(_twoLine(t) == t ? 17 : 15, color: on ? kOnAccent : kMuted).copyWith(height: 1.1))));
+      return Expanded(
+          child: GestureDetector(
+              key: Key('rtab-$id'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() => rtab = id),
+              child: on
+                  ? NineBox(nChipOn, padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: label)
+                  : Padding(padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: label)));
+    }
     return Frame(
-      top: col(gap: 8, [
-        switcher(),
-        Row(children: [
-          tabBtn('temp', tr('기질')), const SizedBox(width: 4), tabBtn('grow', tr('자라는 힘')),
-          const SizedBox(width: 4), tabBtn('cg', tr('양육자 비교')), const SizedBox(width: 4), tabBtn('chg', tr('달라진 점')),
-          // 아이가 둘 이상이면 형제 궁합
-          if (store.kids.length > 1 && store.demo == null) ...[const SizedBox(width: 4), tabBtn('sib', tr('형제'))],
-        ]),
-      ]),
+      top: NineBox(nSoft,
+          padding: const EdgeInsets.all(4),
+          child: Row(children: [
+            tabBtn('temp', tr('기질')), tabBtn('grow', tr('자라는 힘')), tabBtn('cg', tr('양육자 비교')), tabBtn('chg', tr('달라진 점')),
+            // 아이가 둘 이상이면 형제 궁합
+            if (store.kids.length > 1 && store.demo == null) tabBtn('sib', tr('형제')),
+          ])),
       // 탭·아이·양육자가 바뀌면 요약 화면부터
       body: Drill(
           key: ValueKey('$rtab-${store.kid.id}-${store.kid.who}-${sibOther.value}'),
@@ -96,44 +102,6 @@ class _ReportViewState extends State<ReportView> {
         for (var i = 1; i < pages.length; i++) 'p$i': pages[i],
       };
 
-  /// 지금 아이(홈에서 고름)와 양육자 고르기. 2026-11-28: 양육자 칩을 하나로 묶어 360폭에서도 넘치지 않게 했다.
-  /// 양육자 칩을 누르면 가운데 팝업에서 다른 양육자를 고르거나 답하는 사람을 추가한다.
-  Widget switcher() {
-    final kid = store.kid, ks = store.kids, all = kid.cgs;
-    String lab(MapEntry<String, Rec> e) => '${cg(e.key)} · ${fullDone(e.value.ans) ? score(e.value.ans).code : '${answered(e.value.ans)}/${C.items.length}'}';
-    final cur = all.where((e) => e.key == kid.who).firstOrNull;
-    return chipRow([
-      // 아이는 홈에서 고른다. 아이가 둘 이상이면 이름 칩을 누르면 홈으로
-      if (ks.length > 1 && store.demo == null) ChipBtn('${store.nm} ▸', onTap: () => tab.value = 0),
-      if (cur != null)
-        ChipBtn('${lab(cur)}  ▾', on: true, onTap: () => popup(context, title: tr('누구의 답을 볼까요?'), (c, set) => [
-              chips([
-                for (final e in all)
-                  ChipBtn(lab(e), on: e.key == kid.who, onTap: () {
-                    store.setWho(e.key);
-                    Navigator.of(c).pop();
-                  }),
-              ]),
-              if (store.demo == null)
-                Btn(tr('+ 답하는 사람 추가'), () {
-                  Navigator.of(c).pop();
-                  addWho(context, invite: () => inviteCg(context));
-                }, kind: BtnKind.ghost),
-            ])),
-      if (all.length < 2 && store.demo == null) ChipBtn(tr('+ 추가'), onTap: () => addWho(context, invite: () => inviteCg(context))),
-    ]);
-  }
-
-  void info(Result r) {
-    final kid = store.kid;
-    popup(context, title: tr('검사 정보와 결과 읽는 법'), (c, set) => [
-          rich(tr('66문항 · 5점 척도 · 응답 일관성 **{0}** · 잘 모르겠다 {1}문항', [r.cons ?? tr('판단 불가'), r.unk]), style: small),
-          muted(
-              tr("이 보고서는 {0}가 관찰한 내용을 바탕으로 하므로 평가자의 시선이 반영됩니다. 다른 양육자가 답하면 결과가 달라질 수 있으며, '양육자 비교' 탭에서 나란히 볼 수 있습니다.{1} 점수는 또래와 비교한 순위가 아니라 문항 응답으로 본 아이 안의 경향입니다. 기질에는 좋고 나쁨이 없으며, 이 검사는 의학적 진단이나 발달 평가를 대신하지 않습니다.", [cg(kid.who), r.cons == tr('낮음') ? tr(' 이번 응답은 비슷한 문항 사이에 답이 엇갈린 경우가 많아, 시간을 두고 다시 검사해 보기를 권합니다.') : ''])),
-          muted(tr('막대 가운데 옅은 띠는 균형 구간(40~60)입니다. 끝에 가까울수록 뚜렷합니다.')),
-        ]);
-  }
-
   List<(String, Color)> letters(Result r) => [for (final x in r.ax) (x.letter, x.a.color)];
 
   // ---------- 기질 탭 ----------
@@ -149,7 +117,7 @@ class _ReportViewState extends State<ReportView> {
           const SizedBox(width: 8),
           Expanded(
               child: col([
-            eyebrow(tr('정밀검사 결과 · {0}', [cur.date])),
+            eyebrow(tr('정밀검사 결과 · {0}', ['${cg(kid.who)} · ${cur.date}'])),
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: codeText(letters(r), size: 42)),
             Text(C.nick[r.code]!, style: disp(23)),
           ], gap: 0, x: CrossAxisAlignment.start)),
@@ -182,10 +150,8 @@ class _ReportViewState extends State<ReportView> {
           const SizedBox(width: 8),
           Expanded(child: Btn(tr('강점 · 살펴볼 점'), () => open('st'), kind: BtnKind.ghost, dense: true)),
         ]),
-        Wrap(alignment: WrapAlignment.spaceBetween, children: [
-          linkBtn(tr('검사 정보와 읽는 법'), () => info(r)),
-          if (store.demo == null) linkBtn(tr('공유 · 다시 검사'), () => open('next')),
-        ]),
+        // 2026-12-02 원더: 공유는 홈 아이 카드, 검사 정보·읽는 법은 더보기로. 여기에는 양육자를 고르고 하는 '검사하기'만
+        if (store.demo == null) Btn(key: const Key('rep-test'), tr('검사하기'), () => testPicker(context), kind: BtnKind.ghost, dense: true),
       ], gap: tight(context) ? 4 : 10),
       for (var i = 0; i < r.ax.length; i++) 'ax$i': axisPage(r.ax[i]),
       'say': col([
@@ -211,16 +177,6 @@ class _ReportViewState extends State<ReportView> {
             Expanded(child: Text(showWatch ? C.poles[x.letter]!.wa : C.poles[x.letter]!.st, style: body)),
           ]),
       ], gap: 14),
-      'next': col([
-        h2(tr('이제 무엇을 할까요?')),
-        // 가족 연결 코드로 이어진 아이는 결과가 저절로 합쳐지므로 결과 카드 공유만
-        if (kid.inv != null && kid.fam.isEmpty)
-          Tile(tr('{0}에게 결과 보내기', [kid.inv!['from'] ?? tr('가족')]), icon: 'i_share', sub: tr('유형과 별명만 보냅니다'), onTap: () => openShare(context, tr('결과 보내기')))
-        else
-          Tile(tr('결과 카드 공유하기'), icon: 'i_share', sub: tr('결과 화면을 그림으로 보냅니다'), onTap: () => openShare(context, tr('결과 공유'))),
-        Tile(tr('다른 양육자도 검사하기'), icon: 'i_heart', sub: tr('서로 다르게 본 점을 비교해요'), onTap: () => addWho(context, invite: () => inviteCg(context))),
-        Tile(tr('다시 검사하기'), icon: 'i_retry', sub: tr('시간이 지나 달라진 점을 봅니다'), onTap: () => startRetest(context)),
-      ]),
     };
   }
 
@@ -891,4 +847,61 @@ String _twoLine(String t) {
     if (t[i] == ' ' && (best < 0 || (i - t.length / 2).abs() < (best - t.length / 2).abs())) best = i;
   }
   return '${t.substring(0, best)}\n${t.substring(best + 1)}';
+}
+
+/// 검사 정보와 결과 읽는 법(2026-12-02 더보기 탭으로 옮김). 지금 아이·양육자의 결과가 있으면 그 응답 정보도.
+void reportInfo(BuildContext context) {
+  final kid = store.kid, cur = store.cur, r = fullDone(cur.ans) ? score(cur.ans) : null;
+  popup(context, title: tr('검사 정보와 결과 읽는 법'), (c, set) => [
+        if (r != null) rich(tr('66문항 · 5점 척도 · 응답 일관성 **{0}** · 잘 모르겠다 {1}문항', [r.cons ?? tr('판단 불가'), r.unk]), style: small),
+        muted(
+            tr("이 보고서는 {0}가 관찰한 내용을 바탕으로 하므로 평가자의 시선이 반영됩니다. 다른 양육자가 답하면 결과가 달라질 수 있으며, '양육자 비교' 탭에서 나란히 볼 수 있습니다.{1} 점수는 또래와 비교한 순위가 아니라 문항 응답으로 본 아이 안의 경향입니다. 기질에는 좋고 나쁨이 없으며, 이 검사는 의학적 진단이나 발달 평가를 대신하지 않습니다.", [cg(kid.who), r != null && r.cons == tr('낮음') ? tr(' 이번 응답은 비슷한 문항 사이에 답이 엇갈린 경우가 많아, 시간을 두고 다시 검사해 보기를 권합니다.') : ''])),
+        muted(tr('막대 가운데 옅은 띠는 균형 구간(40~60)입니다. 끝에 가까울수록 뚜렷합니다.')),
+      ]);
+}
+
+/// 검사하기(2026-12-02 원더: "다시 검사 대신 검사하기 버튼을 두고, 양육자 선택 후 검사하기 진행"):
+/// 누가 답할지 고르면 그 사람의 상태에 맞게 처음 검사 · 이어서 하기 · 다시 검사하기. 결과가 있는 사람은 결과 보기도.
+Future<void> testPicker(BuildContext context) {
+  final kid = store.kid;
+  var sel = kid.who;
+  String st(String n) {
+    final r = kid.recs[n];
+    if (r == null) return '';
+    if (fullDone(r.ans)) return score(r.ans).code;
+    return r.paid ? '${answered(r.ans)}/${C.items.length}' : '';
+  }
+  final names = [...kCgl.where((n) => n != kOtherCg), ...kid.recs.keys.where((n) => !kCgl.contains(n))];
+  return popup(context, title: tr('누가 답하나요?'), (c, set) {
+    final r = kid.recs[sel], done = r != null && fullDone(r.ans), part = r != null && r.paid && !done;
+    void go(Future<void> Function(BuildContext) f) {
+      Navigator.of(c).pop();
+      store.setWho(sel);
+      f(context);
+    }
+    return [
+      chips([
+        for (final n in names) ChipBtn(st(n).isEmpty ? cg(n) : '${cg(n)} · ${st(n)}', on: n == sel, onTap: () => set(() => sel = n)),
+        ChipBtn(tr('{0} (이름 적기)', [cg(kOtherCg)]), onTap: () async {
+          final n = await askCgName(c, taken: kid.recs.keys.toSet());
+          if (n != null) set(() => sel = n);
+        }),
+      ]),
+      if (!names.contains(sel)) Text(cg(sel), style: const TextStyle(fontWeight: FontWeight.w700)),
+      Btn(
+          key: const Key('pick-go'),
+          done ? tr('다시 검사하기') : part ? tr('검사 이어서 하기 ({0}/{1})', [answered(r.ans), C.items.length]) : tr('광고 보고 무료로 검사 시작'),
+          () => go(done ? startRetest : startFull),
+          kind: BtnKind.dark),
+      if (done && sel != kid.who)
+        Center(child: linkBtn(tr('{0}의 결과 보기', [cg(sel)]), () {
+          Navigator.of(c).pop();
+          store.setWho(sel);
+        })),
+      Btn(tr('다른 휴대폰으로 초대하기'), () {
+        Navigator.of(c).pop();
+        inviteCg(context);
+      }, kind: BtnKind.ghost),
+    ];
+  });
 }

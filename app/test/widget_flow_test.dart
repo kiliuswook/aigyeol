@@ -276,19 +276,9 @@ void main() {
       await t.pumpAndSettle();
       await walk(t);
     }
-    // 양육자를 바꾸면 그 사람의 결과로 바뀐다(2026-11-28: 양육자 칩 하나 → 가운데 팝업에서 고른다)
-    await t.tap(find.textContaining('엄마 · ').first);
-    await t.pumpAndSettle();
-    expect(find.text('누구의 답을 볼까요?'), findsOneWidget);
-    await t.tap(find.textContaining('아빠 · ').last);
-    await t.pumpAndSettle();
-    expect(store.kid.who, '아빠');
-    expect(find.textContaining(store.kid.who == '아빠' ? 'ESTP' : 'ISTJ'), findsWidgets);
-    await t.tap(find.textContaining('아빠 · ').first);
-    await t.pumpAndSettle();
-    await t.tap(find.textContaining('엄마 · ').last);
-    await t.pumpAndSettle();
-    expect(find.textContaining(store.kid.who == '아빠' ? 'ESTP' : 'ISTJ'), findsWidgets);
+    // 2026-12-02: 맨 위 아이·양육자 줄은 없앴다(양육자 비교 탭에서 나란히 본다). 샘플에서는 검사하기도 없다
+    expect(find.textContaining('누구의 답을 볼까요?'), findsNothing);
+    expect(find.byKey(const Key('rep-test')), findsNothing);
     await t.tap(find.byKey(const Key('sample-close')));
     await t.pumpAndSettle();
     expect(store.demo, isNull);
@@ -299,7 +289,7 @@ void main() {
     tab.value = 2;
     await t.pumpAndSettle();
     // 2026-11-29 설정 단순하게: 줄 한 묶음, 홈과 겹치는 칸·설명 문단 없음
-    for (final x in ['내 계정', '언어 · Language', '초대 코드 입력', '앱 추천', '앱 평가하기', '개인정보처리방침', '앱 정보']) {
+    for (final x in ['내 계정', '언어 · Language', '가족 초대', '초대 코드 입력', '앱 추천', '검사 정보와 읽는 법', '앱 평가하기', '개인정보처리방침', '앱 정보']) {
       expect(find.text(x), findsOneWidget, reason: x);
     }
     for (final x in ['함께 보기', '내 정보', '양육자 초대', '결과 공유', '이용 안내', '받은 링크 열기']) {
@@ -660,5 +650,28 @@ void main() {
     await t.flingFrom(const Offset(30, 200), const Offset(250, 0), 1500);
     await t.pumpAndSettle();
     expect(tab.value, 5);
+  });
+
+  testWidgets('기질·성격: 맨 위 줄 없이 탭 막대, 검사하기 → 양육자 고르기 → 그 사람 검사', (t) async {
+    await boot(t, const Size(360, 640));
+    store.setInfo(name: '콩이');
+    for (final it in C.items) {
+      store.answer(it, 5);
+    }
+    tab.value = 1;
+    await t.pumpAndSettle();
+    expect(find.text('+ 추가'), findsNothing);
+    expect(find.byKey(const Key('rtab-grow')), findsOneWidget);
+    await t.tap(find.byKey(const Key('rep-test')));
+    await t.pumpAndSettle();
+    expect(find.text('누가 답하나요?'), findsOneWidget);
+    expect(find.text('다시 검사하기'), findsOneWidget);
+    await t.tap(find.text('아빠'));
+    await t.pumpAndSettle();
+    expect(find.text('광고 보고 무료로 검사 시작'), findsOneWidget);
+    await t.tap(find.byKey(const Key('pick-go')));
+    await t.pumpAndSettle();
+    expect(store.kid.who, '아빠');
+    expect(t.takeException(), isNull);
   });
 }
