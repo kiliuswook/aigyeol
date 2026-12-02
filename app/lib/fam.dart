@@ -14,7 +14,6 @@ import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
-import 'scoring.dart';
 import 'store.dart';
 import 'sync.dart';
 
@@ -125,7 +124,7 @@ class Fam {
   DateTime? _last;
 
   /// 연결된 아이마다 다른 휴대폰의 결과를 받아 합친다. 앱을 켤 때·돌아올 때·리포트를 열 때. [force] 아니면 20초에 한 번.
-  /// 초대받아 처음 검사하는 사람은 자기 검사를 마칠 때까지 다른 사람 결과를 받지 않는다(서로의 답에 끌리지 않게).
+  /// 초대받은 사람도 연결하자마자 받는다(2026-12-02 원더: 가족 초대, 초대를 받으면 데이터가 공유된다).
   Future<void> pull({bool force = false}) async {
     if (!ready) return;
     final now = DateTime.now();
@@ -133,7 +132,6 @@ class Fam {
     _last = now;
     var changed = false;
     for (final k in store.kids.where((k) => k.fam.isNotEmpty)) {
-      if (k.inv != null && !fullDone(k.cur.ans)) continue;
       final d = await read(k.fam);
       final recs = d?['recs'];
       if (recs is! Map) continue;

@@ -80,23 +80,32 @@ class _LandScreenState extends State<LandScreen> {
       body = [
         PaperCard([
           eyebrow(tr('초대장')),
-          h1(tr('{0} {1} 기질검사에 초대했어요', [ga(cg(f)), n])),
-          p(tr("{0}{1}를 떠올리며 66문항에 답하면, {2}가 본 결과와 나란히 비교할 수 있습니다. 서로의 답은 보이지 않으니 내 눈에 보이는 모습대로 답해 주세요.", [n, '${d['a'] ?? ''}'.isEmpty ? '' : '(${ageTx('${d['a']}')})', cg(f)])),
+          h1(tr('{0} 가족으로 초대했어요', [ga(cg(f))])),
+          p(tr('앱에서 {0}의 기질 결과와 기록을 함께 볼 수 있어요.', [n])),
           muted(tr('나는')),
           chips([for (final x in roles) ChipBtn(cg(x), on: role == x, onTap: () => setState(() => role = x))]),
-          Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-            Text(tr('무료'), style: disp(34)),
-            const SizedBox(width: 8),
-            Text(tr('광고 1번 보고 검사'), style: smallMuted),
-          ]),
-          Btn(tr('검사 시작하기'), () {
-            l.kind == 'fam' ? store.joinFam(l.code!, d, role) : store.joinInvite(d, role);
-            Navigator.of(context).pop();
-            startFull(context);
-          }),
-          muted(l.kind == 'fam'
-              ? tr("다 마치면 결과가 {0}의 앱 '양육자 비교'에 저절로 합쳐지고, {0}의 결과도 이 휴대폰에서 볼 수 있어요.", [cg(f)])
-              : tr('다 마치면 결과를 {0}에게 보내는 버튼이 나옵니다.', [cg(f)])),
+          if (l.kind == 'fam') ...[
+            // 가족 연결: 연결하면 바로 그 아이의 기록이 이 휴대폰에 온다. 검사는 원할 때 한다.
+            Btn(tr('가족 연결하기'), () {
+              store.joinFam(l.code!, d, role);
+              fam.pull(force: true);
+              tab.value = 0;
+              Navigator.of(context).pop();
+            }),
+            Btn(tr('연결하고 검사 시작하기'), () {
+              store.joinFam(l.code!, d, role);
+              fam.pull(force: true);
+              Navigator.of(context).pop();
+              startFull(context);
+            }, kind: BtnKind.ghost),
+          ] else ...[
+            Btn(tr('검사 시작하기'), () {
+              store.joinInvite(d, role);
+              Navigator.of(context).pop();
+              startFull(context);
+            }),
+            muted(tr('다 마치면 결과를 {0}에게 보내는 버튼이 나옵니다.', [cg(f)])),
+          ],
         ])
       ];
     } else if (l.kind == 'res') {

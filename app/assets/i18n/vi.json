@@ -745,5 +745,11 @@
  "체크 전": "Chưa kiểm tra",
  "오늘 미션 1개": "1 nhiệm vụ hôm nay",
  "켜짐": "Bật",
- "앱 정보": "Thông tin ứng dụng"
+ "앱 정보": "Thông tin ứng dụng",
+ "{0} 가족으로 초대했어요": "{0} đã mời bạn vào gia đình",
+ "앱에서 {0}의 기질 결과와 기록을 함께 볼 수 있어요.": "Cùng xem kết quả khí chất và ghi chép của {0} trong ứng dụng.",
+ "받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.": "Người nhận mở liên kết bằng ứng dụng, hoặc nhập mã ở Thêm > 'Nhập mã mời' là được kết nối.",
+ "가족 연결하기": "Kết nối gia đình",
+ "연결하고 검사 시작하기": "Kết nối và bắt đầu kiểm tra",
+ "{0}의 결과 보기": "Xem kết quả của {0}"
 }

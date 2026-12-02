@@ -28,10 +28,11 @@ Future<void> openPrivacy() => launchUrl(Uri.parse(privacyUrl()), mode: LaunchMod
       final code = score(store.cur.ans).code;
       return (tr("우리 아이는 {0} '{1}'", [code, C.nick[code]]), tr('만 2~7세 아이 기질을 MBTI처럼 네 글자로. 우리 아이 MBTI도 알아보세요.'), Store.typeUrl(code));
     case 'invite':
-      final t = eun(tr('{0}의 눈으로 본 {1}는 어떤 아이일까요? 따로 답하고 결과를 나란히 비교해요.', [cg(role), nm]), nm);
-      if (code == null) return (tr('{0} {1} 기질검사에 초대했어요', [ga(cg(k.who)), nm]), t, store.inviteUrl(role));
+      // 가족 초대: 받는 사람의 역할은 묻지 않는다(받은 사람이 앱에서 고름)
+      final t = tr('앱에서 {0}의 기질 결과와 기록을 함께 볼 수 있어요.', [nm]);
+      if (code == null) return (tr('{0} 가족으로 초대했어요', [ga(cg(k.who))]), t, store.inviteUrl(role));
       return (
-        tr('{0} {1} 기질검사에 초대했어요', [ga(cg(k.who)), nm]),
+        tr('{0} 가족으로 초대했어요', [ga(cg(k.who))]),
         '$t\n${tr('초대 코드 {0} · 앱을 설치한 뒤 더보기의 \'초대 코드 입력\'에 넣어도 됩니다.', [Fam.show(code)])}',
         Store.famUrl(code, role)
       );

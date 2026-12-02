@@ -29,6 +29,7 @@ class _ReportViewState extends State<ReportView> {
     final cur = store.cur;
     if (!fullDone(cur.ans)) {
       final n = answered(cur.ans), nm = store.nm;
+      final other = store.demo != null ? null : store.kid.recs.entries.where((e) => e.key != store.kid.who && fullDone(e.value.ans) && e.value.paid).firstOrNull;
       return Frame(
         top: col(gap: 8, [tabTitle(tr('기질·성격')), switcher()]),
         body: NineBox(nCard,
@@ -51,7 +52,11 @@ class _ReportViewState extends State<ReportView> {
             ])),
         foot: [
           Btn(cur.paid ? tr('검사 이어서 하기 ({0}/{1})', [n, C.items.length]) : tr('광고 보고 무료로 검사 시작'), () => startFull(context), kind: BtnKind.dark),
-          Center(child: linkBtn(tr('샘플 리포트 먼저 보기'), () => showSample(context))),
+          // 가족이 먼저 검사한 결과가 있으면(가족 연결로 받은 기록) 그 결과를 바로 볼 수 있다
+          if (other != null)
+            Center(child: linkBtn(tr('{0}의 결과 보기', [cg(other.key)]), () => setState(() => store.setWho(other.key))))
+          else
+            Center(child: linkBtn(tr('샘플 리포트 먼저 보기'), () => showSample(context))),
         ],
       );
     }

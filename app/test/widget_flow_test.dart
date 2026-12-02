@@ -194,7 +194,9 @@ void main() {
       await t.ensureVisible(find.text('다른 휴대폰으로 초대 보내기'));
       await t.tap(find.text('다른 휴대폰으로 초대 보내기'));
       await t.pumpAndSettle();
-      expect(find.textContaining('검사하게 초대'), findsOneWidget);
+      // 가족 초대 창: 초대 코드 칸이 있고, 누구를 초대할지는 묻지 않는다
+      expect(find.byKey(const Key('fam-code')), findsOneWidget);
+      expect(find.text('누구를 초대하나요?'), findsNothing);
       expect(tab.value, 1);
       await t.tap(find.byKey(const Key('popup-close')));
       await t.pumpAndSettle();

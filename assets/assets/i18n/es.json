@@ -745,5 +745,11 @@
  "체크 전": "Sin revisar",
  "오늘 미션 1개": "1 misión hoy",
  "켜짐": "Activadas",
- "앱 정보": "Acerca de la app"
+ "앱 정보": "Acerca de la app",
+ "{0} 가족으로 초대했어요": "{0} te invitó a unirte a la familia",
+ "앱에서 {0}의 기질 결과와 기록을 함께 볼 수 있어요.": "Vean juntos en la app los resultados y registros de temperamento de {0}.",
+ "받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.": "Se conectan abriendo el enlace en la app o introduciendo el código en Más > 'Introducir código'.",
+ "가족 연결하기": "Conectar como familia",
+ "연결하고 검사 시작하기": "Conectar y empezar el test",
+ "{0}의 결과 보기": "Ver los resultados de {0}"
 }

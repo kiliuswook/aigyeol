@@ -466,7 +466,7 @@ class Store extends ChangeNotifier {
   static String typeUrl(String code) => '$kGo#t=$code';
   static const appUrl = '$kGo#r=app';
   /// 가족 연결 코드 초대. w: 초대한 사람이 고른 상대 역할(받는 화면에서 먼저 골라 둠)
-  static String famUrl(String code, String role) => '$kGo#f=$code&w=${Uri.encodeComponent(role)}';
+  static String famUrl(String code, String role) => '$kGo#f=$code${role.isEmpty ? '' : '&w=${Uri.encodeComponent(role)}'}';
 
   /// 초대 받기: 같은 아이(key)가 있으면 그 아이로, 없으면 새 아이로. 고른 역할로 검사를 시작할 수 있게 한다.
   void joinInvite(Map d, String role) {

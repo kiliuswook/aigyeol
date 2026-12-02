@@ -9,7 +9,6 @@ import '../scoring.dart';
 import '../store.dart';
 import 'kit.dart';
 import 'links.dart';
-import 'setup.dart' show askCgName;
 
 /// 함께 보기 칸 하나
 typedef ShareItem = ({String title, String icon, VoidCallback? onTap});
@@ -64,28 +63,25 @@ class ShareActions {
   List<ShareItem> items(BuildContext context) {
     final kid = store.kid, cur = store.cur;
     final r = fullDone(cur.ans) && cur.paid ? score(cur.ans) : null;
-    final from = '${kid.inv?['from'] ?? tr('가족')}';
     return [
         // 가족 연결 코드로 이어진 아이는 결과가 저절로 합쳐져 따로 보낼 필요가 없다
         if (kid.inv != null && kid.fam.isEmpty && r != null)
           (title: tr('결과 보내기'), icon: 'i_send',
               onTap: () => popup(context, title: tr('결과 보내기'), (c, set) => [
-                    muted(tr("{0}의 휴대폰 '양육자 비교'에 합쳐집니다. 결과 링크에는 아이 이름·연령과 답이 실립니다.", [from])),
                     buttons(c, 'back', image: () => kidCardImage(c)),
                   ])),
-        (title: tr('양육자 초대'), icon: 'i_heart', onTap: () => inviteCg(context)),
+        (title: tr('가족 초대'), icon: 'i_heart', onTap: () => inviteCg(context)),
         (title: tr('결과 공유'), icon: 'i_share', onTap: r == null ? null : () => shareResult(context)),
         (title: tr('앱 추천'), icon: 'i_star', onTap: () => popup(context, title: tr('친구에게 앱 추천하기'), (c, set) => [buttons(c, 'app')])),
     ];
   }
 }
 
-/// 양육자 초대 창: 누구를 초대할지 고르고 카카오톡 · 다른 앱 · 링크 복사로 보낸다.
-/// 더보기 '양육자 초대', 리포트 '다른 휴대폰으로 초대 보내기', 홈 '가족 초대', '답하는 사람 추가' 창의 초대 버튼이 모두 이 창을 바로 연다.
+/// 가족 초대 창: 카카오톡 · 다른 앱 · 링크 복사로 초대를 보낸다. 누구를 초대할지는 묻지 않는다(받은 사람이 앱에서 고름).
+/// 2026-12-02 원더: 양육자 초대가 아니라 가족 초대. 받으면 그 아이의 기록이 공유된다. 설명은 초대받는 방법 한 줄만.
+/// 더보기·홈 '가족 초대', 리포트 '다른 휴대폰으로 초대 보내기', '답하는 사람 추가' 창의 초대 버튼이 모두 이 창을 바로 연다.
 Future<void> inviteCg(BuildContext context) {
-  final kid = store.kid, nm = store.nm;
-  final roles = kCgl.where((n) => n != kid.who).toList();
-  var role = roles.first;
+  final kid = store.kid;
   // 초대 코드: 창을 열면 바로 받아 와(없으면 서버에 만듦) 보여 주고, 코드만 따로 복사할 수 있게 한다
   var code = kid.fam, asked = false;
   Future<String?> getCode(BuildContext c, StateSetter set) async {
@@ -94,22 +90,13 @@ Future<void> inviteCg(BuildContext context) {
     return v;
   }
 
-  return popup(context, title: tr('다른 휴대폰에서 {0} 검사하게 초대', [nm]), (c, set) {
+  return popup(context, title: tr('가족 초대'), (c, set) {
     if (!asked) {
       asked = true;
       if (code.isEmpty) getCode(c, set);
     }
     return [
-        muted(tr('누구를 초대하나요?')),
-        chips([
-          for (final n in roles.where((n) => n != kOtherCg)) ChipBtn(cg(n), on: role == n, onTap: () => set(() => role = n)),
-          // '기타 양육자' 는 초대할 사람의 이름을 직접 적는다
-          ChipBtn(cg(roles.contains(role) && role != kOtherCg ? kOtherCg : role), on: !roles.contains(role) || role == kOtherCg, onTap: () async {
-            final n = await askCgName(c, initial: roles.contains(role) ? '' : role, taken: {kid.who});
-            if (n != null) set(() => role = n);
-          }),
-        ]),
-        const ShareActions().buttons(c, 'invite', role: () => role, code: () async {
+        const ShareActions().buttons(c, 'invite', code: () async {
           final v = await getCode(c, set);
           if (v == null && c.mounted) toast(c, tr('인터넷 연결이 없어 예전 방식 링크로 보냅니다. 결과는 링크로 주고받아요.'));
           return v;
@@ -134,8 +121,7 @@ Future<void> inviteCg(BuildContext context) {
                     if (c.mounted) toast(c, tr('초대 코드를 복사했습니다.'));
                   }, kind: BtnKind.ghost, dense: true)),
             ])),
-        muted(tr("받은 사람은 링크를 눌러 앱을 설치하면 {0}의 검사로 바로 들어갑니다. 광고 1번 보고 무료로 검사하고, 다 마치면 결과가 이 휴대폰의 '양육자 비교'에 저절로 합쳐집니다.", [nm])),
-        muted(tr('아이폰은 앱을 설치한 뒤 초대 문구의 초대 코드를 더보기의 \'초대 코드 입력\'에 넣으면 이어집니다. 아이 이름·연령이 함께 가니 믿을 수 있는 가족에게만 보내 주세요.')),
+        muted(tr("받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.")),
       ];
   });
 }
@@ -173,18 +159,11 @@ Future<Uint8List?> kidCardImage(BuildContext context) async {
   return captureOffscreen(context, const ResultCard(withName: true), images: ['assets/img/t_$code.webp', 'assets/img/f_mascot_child.webp']);
 }
 
-/// 결과 공유: 결과 화면(유형·별명·네 축)을 그림으로 찍어 링크와 함께 보낸다. 창에 보이는 카드가 그대로 그림이 된다.
+/// 결과 공유: 결과 화면(유형·별명·네 축)을 아이 이름을 넣어 그림으로 찍고 링크와 함께 보낸다. 창에 보이는 카드가 그대로 그림이 된다.
 Future<void> shareResult(BuildContext context) {
   final key = GlobalKey();
-  var withName = false;
   return popup(context, title: tr('결과 공유'), (c, set) => [
-        RepaintBoundary(key: key, child: ResultCard(withName: withName)),
-        if (store.kid.name.isNotEmpty)
-          chips([
-            ChipBtn(tr('아이 이름 빼기'), on: !withName, onTap: () => set(() => withName = false)),
-            ChipBtn(tr('아이 이름 넣기'), on: withName, onTap: () => set(() => withName = true)),
-          ]),
-        muted(tr('이 카드 그림과 앱 설치 링크를 함께 보냅니다. 답한 내용은 보내지 않습니다.')),
+        RepaintBoundary(key: key, child: const ResultCard(withName: true)),
         const ShareActions().buttons(c, 'result', image: () => capture(key)),
       ]);
 }

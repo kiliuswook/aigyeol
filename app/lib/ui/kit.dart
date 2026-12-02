@@ -198,6 +198,7 @@ class Btn extends StatelessWidget {
 }
 
 /// 카카오톡 노란 버튼(손그림 대신 카카오 색)
+/// 카카오톡 공유 버튼: 카카오 디자인 가이드 색(#FEE500 바탕, 검정 말풍선 심볼, 글자 85% 검정)
 class KakaoBtn extends StatelessWidget {
   final VoidCallback onTap;
   final String label;
@@ -205,13 +206,44 @@ class KakaoBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
         color: const Color(0xFFFEE500),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF191600), width: 2)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           onTap: onTap,
-          child: SizedBox(height: 52, child: Center(child: Text(tr(label), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF191600))))),
+          child: SizedBox(
+              height: 52,
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const CustomPaint(size: Size(20, 20), painter: _KakaoSymbol()),
+                const SizedBox(width: 7),
+                Flexible(child: Text(tr(label), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xD9000000)))),
+              ])),
         ),
       );
+}
+
+/// 카카오 심볼(말풍선). 18x18 기준 모양을 크기에 맞춰 그린다.
+class _KakaoSymbol extends CustomPainter {
+  const _KakaoSymbol();
+  @override
+  void paint(Canvas c, Size size) {
+    final s = size.width / 18;
+    final p = Path()
+      ..moveTo(9, 0.5)
+      ..cubicTo(4.03, 0.5, 0, 3.68, 0, 7.6)
+      ..cubicTo(0, 10.13, 1.67, 12.35, 4.19, 13.6)
+      ..lineTo(3.34, 16.73)
+      ..cubicTo(3.26, 17.01, 3.58, 17.23, 3.82, 17.07)
+      ..lineTo(7.55, 14.6)
+      ..cubicTo(8.02, 14.67, 8.5, 14.7, 9, 14.7)
+      ..cubicTo(13.97, 14.7, 18, 11.52, 18, 7.6)
+      ..cubicTo(18, 3.68, 13.97, 0.5, 9, 0.5)
+      ..close();
+    c.scale(s);
+    c.drawPath(p, Paint()..color = const Color(0xFF000000));
+  }
+
+  @override
+  bool shouldRepaint(_KakaoSymbol o) => false;
 }
 
 class ChipBtn extends StatelessWidget {

@@ -73,10 +73,10 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(ResultCard), findsOneWidget);
     expect(find.text(score(store.cur.ans).code.substring(0, 1)), findsWidgets);
-    // 이름 넣기
-    await t.tap(find.text('아이 이름 넣기'));
-    await t.pumpAndSettle();
+    // 아이 이름은 늘 들어가고, 넣기·빼기 선택이나 안내 문구는 없다
     expect(find.text('하늘의 MBTI'), findsOneWidget);
+    expect(find.text('아이 이름 넣기'), findsNothing);
+    expect(find.textContaining('카드 그림과 앱 설치 링크'), findsNothing);
     final key = (t.widget(find.ancestor(of: find.byType(ResultCard), matching: find.byType(RepaintBoundary)).first) as RepaintBoundary).key as GlobalKey;
     Uint8List? png;
     await t.runAsync(() async => png = await capture(key, pixelRatio: 2));

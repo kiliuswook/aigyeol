@@ -745,5 +745,11 @@
  "체크 전": "Not checked yet",
  "오늘 미션 1개": "1 mission today",
  "켜짐": "On",
- "앱 정보": "About this app"
+ "앱 정보": "About this app",
+ "{0} 가족으로 초대했어요": "{0} invited you to join the family",
+ "앱에서 {0}의 기질 결과와 기록을 함께 볼 수 있어요.": "See {0}'s temperament results and records together in the app.",
+ "받은 사람이 링크를 눌러 앱을 열거나, 더보기의 '초대 코드 입력'에 코드를 넣으면 연결돼요.": "They connect by opening the link in the app, or entering the code under More > 'Enter invite code'.",
+ "가족 연결하기": "Connect as family",
+ "연결하고 검사 시작하기": "Connect and start the test",
+ "{0}의 결과 보기": "See {0}'s results"
 }
