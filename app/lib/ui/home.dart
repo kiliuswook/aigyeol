@@ -9,6 +9,7 @@ import '../main.dart';
 import '../scoring.dart';
 import '../store.dart';
 import 'flow.dart';
+import 'par.dart' show openPar, parStatus;
 import 'kit.dart';
 import 'share.dart' show enterCode, inviteCg, openShare;
 import 'setup.dart';
@@ -70,7 +71,7 @@ class HomeView extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: NineBox(nSoft,
-            padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+            padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
             child: Row(children: [
               Image.asset('assets/ui/$icon.webp', width: 20, height: 20),
               const SizedBox(width: 6),
@@ -145,6 +146,10 @@ class HomeView extends StatelessWidget {
       line(Key('home-temp-$i'), 'i_doc', tr('기질·성격'), tv, () => go(k.id, 1), color: tc),
       line(Key('home-dev-$i'), 'i_check', tr('성장 발달'), devLine(k), () => go(k.id, 4)),
       line(Key('home-today-$i'), 'i_chat', tr('오늘'), todayLine(k), () => go(k.id, 3)),
+      line(Key('home-par-$i'), 'i_heart', tr('양육 태도'), parStatus(k), () {
+        store.setKid(k.id);
+        openPar(context);
+      }),
     ];
     return NineBox(nCard,
         padding: const EdgeInsets.fromLTRB(16, 10, 12, 12),
@@ -157,7 +162,7 @@ class HomeView extends StatelessWidget {
             if (roomy) const SizedBox(height: 6) else const Spacer(),
           ] else
             const SizedBox(height: 8),
-          for (var j = 0; j < lines.length; j++) ...[if (j > 0) const SizedBox(height: 5), lines[j]],
+          for (var j = 0; j < lines.length; j++) ...[if (j > 0) SizedBox(height: big && !roomy ? 2 : 5), lines[j]],
         ]));
   }
 

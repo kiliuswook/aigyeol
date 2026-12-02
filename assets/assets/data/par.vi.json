@@ -1,0 +1,1133 @@
+{
+ "domains": [
+  {
+   "id": "wm",
+   "n": "Thể hiện yêu thương",
+   "d": "Mức độ truyền tình yêu bằng lời nói và cử chỉ"
+  },
+  {
+   "id": "tm",
+   "n": "Thời gian bên nhau",
+   "d": "Chơi và trò chuyện trọn vẹn, đặt điện thoại xuống"
+  },
+  {
+   "id": "em",
+   "n": "Đồng cảm và tôn trọng",
+   "d": "Đọc cảm xúc của con trước và chờ con tự làm"
+  },
+  {
+   "id": "st",
+   "n": "Quy tắc và nhất quán",
+   "d": "Giữ nếp sinh hoạt và lời hứa ổn định, dễ đoán"
+  },
+  {
+   "id": "ds",
+   "n": "Kỷ luật tích cực",
+   "d": "Dạy con bình tĩnh, không đánh, không dọa"
+  },
+  {
+   "id": "md",
+   "n": "Thói quen màn hình",
+   "d": "Dùng video và điện thoại phù hợp với tuổi"
+  }
+ ],
+ "lv": {
+  "strong": [
+   "Bạn làm tốt",
+   "Bạn đã tạo môi trường rất tốt cho con. Hãy tiếp tục như vậy."
+  ],
+  "ok": [
+   "Khá ổn",
+   "Nền tảng đã có. Thêm một hai điều nữa sẽ còn tốt hơn."
+  ],
+  "watch": [
+   "Nên điều chỉnh",
+   "Dễ bị bỏ qua trong ngày bận rộn. Hãy bắt đầu đổi một điều bên dưới."
+  ],
+  "focus": [
+   "Nên thay đổi trước",
+   "Lĩnh vực có thể tạo thay đổi lớn nhất cho con. Hãy bắt đầu từ một việc nhỏ."
+  ]
+ },
+ "types": {
+  "A": {
+   "n": "Người dẫn đường ấm áp",
+   "b": "Nuôi dạy dân chủ (có uy)",
+   "d": "Bạn đón nhận con ấm áp mà vẫn dẫn dắt bằng quy tắc rõ ràng. Trong tâm lý học phát triển, đây là kiểu nuôi dạy gắn bền vững nhất với lòng tự trọng, khả năng tự điều chỉnh và thích nghi ở trường của trẻ.",
+   "good": "Con học quy tắc trong cảm giác an toàn vì được yêu thương.",
+   "next": "Khi con lớn, hãy dần cho con thêm lựa chọn và trò chuyện."
+  },
+  "P": {
+   "n": "Người bạn dịu dàng",
+   "b": "Nuôi dạy dễ dãi",
+   "d": "Yêu thương và đồng cảm rất nhiều nhưng quy tắc và nếp sinh hoạt còn lỏng. Con thấy thoải mái nhưng có thể ít cơ hội rèn khả năng kiên nhẫn và chờ đợi.",
+   "good": "Bạn đón nhận cảm xúc của con, quan hệ rất ấm áp.",
+   "next": "Chọn hai, ba quy tắc bắt buộc và trả lời như nhau dù con ăn vạ."
+  },
+  "M": {
+   "n": "Ấm áp xen nghiêm khắc",
+   "b": "Nuôi dạy thiếu nhất quán",
+   "d": "Thường ngày dịu dàng, nhưng khi mệt hoặc giận dễ quát mắng, đánh con. Nhiều bố mẹ cũng vậy, và chỉ cần đổi cách xử lý cơn giận đã khác đi rất nhiều.",
+   "good": "Tình yêu giữa bạn và con đã rất đầy đủ.",
+   "next": "Định sẵn cách dừng lại khi giận (hít thở 10 giây, tạm rời đi)."
+  },
+  "R": {
+   "n": "Người chỉ huy nghiêm khắc",
+   "b": "Nuôi dạy độc đoán",
+   "d": "Quy tắc và kiểm soát rõ ràng nhưng ít thể hiện yêu thương và đồng cảm. Con có vẻ nghe lời nhưng ít nói ra suy nghĩ thật, khả năng tự quyết có thể phát triển chậm hơn.",
+   "good": "Bạn xây nề nếp và quy tắc rất tốt.",
+   "next": "Giữ nguyên quy tắc, thêm mỗi ngày một câu 'yêu con', một cái ôm và gọi tên cảm xúc của con."
+  },
+  "N": {
+   "n": "Người đồng hành bận rộn",
+   "b": "Nuôi dạy ít quan tâm",
+   "d": "Cả sự ấm áp lẫn nề nếp đều đang thiếu. Thường gặp ở bố mẹ kiệt sức vì công việc và việc nhà. Thay vì thêm thời gian, hãy bắt đầu bằng những khoảnh khắc ngắn mà trọn vẹn.",
+   "good": "Bạn không quát mắng hay đối xử thô bạo với con.",
+   "next": "Bắt đầu với 15 phút mỗi ngày không điện thoại, chơi trò con chọn."
+  }
+ },
+ "items": [
+  {
+   "id": "wm1",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi nói 'bố/mẹ yêu con' thành lời",
+   "o": [
+    "Nhiều lần mỗi ngày",
+    "Khoảng một lần mỗi ngày",
+    "Vài lần mỗi tuần",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Thường nói yêu con",
+   "k": "Câu 'yêu con' chạm đến con nhất khi nói ít nhất mỗi ngày một lần và nhìn vào mắt con. Con nghe được yêu bao nhiêu thì quý bản thân bấy nhiêu.",
+   "act": "Trước khi ngủ, nhìn vào mắt con và nói 'yêu con'"
+  },
+  {
+   "id": "wm2",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi ôm hoặc vuốt ve con",
+   "o": [
+    "Hơn 5 lần mỗi ngày",
+    "2–4 lần mỗi ngày",
+    "Khoảng một lần mỗi ngày",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ôm con nhiều lần mỗi ngày",
+   "k": "Cái ôm làm giảm hormone căng thẳng và mang lại cảm giác an toàn. Định sẵn giờ ôm như chào buổi sáng, khi về nhà, trước khi ngủ để không quên.",
+   "act": "Ôm con ba lần mỗi ngày: sáng, khi về nhà, trước khi ngủ"
+  },
+  {
+   "id": "wm3",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Khi khen con, tôi thường khen…",
+   "o": [
+    "Quá trình cố gắng ('Con đã cố đến cùng')",
+    "Quá trình và kết quả như nhau",
+    "Kết quả ('Giỏi lắm', 'Thông minh quá')",
+    "Tôi ít khen"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Khen quá trình cố gắng",
+   "k": "Nhiều nghiên cứu cho thấy khen quá trình ('Con đã thử đến cùng') nuôi tinh thần dám thử thách hơn khen kết quả ('Thông minh quá').",
+   "act": "Khen sự cố gắng thay vì kết quả bằng một câu"
+  },
+  {
+   "id": "wm4",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "Khi bé cười hay bập bẹ, tôi cười lại và đáp lời",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Bận quá nên ít khi"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Đáp lại tiếng bập bẹ dịu dàng",
+   "k": "Bé phát tín hiệu và người lớn đáp lại, sự 'qua lại' này là cốt lõi của phát triển não bộ. Hãy bắt chước âm thanh và đáp lại bằng nét mặt.",
+   "act": "Đáp tiếng bập bẹ của bé bằng âm thanh và nét mặt"
+  },
+  {
+   "id": "wm5",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Sau khi mắng con, tôi lại gần để làm lành",
+   "o": [
+    "Luôn ôm và làm lành",
+    "Thường như vậy",
+    "Thỉnh thoảng",
+    "Mắng xong thì để đó"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Luôn làm lành sau khi mắng",
+   "k": "Kỷ luật chỉ trọn vẹn khi hàn gắn lại quan hệ. Hãy nói: 'Việc con làm là không được, nhưng bố/mẹ vẫn yêu con.'",
+   "act": "Trong 5 phút sau khi mắng, ôm con và nói 'vẫn yêu con'"
+  },
+  {
+   "id": "wm6",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "Khi thay tã hay cho bé ăn, tôi nhìn mắt bé và trò chuyện",
+   "o": [
+    "Gần như mỗi lần",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Gần như im lặng"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Nhìn mắt và trò chuyện khi chăm bé",
+   "k": "Những lúc chăm sóc hằng ngày như ăn, tắm là thời gian trò chuyện tốt nhất với bé. Hãy kể thành lời việc mình đang làm.",
+   "act": "Kể thành lời việc đang làm khi thay tã"
+  },
+  {
+   "id": "tm1",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Mỗi ngày, thời gian tôi đặt điện thoại xuống và chơi trọn vẹn với con là",
+   "o": [
+    "Hơn 1 giờ",
+    "30 phút–1 giờ",
+    "10–30 phút",
+    "Chưa đến 10 phút"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Chơi trọn vẹn với con mỗi ngày",
+   "k": "Chỉ 15–20 phút mỗi ngày không điện thoại, chơi theo dẫn dắt của con là đủ hiệu quả. Ở bên 'trọn vẹn' quan trọng hơn độ dài.",
+   "act": "20 phút mỗi ngày không điện thoại, chơi trò con chọn"
+  },
+  {
+   "id": "tm2",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi đọc sách cho con hoặc cùng con đọc",
+   "o": [
+    "Mỗi ngày",
+    "3–4 lần mỗi tuần",
+    "1–2 lần mỗi tuần",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Đọc sách cùng con mỗi ngày",
+   "k": "Đọc sách cùng nhau giúp vốn từ, sự tập trung và gắn kết cùng lúc. Hãy biến 10 phút sách tranh trước giờ ngủ thành thói quen.",
+   "act": "Mỗi ngày một cuốn sách tranh trước khi ngủ"
+  },
+  {
+   "id": "tm3",
+   "d": "tm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Ít nhất mỗi tuần một lần, tôi chơi trọn vẹn với con hơn 2 giờ (chơi ngoài trời, trải nghiệm...)",
+   "o": [
+    "Tuần nào cũng vậy",
+    "Khoảng 2 tuần một lần",
+    "Khoảng tháng một lần",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Mỗi tuần có thời gian chơi dài",
+   "k": "Chơi vận động ngoài trời tốt cho cả điều hòa cảm xúc lẫn thể lực. Hãy ghi trước nửa ngày cuối tuần vào lịch như 'hẹn với con'.",
+   "act": "Dành nửa ngày cuối tuần này để chơi cùng con"
+  },
+  {
+   "id": "tm4",
+   "d": "tm",
+   "g": [
+    2,
+    3
+   ],
+   "t": "Tôi hỏi con một ngày thế nào và nghe con nói đến hết",
+   "o": [
+    "Mỗi ngày",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Ít khi làm được"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Nghe con nói đến hết",
+   "k": "Thay vì 'Hôm nay con làm gì?', hãy hỏi cụ thể như 'Hôm nay điều gì vui nhất?' và nghe đến hết, không ngắt lời.",
+   "act": "Mỗi tối hỏi 'điều vui nhất hôm nay' và nghe đến hết"
+  },
+  {
+   "id": "tm5",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "Tôi ngồi xuống sàn chơi vận động với bé (ú òa, lăn bóng...)",
+   "o": [
+    "Nhiều lần mỗi ngày",
+    "Một lần mỗi ngày",
+    "Vài ngày một lần",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Thường chơi với bé trên sàn",
+   "k": "Những trò đơn giản như ú òa, bắt chước giúp phát triển gắn bó và nhận thức. Gương mặt và giọng nói của bạn là đồ chơi tốt nhất.",
+   "act": "Mỗi ngày hai lần ngồi xuống sàn chơi ú òa"
+  },
+  {
+   "id": "tm6",
+   "d": "tm",
+   "g": [
+    1
+   ],
+   "t": "Khi chơi cùng con, tôi chơi theo luật con đặt ra",
+   "o": [
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Thường là tôi dẫn dắt",
+    "Ít khi chơi cùng"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Chơi theo dẫn dắt của con",
+   "k": "Trò chơi con đặt luật và người lớn làm theo giúp con tự chủ và tự tin. Thay vì dạy, hãy lặp lại lời con nói.",
+   "act": "10 phút chơi chỉ đi theo con, không dạy"
+  },
+  {
+   "id": "tm8",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "Tôi ăn cùng bàn với bé",
+   "o": [
+    "Ít nhất một bữa mỗi ngày",
+    "3–4 lần mỗi tuần",
+    "1–2 lần mỗi tuần",
+    "Hầu như ăn riêng"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ăn cùng bé",
+   "k": "Nhìn người lớn ăn, bé học cách ăn và thói quen ăn uống. Hãy ngồi cùng bàn với bé ít nhất một bữa mỗi ngày.",
+   "act": "Mỗi ngày ăn một bữa cùng bàn với bé"
+  },
+  {
+   "id": "em1",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Khi con khóc hay ăn vạ, tôi gọi tên cảm xúc của con trước ('Con đang buồn')",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Thường nói 'Nín đi'"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Gọi tên cảm xúc trước",
+   "k": "Gọi tên cảm xúc giúp não của con lắng xuống nhanh hơn (huấn luyện cảm xúc). Sửa hành vi, nhưng đón nhận cảm xúc trước.",
+   "act": "Khi con ăn vạ, bắt đầu bằng 'Con buồn vì…'"
+  },
+  {
+   "id": "em2",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Khi bé khóc, tôi…",
+   "o": [
+    "Đến dỗ ngay",
+    "Đợi một chút rồi dỗ",
+    "Hay để đó vì sợ quen hơi",
+    "Hay để bé khóc lâu"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Đáp lại tiếng khóc nhanh",
+   "k": "Đến khoảng một tuổi, càng đáp lại tiếng khóc nhanh thì bé càng ít khóc và gắn bó càng an toàn. Bế bé không làm bé hư.",
+   "act": "Khi bé khóc, bế bé lên trước rồi tìm nguyên nhân"
+  },
+  {
+   "id": "em3",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Khi con muốn tự làm (mặc đồ, ăn), tôi chờ dù con làm chậm",
+   "o": [
+    "Gần như luôn chờ",
+    "Lúc vội thì làm giúp",
+    "Phần lớn tôi làm giúp",
+    "Sốt ruột nên gần như làm hết"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Chờ con tự làm",
+   "k": "Tự làm dù chậm giúp con tự tin và tự lập. Bắt đầu sớm 5 phút sẽ dễ chờ hơn.",
+   "act": "Để con tự mặc đồ đến hết, dù chậm"
+  },
+  {
+   "id": "em4",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Tôi cho con những lựa chọn nhỏ ('Áo đỏ hay áo xanh?')",
+   "o": [
+    "Mỗi ngày",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Gần như tôi quyết"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Cho con lựa chọn nhỏ",
+   "k": "Chọn một trong hai khiến con thấy được tôn trọng và bớt ăn vạ. Chỉ đưa ra những lựa chọn nào cũng được.",
+   "act": "Mỗi ngày ba lần cho con chọn một trong hai"
+  },
+  {
+   "id": "em5",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi so sánh con với anh chị em hoặc bạn khác ('Bạn ấy làm được mà')",
+   "o": [
+    "Hầu như không",
+    "Thỉnh thoảng",
+    "Thường xuyên",
+    "Rất thường xuyên"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Không so sánh con",
+   "k": "Lời so sánh gây thu mình và anh em tranh chấp hơn là động lực. Muốn so sánh, hãy so với 'con của hôm qua'.",
+   "act": "Thay vì so sánh, nói điều con làm tốt hơn hôm qua"
+  },
+  {
+   "id": "em6",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Tôi nhận ra tín hiệu của bé (đói, buồn ngủ, khó chịu) và đáp lại",
+   "o": [
+    "Phần lớn nhận ra",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Không chắc"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Đọc tín hiệu của bé tốt",
+   "k": "Ngáp, dụi mắt là buồn ngủ; mút tay, há miệng là đói. Đáp lại tín hiệu nhỏ trước khi bé khóc giúp cả hai nhẹ nhàng hơn.",
+   "act": "Tìm tín hiệu nhỏ (ngáp, mút tay) trước khi bé khóc"
+  },
+  {
+   "id": "em8",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Khi bé chỉ hay nhìn vật gì, tôi nói về vật đó ('Con chó kìa!')",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Hầu như không"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Gọi tên điều bé quan tâm",
+   "k": "Cùng nhìn thứ bé nhìn và gọi tên ('chú ý chung') là điểm khởi đầu của ngôn ngữ.",
+   "act": "Gọi tên thứ bé đang nhìn"
+  },
+  {
+   "id": "em9",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Khi bé lạ người hay bất an, tôi ở bên trấn an",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Nói 'Không sao' rồi giao cho người khác"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Đón nhận việc lạ người ấm áp",
+   "k": "Lạ người là dấu hiệu gắn bó tốt. Thay vì tách ra, hãy để bé làm quen dần từ trong vòng tay bạn.",
+   "act": "Gặp người lạ, bế bé trước rồi chào từ từ"
+  },
+  {
+   "id": "em10",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "Khi quyết việc gia đình (kế hoạch cuối tuần...), tôi hỏi và làm theo ý con",
+   "o": [
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Chỉ hỏi thôi",
+    "Gần như người lớn quyết"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Lắng nghe ý kiến của con",
+   "k": "Ý kiến được tôn trọng giúp con có trách nhiệm và dám nói lên suy nghĩ. Hãy để con quyết ít nhất một việc nhỏ.",
+   "act": "Để con quyết một kế hoạch cuối tuần này"
+  },
+  {
+   "id": "em11",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "Thay vì làm hộ hay hối thúc bài tập, việc nhà, tôi giúp con tự làm",
+   "o": [
+    "Giúp con tự làm",
+    "Thỉnh thoảng làm hộ",
+    "Hay làm hộ hoặc hối thúc",
+    "Gần như tôi lo hết"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Giúp con tự làm việc",
+   "k": "Làm hộ thì nhanh lúc này nhưng làm chậm khả năng tự lên kế hoạch. Chỉ cùng con định thứ tự, phần làm để con tự làm.",
+   "act": "Cùng định thứ tự việc cần làm, để con tự thực hiện"
+  },
+  {
+   "id": "st1",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Mỗi ngày tôi cho con đi ngủ vào giờ gần giống nhau",
+   "o": [
+    "Gần như cùng giờ mỗi ngày",
+    "Khá đều (±30 phút)",
+    "Mỗi ngày mỗi khác",
+    "Không có giờ cố định"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Giờ ngủ đều đặn",
+   "k": "Cùng giờ và cùng trình tự (tắm → đọc sách → tắt đèn) cải thiện cả giấc ngủ lẫn điều hòa cảm xúc. Trẻ 3–5 tuổi nên ngủ 10–13 tiếng mỗi ngày.",
+   "act": "Trình tự đi ngủ (tắm → sách → tắt đèn) vào cùng giờ mỗi ngày"
+  },
+  {
+   "id": "st2",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Đã nói 'không' thì tôi giữ, dù con ăn vạ",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường là vậy",
+    "Con ăn vạ dữ thì chiều",
+    "Mỗi lúc mỗi khác"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Giữ điều đã nói",
+   "k": "Nếu ăn vạ thỉnh thoảng có tác dụng, con sẽ học cách ăn vạ dữ hơn. Chỉ nói 'không' với điều thật cần giữ, và giữ đúng lời.",
+   "act": "Chỉ định 3 quy tắc bắt buộc, con ăn vạ vẫn trả lời như nhau"
+  },
+  {
+   "id": "st3",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Những người chăm con (bố, mẹ, ông bà) có cùng quy tắc với con",
+   "o": [
+    "Gần như giống nhau",
+    "Phần lớn giống nhau",
+    "Thường khác nhau",
+    "Thường trái ngược"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Người chăm con có cùng quy tắc",
+   "k": "Mỗi người lớn một quy tắc khiến con bối rối và đi tìm người chịu chiều. Hãy thống nhất trước vài quy tắc quan trọng.",
+   "act": "Thống nhất ba quy tắc bắt buộc với người cùng chăm con"
+  },
+  {
+   "id": "st4",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi báo trước cho con việc sắp làm ('5 phút nữa mình dọn đồ rồi đi tắm nhé')",
+   "o": [
+    "Gần như luôn luôn",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Thường bảo dừng ngay"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Báo trước việc sắp làm",
+   "k": "Dừng đột ngột khiến con ăn vạ nhiều hơn. Báo trước '5 phút nữa' hay 'hết ván này' giúp con chuẩn bị tâm lý.",
+   "act": "Báo trước 5 phút khi sắp kết thúc giờ chơi"
+  },
+  {
+   "id": "st5",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "Nhịp sinh hoạt của bé (ăn, chơi, ngủ) khá đều",
+   "o": [
+    "Rất đều",
+    "Khá đều",
+    "Hay thay đổi",
+    "Không có nhịp cố định"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Nhịp sinh hoạt của bé đều",
+   "k": "Ăn, chơi, ngủ lặp lại theo thứ tự giống nhau giúp bé đoán trước và thấy an toàn. Giữ thứ tự quan trọng hơn giờ giấc chính xác.",
+   "act": "Giữ thứ tự ăn → chơi → ngủ giống nhau mỗi ngày"
+  },
+  {
+   "id": "st6",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "Tôi đã làm môi trường quanh bé an toàn để bớt phải nói 'không' (cửa chắn, bọc góc...)",
+   "o": [
+    "Làm rất tốt",
+    "Phần lớn đã làm",
+    "Mới làm một phần",
+    "Hầu như chưa làm"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Nhà cửa an toàn cho bé",
+   "k": "Cất đồ nguy hiểm đi sẽ bớt chữ 'không' và bé được tự do khám phá. Trước khi bé biết bò, hãy nhìn quanh nhà ở tầm mắt của bé.",
+   "act": "Nhìn nhà ở tầm mắt bé và cất đi một thứ nguy hiểm"
+  },
+  {
+   "id": "ds1",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Trong tháng qua, tôi đã đánh con bằng tay hoặc đồ vật (kể cả phát mông, đánh tay)",
+   "o": [
+    "Không",
+    "Một lần",
+    "2–3 lần",
+    "Hơn một lần mỗi tuần"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Dạy con không dùng đòn roi",
+   "k": "Nghiên cứu cho thấy đòn roi chỉ làm hành vi dừng tạm thời, nhưng làm tăng hung hăng, lo âu và tổn hại quan hệ. Hàng chục quốc gia đã cấm bằng luật. Khi giận, hãy hít thở 10 giây rồi nói ngắn gọn, dứt khoát.",
+   "act": "Khi giận, hít thở 10 giây và nói nhỏ giọng thay vì dùng tay"
+  },
+  {
+   "id": "ds1b",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "Trong tháng qua, tôi đã đánh hoặc đối xử thô bạo với bé vì giận",
+   "o": [
+    "Không",
+    "Một lần",
+    "2–3 lần",
+    "Hơn một lần mỗi tuần"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Luôn nhẹ nhàng với bé",
+   "k": "Lắc mạnh em bé có thể gây tổn thương não nghiêm trọng. Khi bé khóc mãi và cơn giận dâng lên, có thể đặt bé vào cũi an toàn, sang phòng khác thở một lúc rồi quay lại.",
+   "act": "Khi giận dâng lên, đặt bé vào cũi và hít thở 5 phút"
+  },
+  {
+   "id": "ds2",
+   "d": "ds",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Khi giận, tôi quát con hoặc nói lời nặng nề ('Đồ ngốc', 'Tại con hết')",
+   "o": [
+    "Hầu như không",
+    "Vài lần mỗi tháng",
+    "Vài lần mỗi tuần",
+    "Gần như mỗi ngày"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Giận vẫn không nói lời nặng",
+   "k": "Quát tháo và lời xúc phạm có thể làm tổn thương lòng tự trọng của con không kém đòn roi. Khi giọng muốn to lên, hãy thử hạ giọng. Con sẽ chú ý lắng nghe hơn.",
+   "act": "Càng giận càng nói nhỏ giọng"
+  },
+  {
+   "id": "ds3",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi dọa con như 'Bỏ con ở đây', 'Gọi công an bắt' để con nghe lời",
+   "o": [
+    "Hầu như không",
+    "Thỉnh thoảng",
+    "Thường xuyên",
+    "Rất thường xuyên"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Dạy con không dọa nạt",
+   "k": "Dọa nạt có tác dụng lúc đó nhưng làm con lo âu, và khi biết lời dọa không xảy ra thì hết tác dụng. Chỉ nói hậu quả bạn thật sự làm được.",
+   "act": "Thay lời dọa bằng hậu quả mình làm được"
+  },
+  {
+   "id": "ds4",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Khi con không nghe lời, tôi thường…",
+   "o": [
+    "Giải thích ngắn và làm đúng hậu quả đã định",
+    "Nhắc nhiều lần rồi nổi giận",
+    "Chiều theo cho xong",
+    "Quát hoặc đánh để con dừng"
+   ],
+   "s": [
+    3,
+    1,
+    1,
+    0
+   ],
+   "ok": "Bình tĩnh làm đúng hậu quả đã định",
+   "k": "Hiệu quả nhất là bình tĩnh làm đúng hậu quả đã báo trước, như 'Nếu ném đồ chơi, mẹ cất đi 10 phút'. Đừng nhắc một điều quá ba lần.",
+   "act": "Làm đúng hậu quả đã định một lần, không nổi giận"
+  },
+  {
+   "id": "ds5",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "Khi bé ném đồ hay cắn, tôi…",
+   "o": [
+    "Nói ngắn 'Đau, không được' rồi chuyển sang trò khác",
+    "Giải thích nhiều lần",
+    "Mắng to",
+    "Cắn lại cho bé biết đau"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Chuyển hướng và dạy bình tĩnh",
+   "k": "Bé khoảng một tuổi chưa hiểu được lời giải thích. Hãy nói ngắn, dứt khoát rồi chuyển sự chú ý sang trò khác. Cắn lại chỉ dạy bé cắn.",
+   "act": "Bé cắn thì nói 'Đau' một câu rồi chuyển trò khác ngay"
+  },
+  {
+   "id": "ds6",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "Tôi có cách riêng để bình tĩnh khi việc nuôi con khiến tôi bực bội",
+   "o": [
+    "Có và dùng tốt",
+    "Có nhưng chưa hiệu quả",
+    "Không rõ",
+    "Thường xả giận luôn"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Có cách riêng để bình tĩnh",
+   "k": "Người chăm con kiệt sức cần được chăm sóc trước cả việc kỷ luật. Chọn một cách như hít thở sâu, uống cốc nước, tạm rời đi, và đừng gánh một mình: hãy nhờ người xung quanh giúp.",
+   "act": "Chọn một cách để bình tĩnh khi giận"
+  },
+  {
+   "id": "md1",
+   "d": "md",
+   "g": [
+    0
+   ],
+   "t": "Mỗi ngày tôi cho bé xem video (TV, YouTube)",
+   "o": [
+    "Không, trừ gọi video",
+    "Dưới 30 phút",
+    "30 phút–1 giờ",
+    "Hơn 1 giờ"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Hầu như không cho bé xem video",
+   "k": "WHO và Viện Nhi khoa Hoa Kỳ khuyên trước 2 tuổi không cho trẻ xem màn hình trừ gọi video. Ở tuổi này bé học nói qua tương tác với người, không phải màn hình.",
+   "act": "Tắt TV khi ở cạnh bé, chơi bằng bài hát và lời nói"
+  },
+  {
+   "id": "md2",
+   "d": "md",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Ngày thường, thời gian con xem video mỗi ngày (TV, YouTube, máy tính bảng)",
+   "o": [
+    "1 giờ trở xuống",
+    "1–2 giờ",
+    "2–3 giờ",
+    "Hơn 3 giờ"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Video mỗi ngày không quá 1 giờ",
+   "k": "Trẻ 2–5 tuổi nên xem không quá 1 giờ mỗi ngày, tốt nhất là cùng người lớn (WHO, Viện Nhi khoa Hoa Kỳ). Hãy định trước giờ kết thúc và để con tự đặt hẹn giờ.",
+   "act": "Video 1 giờ mỗi ngày, để con tự đặt hẹn giờ"
+  },
+  {
+   "id": "md3",
+   "d": "md",
+   "g": [
+    3
+   ],
+   "t": "Ngoài bài tập, thời gian con xem video, chơi game mỗi ngày",
+   "o": [
+    "1 giờ trở xuống",
+    "1–2 giờ",
+    "2–3 giờ",
+    "Hơn 3 giờ"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Giữ đúng giờ xem và chơi",
+   "k": "Ở tuổi đi học, hãy cùng đặt thời gian thành quy tắc gia đình và ưu tiên giờ ngủ, vận động, bài tập. Quy tắc cùng con đặt ra sẽ được giữ tốt hơn.",
+   "act": "Cùng con đặt giờ xem video, chơi game và dán lên"
+  },
+  {
+   "id": "md4",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2
+   ],
+   "t": "Tôi cho con xem video khi ăn",
+   "o": [
+    "Hầu như không",
+    "Thỉnh thoảng",
+    "Thường xuyên",
+    "Gần như mọi bữa"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Bữa ăn không có video",
+   "k": "Vừa ăn vừa xem khiến con khó nhận ra cảm giác no và dễ thành thói quen không có video thì không ăn. Trên bàn ăn, hãy trò chuyện thay cho màn hình.",
+   "act": "Tắt màn hình khi ăn, kể chuyện trong ngày"
+  },
+  {
+   "id": "md5",
+   "d": "md",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Khi con dùng điện thoại hay máy tính bảng…",
+   "o": [
+    "Luôn có người lớn xem cùng và trò chuyện",
+    "Tôi chọn nội dung, con xem một mình",
+    "Con tự chọn và xem một mình",
+    "Con hay xem một mình rất lâu"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Xem cùng và trò chuyện",
+   "k": "Cùng một video, xem và trò chuyện với người lớn thì thành bài học, xem một mình chỉ còn là kích thích. Tắt tự động phát và cùng chọn trước video sẽ xem.",
+   "act": "Tắt tự động phát và cùng chọn video"
+  },
+  {
+   "id": "md6",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Tôi tắt màn hình (TV, điện thoại) 1 giờ trước khi ngủ",
+   "o": [
+    "Gần như mỗi ngày",
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Con hay xem màn hình đến lúc ngủ"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Tắt màn hình trước khi ngủ",
+   "k": "Ánh sáng màn hình trước khi ngủ làm chậm giấc ngủ và giảm chất lượng ngủ. Từ 1 giờ trước khi ngủ, hãy chuyển sang sách tranh và trò chơi yên tĩnh.",
+   "act": "Tắt mọi màn hình 1 giờ trước khi ngủ"
+  },
+  {
+   "id": "md7",
+   "d": "md",
+   "g": [
+    0,
+    3
+   ],
+   "t": "Khi ở cạnh con, tôi hay xem điện thoại",
+   "o": [
+    "Hầu như không",
+    "Chỉ khi cần",
+    "Thường xuyên",
+    "Gần như lúc nào cũng xem"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ít xem điện thoại khi ở cạnh con",
+   "k": "Khi người lớn mải mê điện thoại, dễ bỏ lỡ lời nói và tín hiệu của con, và con cũng học theo. Hãy để điện thoại ở phòng khác khi ở cùng con.",
+   "act": "Để điện thoại ở phòng khác 1 giờ buổi tối cùng con"
+  }
+ ]
+}

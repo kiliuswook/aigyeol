@@ -1,0 +1,1133 @@
+{
+ "domains": [
+  {
+   "id": "wm",
+   "n": "Cariño",
+   "d": "Cuánto amor transmites con palabras y contacto"
+  },
+  {
+   "id": "tm",
+   "n": "Tiempo juntos",
+   "d": "Juego y charla con atención plena, sin el teléfono"
+  },
+  {
+   "id": "em",
+   "n": "Empatía y respeto",
+   "d": "Leer primero sus emociones y esperar a que lo intente solo"
+  },
+  {
+   "id": "st",
+   "n": "Reglas y constancia",
+   "d": "Mantener rutinas y promesas de forma predecible"
+  },
+  {
+   "id": "ds",
+   "n": "Disciplina positiva",
+   "d": "Enseñar con calma, sin pegar ni asustar"
+  },
+  {
+   "id": "md",
+   "n": "Hábitos de pantallas",
+   "d": "Usar videos y teléfonos según la edad"
+  }
+ ],
+ "lv": {
+  "strong": [
+   "Lo haces bien",
+   "Ya le das un entorno muy bueno a tu peque. Sigue así."
+  ],
+  "ok": [
+   "Bien",
+   "Lo básico está. Con uno o dos detalles más, mejorará aún más."
+  ],
+  "watch": [
+   "Para pulir",
+   "Es fácil de olvidar en días ocupados. Empieza cambiando una cosa de abajo."
+  ],
+  "focus": [
+   "Cambia esto primero",
+   "Esta área puede dar el mayor cambio a tu peque. Empieza con un paso pequeño."
+  ]
+ },
+ "types": {
+  "A": {
+   "n": "Guía cálida",
+   "b": "Crianza democrática (autoritativa)",
+   "d": "Acoges con calidez y a la vez guías con reglas claras. En psicología del desarrollo, es el estilo más ligado a la autoestima, el autocontrol y la adaptación escolar.",
+   "good": "Tu peque aprende reglas sintiéndose querido y seguro.",
+   "next": "A medida que crezca, dale poco a poco más opciones y diálogo."
+  },
+  "P": {
+   "n": "Amigo cariñoso",
+   "b": "Crianza permisiva",
+   "d": "Sobran cariño y empatía, pero las reglas y rutinas son flojas. Tu peque está a gusto, pero tiene menos oportunidades de aprender a esperar y tolerar.",
+   "good": "Acoges bien sus emociones y el vínculo es cálido.",
+   "next": "Elige dos o tres reglas fijas y da la misma respuesta aunque haga berrinche."
+  },
+  "M": {
+   "n": "Cálido pero con altibajos",
+   "b": "Crianza inconsistente",
+   "d": "Sueles ser cariñoso, pero cuando estás cansado o enojado salen gritos o golpes. Le pasa a muchas familias, y solo cambiar cómo manejas el enojo hace una gran diferencia.",
+   "good": "Ya hay mucho cariño entre tu peque y tú.",
+   "next": "Decide tu propia forma de hacer una pausa cuando te enojes (respirar 10 segundos, alejarte un momento)."
+  },
+  "R": {
+   "n": "Comandante estricto",
+   "b": "Crianza autoritaria",
+   "d": "Las reglas y el control son claros, pero hay poca expresión de cariño y empatía. Tu peque puede parecer obediente, pero comparte menos lo que siente y tarda más en decidir por sí mismo.",
+   "good": "Pones buenos hábitos y reglas.",
+   "next": "Mantén las reglas y añade cada día un 'te quiero', un abrazo y ponerle nombre a sus emociones."
+  },
+  "N": {
+   "n": "Acompañante ocupado",
+   "b": "Crianza poco involucrada",
+   "d": "Falta margen tanto para el cariño como para las rutinas. Es común cuando el trabajo y la casa agotan. Más que sumar tiempo, empieza por crear momentos cortos de atención plena.",
+   "good": "No regañas ni tratas con brusquedad a tu peque.",
+   "next": "Empieza con 15 minutos al día, sin teléfono, jugando a lo que tu peque elija."
+  }
+ },
+ "items": [
+  {
+   "id": "wm1",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Le digo 'te quiero' a mi peque en voz alta",
+   "o": [
+    "Muchas veces al día",
+    "Una vez al día",
+    "Algunas veces por semana",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Dice 'te quiero' a menudo",
+   "k": "'Te quiero' llega mejor al menos una vez al día y mirándole a los ojos. Los peques se valoran tanto como oyen que se les quiere.",
+   "act": "Decir 'te quiero' mirándole a los ojos antes de dormir"
+  },
+  {
+   "id": "wm2",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Abrazo o acaricio a mi peque",
+   "o": [
+    "Más de 5 veces al día",
+    "2–4 veces al día",
+    "Una vez al día",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Abraza varias veces al día",
+   "k": "Los abrazos bajan las hormonas del estrés y dan seguridad. Fija momentos para abrazar, como los buenos días, al volver a casa y al dormir.",
+   "act": "Tres abrazos al día: mañana, al volver, al dormir"
+  },
+  {
+   "id": "wm3",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando elogio a mi peque, suelo elogiar…",
+   "o": [
+    "El esfuerzo ('Lo intentaste hasta el final')",
+    "Esfuerzo y resultado por igual",
+    "El resultado ('Muy bien', 'Qué listo')",
+    "Casi no elogio"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Elogia el esfuerzo",
+   "k": "Muchos estudios muestran que elogiar el esfuerzo ('Lo intentaste hasta el final') da más ganas de afrontar retos que elogiar el resultado ('Qué listo').",
+   "act": "Elogiar el esfuerzo, no el resultado, en una frase"
+  },
+  {
+   "id": "wm4",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "Cuando mi bebé sonríe o balbucea, le sonrío y le respondo con palabras",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Casi nunca, por falta de tiempo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Responde con cariño al balbuceo",
+   "k": "Cuando el bebé envía una señal y le respondes, ese 'ir y venir' es la base del desarrollo cerebral. Imita sus sonidos y responde con gestos.",
+   "act": "Responder al balbuceo con sonidos y gestos"
+  },
+  {
+   "id": "wm5",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Después de regañar a mi peque, me acerco a reconciliarnos",
+   "o": [
+    "Siempre, con un abrazo",
+    "Casi siempre",
+    "A veces",
+    "Lo dejo así"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Siempre se reconcilia",
+   "k": "La disciplina termina cuando se repara la relación. Dile: 'Lo que hiciste no está bien, pero te sigo queriendo'.",
+   "act": "Abrazar y decir 'te sigo queriendo' en los 5 minutos tras regañar"
+  },
+  {
+   "id": "wm6",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "Miro a los ojos y hablo a mi bebé al cambiarle o darle de comer",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Casi en silencio"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Habla mirando a los ojos al cuidarle",
+   "k": "Los cuidados diarios, como comer o bañarse, son el mejor momento de conversación para tu bebé. Cuéntale en voz alta lo que haces.",
+   "act": "Contar en voz alta lo que haces al cambiar el pañal"
+  },
+  {
+   "id": "tm1",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Tiempo al día que juego con mi peque con atención plena, sin teléfono",
+   "o": [
+    "Más de 1 hora",
+    "30 min–1 hora",
+    "10–30 min",
+    "Ni 10 minutos"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Juega con atención plena a diario",
+   "k": "Incluso 15–20 minutos al día de juego sin teléfono, guiado por tu peque, funcionan. Importa más estar presente de verdad que la duración.",
+   "act": "20 minutos al día sin teléfono jugando a lo que tu peque elija"
+  },
+  {
+   "id": "tm2",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Le leo libros a mi peque o leemos juntos",
+   "o": [
+    "Todos los días",
+    "3–4 veces por semana",
+    "1–2 veces por semana",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Leen juntos cada día",
+   "k": "Leer juntos desarrolla vocabulario, atención y vínculo a la vez. Haz un hábito de 10 minutos de cuento antes de dormir.",
+   "act": "Un cuento al día antes de dormir"
+  },
+  {
+   "id": "tm3",
+   "d": "tm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Al menos una vez por semana juego con mi peque con atención plena más de 2 horas (al aire libre, paseos, etc.)",
+   "o": [
+    "Cada semana",
+    "Cada 2 semanas",
+    "Una vez al mes",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Tiene tiempo largo de juego cada semana",
+   "k": "El juego activo al aire libre ayuda a regular emociones y a la forma física. Anota medio día del fin de semana como 'cita con mi peque'.",
+   "act": "Reservar medio día de este fin de semana para jugar juntos"
+  },
+  {
+   "id": "tm4",
+   "d": "tm",
+   "g": [
+    2,
+    3
+   ],
+   "t": "Le pregunto a mi peque cómo le fue y le escucho hasta el final",
+   "o": [
+    "Todos los días",
+    "A menudo",
+    "A veces",
+    "Casi nunca lo logro"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Escucha hasta el final",
+   "k": "En vez de '¿Qué hiciste hoy?', pregunta algo concreto como '¿Qué fue lo más divertido de hoy?', y escucha sin interrumpir.",
+   "act": "Cada noche, preguntar por lo más divertido del día y escuchar hasta el final"
+  },
+  {
+   "id": "tm5",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "Me siento en el suelo a jugar con mi bebé (cucú, rodar una pelota, etc.)",
+   "o": [
+    "Varias veces al día",
+    "Una vez al día",
+    "Cada pocos días",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Juega en el suelo a menudo",
+   "k": "Juegos simples como el cucú o imitar fortalecen el apego y el pensamiento. Tu cara y tu voz son el mejor juguete.",
+   "act": "Dos veces al día, sentarse en el suelo a jugar al cucú"
+  },
+  {
+   "id": "tm6",
+   "d": "tm",
+   "g": [
+    1
+   ],
+   "t": "Cuando juego con mi peque, sigo las reglas que pone él o ella",
+   "o": [
+    "A menudo",
+    "A veces",
+    "Suelo dirigir yo",
+    "Casi no jugamos juntos"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Sigue el juego de su peque",
+   "k": "El juego en que el peque pone las reglas y el adulto sigue fomenta autonomía y autoestima. En vez de enseñar, repite lo que dice tu peque.",
+   "act": "10 minutos de juego siguiendo a tu peque sin enseñar"
+  },
+  {
+   "id": "tm8",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "Como en la misma mesa con mi bebé",
+   "o": [
+    "Al menos una comida al día",
+    "3–4 veces por semana",
+    "1–2 veces por semana",
+    "Casi siempre por separado"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Come junto con su bebé",
+   "k": "Al verte comer, tu bebé aprende a comer y buenos hábitos. Siéntense en la misma mesa al menos una comida al día.",
+   "act": "Una comida al día en la misma mesa que tu bebé"
+  },
+  {
+   "id": "em1",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando mi peque llora o hace berrinche, primero nombro su emoción ('Estás triste')",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Suelo decir 'Deja de llorar'"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Nombra primero la emoción",
+   "k": "Ponerle nombre a una emoción ayuda a que el cerebro de tu peque se calme antes (coaching emocional). Corrige la conducta, pero acoge primero la emoción.",
+   "act": "En un berrinche, empezar con 'Estás triste porque…'"
+  },
+  {
+   "id": "em2",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Cuando mi bebé llora…",
+   "o": [
+    "Voy a calmarle enseguida",
+    "Espero un poco y le calmo",
+    "A menudo le dejo para que no se acostumbre",
+    "A menudo le dejo llorar mucho rato"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Responde rápido al llanto",
+   "k": "Hasta el primer año, cuanto antes respondes al llanto, menos llora y más seguro es el apego. Cargar al bebé no lo malcría.",
+   "act": "Cuando tu bebé llore, cargarle primero y luego buscar la causa"
+  },
+  {
+   "id": "em3",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Cuando mi peque quiere hacerlo solo (vestirse, comer), espero aunque tarde",
+   "o": [
+    "Casi siempre espero",
+    "Si hay prisa, lo hago yo",
+    "Casi siempre lo hago yo",
+    "Me impaciento y lo hago yo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Espera a que lo haga solo",
+   "k": "Hacerlo por sí mismo, aunque sea lento, da confianza y autonomía. Empezar 5 minutos antes facilita esperar.",
+   "act": "Dejar que termine de vestirse solo, aunque tarde"
+  },
+  {
+   "id": "em4",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Le doy pequeñas opciones a mi peque ('¿Camiseta roja o azul?')",
+   "o": [
+    "Todos los días",
+    "A menudo",
+    "A veces",
+    "Casi siempre decido yo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ofrece pequeñas opciones",
+   "k": "Elegir entre dos opciones le hace sentirse respetado y reduce los berrinches. Ofrece solo opciones que estén bien de cualquier forma.",
+   "act": "Tres veces al día, dejarle elegir entre dos"
+  },
+  {
+   "id": "em5",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Comparo a mi peque con sus hermanos u otros niños ('Fulano sí puede')",
+   "o": [
+    "Casi nunca",
+    "A veces",
+    "A menudo",
+    "Muy a menudo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "No le compara con otros",
+   "k": "Comparar genera más inseguridad y peleas entre hermanos que motivación. Si quieres comparar, compárale con 'tú ayer'.",
+   "act": "En vez de comparar, decir algo que hizo mejor que ayer"
+  },
+  {
+   "id": "em6",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Noto las señales de mi bebé (hambre, sueño, molestia) y respondo",
+   "o": [
+    "Casi todas",
+    "A menudo",
+    "A veces",
+    "No estoy seguro"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Lee bien las señales de su bebé",
+   "k": "Bostezar y frotarse los ojos es sueño; chuparse las manos y abrir la boca es hambre. Responder antes del llanto lo hace más fácil para ambos.",
+   "act": "Buscar señales pequeñas (bostezos, chuparse las manos) antes del llanto"
+  },
+  {
+   "id": "em8",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Cuando mi bebé señala o mira algo, le hablo de eso ('¡Un perrito!')",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Casi nunca"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Pone palabras a lo que le interesa",
+   "k": "Mirar lo que mira tu bebé y nombrarlo ('atención conjunta') es el punto de partida del lenguaje.",
+   "act": "Nombrar lo que tu bebé está mirando"
+  },
+  {
+   "id": "em9",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "Cuando mi bebé siente timidez o ansiedad con extraños, me quedo cerca y le tranquilizo",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Digo 'No pasa nada' y se lo doy a otra persona"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Acoge su timidez con cariño",
+   "k": "La ansiedad ante extraños es señal de un apego sano. En vez de separarle, deja que se acostumbre poco a poco desde tus brazos.",
+   "act": "Ante gente nueva, cargarle primero y saludar despacio"
+  },
+  {
+   "id": "em10",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "Al decidir cosas de la familia (planes del fin de semana, etc.), pido y tomo en cuenta la opinión de mi peque",
+   "o": [
+    "A menudo",
+    "A veces",
+    "Solo pregunto",
+    "Casi siempre deciden los adultos"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Escucha su opinión",
+   "k": "Que su opinión cuente desarrolla responsabilidad y la capacidad de expresarse. Déjale decidir al menos una cosa pequeña.",
+   "act": "Dejar que tu peque decida un plan del fin de semana"
+  },
+  {
+   "id": "em11",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "En vez de hacerle la tarea o presionarle, le ayudo a hacerlo por sí mismo",
+   "o": [
+    "Le ayudo a hacerlo solo",
+    "A veces lo hago yo",
+    "A menudo lo hago yo o le presiono",
+    "Casi siempre me encargo yo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Le ayuda a hacerlo solo",
+   "k": "Hacerlo por tu peque es más rápido ahora, pero retrasa su capacidad de planificar. Decidan juntos el orden y deja que lo haga.",
+   "act": "Decidir juntos el orden y dejar que lo haga"
+  },
+  {
+   "id": "st1",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Mi peque se acuesta a una hora parecida cada día",
+   "o": [
+    "Casi siempre a la misma hora",
+    "Más o menos (±30 min)",
+    "Cambia cada día",
+    "No hay hora fija"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Hora de dormir constante",
+   "k": "La misma hora y los mismos pasos (baño → cuento → luz apagada) mejoran el sueño y la regulación emocional. De 3 a 5 años se recomiendan 10–13 horas de sueño.",
+   "act": "La misma rutina (baño → cuento → luz apagada) a la misma hora"
+  },
+  {
+   "id": "st2",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando digo 'no', lo mantengo aunque haga berrinche",
+   "o": [
+    "Casi siempre",
+    "Casi siempre, con excepciones",
+    "Si el berrinche es fuerte, cedo",
+    "Depende del momento"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Mantiene lo que decide",
+   "k": "Si el berrinche funciona aunque sea a veces, aprenden a hacerlo más fuerte. Di 'no' solo a lo importante y mantenlo.",
+   "act": "Fijar solo 3 reglas y dar la misma respuesta en los berrinches"
+  },
+  {
+   "id": "st3",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Quienes cuidamos a mi peque (mamá, papá, abuelos) seguimos las mismas reglas",
+   "o": [
+    "Casi iguales",
+    "Bastante parecidas",
+    "A menudo distintas",
+    "A menudo opuestas"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Comparten las mismas reglas",
+   "k": "Si cada adulto tiene reglas distintas, el peque se confunde y busca a quien le diga que sí. Acuerden antes unas pocas reglas clave.",
+   "act": "Acordar tres reglas clave con los demás cuidadores"
+  },
+  {
+   "id": "st4",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Le aviso a mi peque lo que viene después ('En 5 minutos recogemos y a bañarse')",
+   "o": [
+    "Casi siempre",
+    "A menudo",
+    "A veces",
+    "Suelo decirle que pare ya"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Avisa antes de los cambios",
+   "k": "Parar de golpe provoca más berrinches. Avisar 'en 5 minutos' o 'solo esta vez más' le ayuda a prepararse.",
+   "act": "Avisar 5 minutos antes de terminar el juego"
+  },
+  {
+   "id": "st5",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "El ritmo diario de mi bebé (comer, jugar, dormir) es bastante regular",
+   "o": [
+    "Muy regular",
+    "Bastante regular",
+    "Cambia a menudo",
+    "Sin ritmo fijo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ritmo diario regular",
+   "k": "Cuando comer, jugar y dormir se repiten en un orden parecido, el bebé anticipa lo que viene y se siente seguro. El orden importa más que la hora exacta.",
+   "act": "Mantener comer → jugar → dormir en el mismo orden cada día"
+  },
+  {
+   "id": "st6",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "He hecho seguro el entorno de mi bebé para decir menos 'no' (rejas de seguridad, protectores de esquinas, etc.)",
+   "o": [
+    "Muy bien hecho",
+    "Casi todo hecho",
+    "Solo en parte",
+    "Casi nada"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Tiene un hogar seguro",
+   "k": "Guardar lo peligroso reduce los 'no' y deja que tu bebé explore libremente. Antes de que gatee, revisa la casa a la altura de sus ojos.",
+   "act": "Revisar la casa a la altura de tu bebé y quitar un peligro"
+  },
+  {
+   "id": "ds1",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "En el último mes, he pegado a mi peque con la mano o un objeto (incluye nalgadas o palmadas)",
+   "o": [
+    "Nunca",
+    "Una vez",
+    "2–3 veces",
+    "Más de una vez por semana"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Educa sin pegar",
+   "k": "La investigación muestra que el castigo físico solo frena la conducta un momento, mientras aumenta la agresividad y la ansiedad y daña la relación. Decenas de países ya lo prohíben por ley. Si te enojas, respira 10 segundos y luego habla breve y firme.",
+   "act": "Si te enojas, respirar 10 segundos y hablar en voz baja en lugar de usar las manos"
+  },
+  {
+   "id": "ds1b",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "En el último mes, he pegado o tratado con brusquedad a mi bebé por enojo",
+   "o": [
+    "Nunca",
+    "Una vez",
+    "2–3 veces",
+    "Más de una vez por semana"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Siempre trata al bebé con suavidad",
+   "k": "Sacudir fuerte a un bebé puede causar daño cerebral grave. Si el llanto no para y el enojo sube, puedes dejarle en una cuna segura y respirar en otra habitación antes de volver.",
+   "act": "Si sube el enojo, dejar al bebé en la cuna y respirar 5 minutos"
+  },
+  {
+   "id": "ds2",
+   "d": "ds",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando me enojo, le grito a mi peque o le digo cosas duras ('Tonto', 'Es tu culpa')",
+   "o": [
+    "Casi nunca",
+    "Unas veces al mes",
+    "Unas veces por semana",
+    "Casi a diario"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "No usa palabras duras aunque se enoje",
+   "k": "Los gritos y los insultos pueden dañar la autoestima tanto como los golpes. Cuando tu voz quiera subir, bájala. Tu peque escuchará con más atención.",
+   "act": "Cuanto más enojo, más baja la voz"
+  },
+  {
+   "id": "ds3",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Uso frases que asustan como 'Te dejo aquí' o 'Llamo a la policía' para que obedezca",
+   "o": [
+    "Casi nunca",
+    "A veces",
+    "A menudo",
+    "Muy a menudo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Enseña sin amenazas",
+   "k": "Asustar funciona en el momento, pero aumenta la ansiedad y deja de funcionar cuando entiende que no pasará. Di solo consecuencias que de verdad cumplirás.",
+   "act": "Decir una consecuencia que cumplirás en vez de amenazar"
+  },
+  {
+   "id": "ds4",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando mi peque no hace caso, suelo…",
+   "o": [
+    "Explicar breve y cumplir la consecuencia acordada",
+    "Repetirlo muchas veces y acabar enojado",
+    "Darle lo que quiere y seguir",
+    "Gritar o pegar para que pare"
+   ],
+   "s": [
+    3,
+    1,
+    1,
+    0
+   ],
+   "ok": "Cumple con calma la consecuencia",
+   "k": "Lo más eficaz es cumplir sin enojo una consecuencia avisada, como 'Si tiras los juguetes, los guardo 10 minutos'. No repitas lo mismo más de tres veces.",
+   "act": "Cumplir una vez, sin enojo, la consecuencia acordada"
+  },
+  {
+   "id": "ds5",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "Cuando mi bebé tira cosas o muerde…",
+   "o": [
+    "Digo breve 'Ay, no' y le cambio de juego",
+    "Se lo explico muchas veces",
+    "Le regaño fuerte",
+    "Le muerdo para que sepa que duele"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Redirige y enseña con calma",
+   "k": "Alrededor del primer año, aún no entienden explicaciones. Dilo breve y firme, y luego cambia su atención. Morderle le enseña a morder.",
+   "act": "Si muerde, decir 'Ay' una vez y cambiar de juego enseguida"
+  },
+  {
+   "id": "ds6",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "Tengo mi propia forma de calmarme cuando la crianza me supera",
+   "o": [
+    "Sí, y la uso",
+    "Sí, pero no me funciona",
+    "No estoy seguro",
+    "Suelo soltar el enojo tal cual"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Tiene su forma de calmarse",
+   "k": "Quien cría agotado necesita cuidado antes que disciplina. Elige una: respirar hondo, un vaso de agua o alejarte un momento, y no cargues todo solo: pide ayuda.",
+   "act": "Elegir una forma de calmarte cuando te enojes"
+  },
+  {
+   "id": "md1",
+   "d": "md",
+   "g": [
+    0
+   ],
+   "t": "Tiempo al día que mi bebé ve videos (TV, YouTube)",
+   "o": [
+    "Nada salvo videollamadas",
+    "Menos de 30 min",
+    "30 min–1 hora",
+    "Más de 1 hora"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Casi no le muestra videos",
+   "k": "La OMS y la Academia Americana de Pediatría recomiendan no usar pantallas antes de los 2 años, salvo videollamadas. A esta edad aprenden a hablar con personas, no con pantallas.",
+   "act": "Apagar la TV frente a tu bebé y jugar con canciones y palabras"
+  },
+  {
+   "id": "md2",
+   "d": "md",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Tiempo que mi peque ve videos en un día de semana (TV, YouTube, tablet)",
+   "o": [
+    "1 hora o menos",
+    "1–2 horas",
+    "2–3 horas",
+    "Más de 3 horas"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Videos 1 hora o menos al día",
+   "k": "De 2 a 5 años se recomienda 1 hora al día o menos, mejor con un adulto (OMS, Academia Americana de Pediatría). Acuerden la hora de terminar y deja que tu peque ponga el temporizador.",
+   "act": "Videos 1 hora al día, con temporizador que pone tu peque"
+  },
+  {
+   "id": "md3",
+   "d": "md",
+   "g": [
+    3
+   ],
+   "t": "Tiempo al día que mi peque dedica a videos y juegos, sin contar tareas",
+   "o": [
+    "1 hora o menos",
+    "1–2 horas",
+    "2–3 horas",
+    "Más de 3 horas"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Respeta el tiempo de pantallas",
+   "k": "En edad escolar, fijen el tiempo como regla familiar, asegurando antes sueño, ejercicio y tareas. Las reglas hechas juntos se cumplen mejor.",
+   "act": "Acordar con tu peque el tiempo de pantallas y pegarlo a la vista"
+  },
+  {
+   "id": "md4",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2
+   ],
+   "t": "Le pongo videos a mi peque mientras come",
+   "o": [
+    "Casi nunca",
+    "A veces",
+    "A menudo",
+    "Casi en cada comida"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Sin videos en las comidas",
+   "k": "Comer viendo videos impide notar la saciedad y crea el hábito de no comer sin pantalla. En la mesa, conversen en lugar de mirar la pantalla.",
+   "act": "Apagar las pantallas al comer y hablar del día"
+  },
+  {
+   "id": "md5",
+   "d": "md",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Cuando mi peque usa el teléfono o la tablet…",
+   "o": [
+    "Siempre lo ve con un adulto y conversan",
+    "Elijo el contenido y lo ve solo",
+    "Lo elige y lo ve solo",
+    "A menudo lo ve solo mucho rato"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Ven juntos y conversan",
+   "k": "El mismo video se vuelve aprendizaje si lo ven y comentan con un adulto; a solas, se queda en estímulo. Desactiven la reproducción automática y elijan juntos qué ver.",
+   "act": "Desactivar la reproducción automática y elegir juntos los videos"
+  },
+  {
+   "id": "md6",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Apago las pantallas (TV, teléfono) una hora antes de dormir",
+   "o": [
+    "Casi todos los días",
+    "A menudo",
+    "A veces",
+    "A menudo se duerme viendo la pantalla"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Pantallas apagadas antes de dormir",
+   "k": "La luz de las pantallas antes de dormir retrasa el sueño y baja su calidad. Desde una hora antes, cambien a cuentos y juegos tranquilos.",
+   "act": "Apagar todas las pantallas una hora antes de dormir"
+  },
+  {
+   "id": "md7",
+   "d": "md",
+   "g": [
+    0,
+    3
+   ],
+   "t": "Suelo mirar el teléfono cuando estoy con mi peque",
+   "o": [
+    "Casi nunca",
+    "Solo si hace falta",
+    "A menudo",
+    "Casi todo el tiempo"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Usa menos el teléfono frente a su peque",
+   "k": "Si el adulto está absorto en el teléfono, es fácil perder lo que el peque dice o señala, y además lo imita. Deja el teléfono en otra habitación cuando estén juntos.",
+   "act": "Dejar el teléfono en otra habitación una hora por la tarde"
+  }
+ ]
+}

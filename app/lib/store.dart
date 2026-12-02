@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'content.dart';
 import 'dev.dart';
+import 'par.dart';
 import 'scoring.dart';
 
 /// 예전 검사별 결제 가격(2026-11-20 부터 결제 대신 보상형 광고, ads.dart). 지난 기록(buys)을 읽을 때만 남겨 둔다.
@@ -84,9 +85,11 @@ class Kid {
   List<Buy> buys;
   /// 성장 발달 체크 기록(오래된 것부터). dev.dart
   List<DevRec> devs;
+  /// 양육 태도 검사 기록(오래된 것부터, 양육자 여럿 섞임). par.dart
+  List<ParRec> pars;
   Map<String, dynamic>? ext, inv;
-  Kid({String? id, String? key, this.name = '', this.age = '', this.birth = '', this.sex = '', this.fam = '', this.who = '엄마', Map<String, Rec>? recs, List<Buy>? buys, List<DevRec>? devs, this.ext, this.inv})
-      : id = id ?? 'k${rid()}', key = key ?? rid(), recs = recs ?? {}, buys = buys ?? [], devs = devs ?? [] {
+  Kid({String? id, String? key, this.name = '', this.age = '', this.birth = '', this.sex = '', this.fam = '', this.who = '엄마', Map<String, Rec>? recs, List<Buy>? buys, List<DevRec>? devs, List<ParRec>? pars, this.ext, this.inv})
+      : id = id ?? 'k${rid()}', key = key ?? rid(), recs = recs ?? {}, buys = buys ?? [], devs = devs ?? [], pars = pars ?? [] {
     if (ageOf(birth).$1.isNotEmpty) age = ageOf(birth).$1;
   }
 
@@ -97,11 +100,15 @@ class Kid {
   double get nextPrice => firstDone ? Price.more : Price.first;
   String firstBuyId() => buys.isNotEmpty ? buys.first.id : '${ext?['o'] ?? ''}';
   String label(int i) => name.isNotEmpty ? name : tr('아이 {0}', [i + 1]);
-  bool get isBlank => name.isEmpty && recs.values.every((r) => !r.hasAny) && buys.isEmpty && devs.isEmpty;
+  bool get isBlank => name.isEmpty && recs.values.every((r) => !r.hasAny) && buys.isEmpty && devs.isEmpty && pars.isEmpty;
 
   /// 마지막으로 끝낸 발달 체크, 하다 만 체크
   DevRec? get devLast => devs.where((r) => r.done).lastOrNull;
   DevRec? get devOpen => devs.where((r) => !r.done).lastOrNull;
+
+  /// 지금 양육자(who)가 마지막으로 끝낸 양육 태도 검사, 하다 만 검사
+  ParRec? get parLast => pars.where((r) => r.done && r.who == who).lastOrNull;
+  ParRec? get parOpen => pars.where((r) => !r.done && r.who == who).lastOrNull;
 
   /// 고를 수 있는 양육자 이름(기본 목록 + 기록이 있는 사람)
   List<String> get names => {...kCgl, who, ...recs.keys}.toList();
@@ -115,13 +122,14 @@ class Kid {
   Map<String, dynamic> toJson() => {
         'id': id, 'key': key, 'name': name, 'age': age, if (birth.isNotEmpty) 'birth': birth, if (sex.isNotEmpty) 'sex': sex, if (fam.isNotEmpty) 'fam': fam, 'who': who,
         'recs': {for (final e in recs.entries) if (e.value.hasAny || e.key == who) e.key: e.value.toJson()},
-        'buys': [for (final b in buys) b.toJson()], if (devs.isNotEmpty) 'devs': [for (final r in devs) r.toJson()], if (ext != null) 'ext': ext, if (inv != null) 'inv': inv,
+        'buys': [for (final b in buys) b.toJson()], if (devs.isNotEmpty) 'devs': [for (final r in devs) r.toJson()], if (pars.isNotEmpty) 'pars': [for (final r in pars) r.toJson()], if (ext != null) 'ext': ext, if (inv != null) 'inv': inv,
       };
   factory Kid.fromJson(dynamic j) => Kid(
         id: j['id'], key: j['key'], name: '${j['name'] ?? ''}', age: '${j['age'] ?? ''}', birth: '${j['birth'] ?? ''}', sex: j['sex'] == 'M' || j['sex'] == 'F' ? j['sex'] : '', fam: '${j['fam'] ?? ''}', who: '${j['who'] ?? '엄마'}',
         recs: {for (final e in ((j['recs'] ?? {}) as Map).entries) '${e.key}': Rec.fromJson(e.value)},
         buys: [for (final b in (j['buys'] ?? []) as List) Buy.fromJson(b)],
         devs: [for (final r in (j['devs'] ?? []) as List) DevRec.fromJson(r)],
+        pars: [for (final r in (j['pars'] ?? []) as List) ParRec.fromJson(r)],
         ext: (j['ext'] as Map?)?.cast<String, dynamic>(), inv: (j['inv'] as Map?)?.cast<String, dynamic>(),
       );
 
@@ -256,6 +264,7 @@ class Store extends ChangeNotifier {
       l.buys.addAll(r.buys.where((b) => !ids.contains(b.id)));
       l.buys.sort((a, b) => a.t.compareTo(b.t));
       l.devs = mergeDevs(l.devs, r.devs);
+      l.pars = mergePars(l.pars, r.pars);
       for (final e in r.recs.entries) {
         final mine = l.recs[e.key], o = e.value;
         if (mine == null || !mine.hasAny) {
@@ -394,7 +403,34 @@ class Store extends ChangeNotifier {
     save();
   }
 
+  // ---------- 양육 태도 검사 ----------
+  /// 새 검사 시작(보상형 광고를 본 뒤). 지금 아이 개월 수로 나이 묶음을 정한다. 같은 양육자의 하다 만 검사는 지우고 새로.
+  ParRec? startPar() {
+    final mo = devMonths(kid.birth, kid.age).$1;
+    if (mo == null) return null;
+    kid.pars.removeWhere((r) => !r.done && r.who == kid.who);
+    final r = ParRec(date: today(), who: kid.who, mo: mo, g: parGroup(mo))..touch();
+    kid.pars.add(r);
+    save();
+    return r;
+  }
+
+  void parAnswer(ParRec r, String id, int a) {
+    r.ans[id] = a;
+    r.date = today();
+    r.touch();
+    save();
+  }
+
+  /// '해 볼게요' 켜고 끄기
+  void parGoal(ParRec r, String id) {
+    r.goals.contains(id) ? r.goals.remove(id) : r.goals.add(id);
+    r.touch();
+    save();
+  }
+
   void resetKid() {
+    kid.pars = [];
     kid.devs = [];
     kid.recs = {};
     kid.buys = [];

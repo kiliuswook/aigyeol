@@ -1,0 +1,1133 @@
+{
+ "domains": [
+  {
+   "id": "wm",
+   "n": "Affection",
+   "d": "How much love you show in words and touch"
+  },
+  {
+   "id": "tm",
+   "n": "Time together",
+   "d": "Play and talk with your full attention, phone put away"
+  },
+  {
+   "id": "em",
+   "n": "Empathy & respect",
+   "d": "Reading feelings first and letting your child try things on their own"
+  },
+  {
+   "id": "st",
+   "n": "Rules & consistency",
+   "d": "Keeping daily rhythms and promises predictable"
+  },
+  {
+   "id": "ds",
+   "n": "Positive discipline",
+   "d": "Teaching calmly, without hitting or scaring"
+  },
+  {
+   "id": "md",
+   "n": "Media habits",
+   "d": "Handling screens and phones in an age-appropriate way"
+  }
+ ],
+ "lv": {
+  "strong": [
+   "Doing well",
+   "You're already creating a great environment. Keep it up."
+  ],
+  "ok": [
+   "Fine",
+   "The basics are in place. One or two small additions will make it even better."
+  ],
+  "watch": [
+   "Room to refine",
+   "Easy to miss in busy days. Start by changing one thing below."
+  ],
+  "focus": [
+   "Change this first",
+   "This area can make the biggest difference for your child. Start with one small step."
+  ]
+ },
+ "types": {
+  "A": {
+   "n": "Warm Guide",
+   "b": "Authoritative parenting",
+   "d": "You respond warmly while guiding with clear rules. In developmental psychology, this style is most consistently linked to children's self-esteem, self-control and school adjustment.",
+   "good": "Your child learns rules while feeling safe and loved.",
+   "next": "As your child grows, gradually give more choices and conversation."
+  },
+  "P": {
+   "n": "Friendly Buddy",
+   "b": "Permissive parenting",
+   "d": "Affection and empathy are plentiful, but rules and routines are loose. Your child feels comfortable, but may get fewer chances to build patience and self-control.",
+   "good": "You accept your child's feelings and the bond is warm.",
+   "next": "Pick two or three must-keep rules and give the same answer even during tantrums."
+  },
+  "M": {
+   "n": "Warm but Up-and-Down",
+   "b": "Inconsistent parenting",
+   "d": "Usually loving, but when tired or angry, harsh methods like yelling or hitting come out. Many parents go through this, and changing how you handle anger alone makes a big difference.",
+   "good": "There's already plenty of affection between you and your child.",
+   "next": "Decide on your own pause method for moments of anger (a 10-second breath, stepping away)."
+  },
+  "R": {
+   "n": "Strict Commander",
+   "b": "Authoritarian parenting",
+   "d": "Rules and control are clear, but warm expressions and empathy are fewer. Your child may seem obedient but share less of their inner feelings and develop independent judgment later.",
+   "good": "You set good habits and rules.",
+   "next": "Keep the rules, and add a daily 'I love you', a hug, and naming feelings."
+  },
+  "N": {
+   "n": "Busy Companion",
+   "b": "Uninvolved parenting",
+   "d": "Both warmth and daily structure are running low. This is common in parents worn out by work and housework. Rather than more time, start by creating short moments of full attention.",
+   "good": "You don't push or handle your child harshly.",
+   "next": "Start with 15 minutes a day of phone-free play your child chooses."
+  }
+ },
+ "items": [
+  {
+   "id": "wm1",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "I tell my child 'I love you' out loud",
+   "o": [
+    "Many times a day",
+    "About once a day",
+    "A few times a week",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Says 'I love you' often",
+   "k": "'I love you' lands best at least once a day, with eye contact. Children value themselves as much as they hear they're loved.",
+   "act": "Say 'I love you' with eye contact before bed"
+  },
+  {
+   "id": "wm2",
+   "d": "wm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "I hug or cuddle my child",
+   "o": [
+    "More than 5 times a day",
+    "2–4 times a day",
+    "About once a day",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Hugs many times a day",
+   "k": "Hugs lower a child's stress hormones and build security. Set hug times, like good morning, coming home and bedtime, so you don't forget.",
+   "act": "Hug three times a day: morning, coming home, bedtime"
+  },
+  {
+   "id": "wm3",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "When I praise my child, I usually praise…",
+   "o": [
+    "The effort ('You kept going')",
+    "Effort and result equally",
+    "The result ('Great job', 'So smart')",
+    "I don't praise much"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Praises effort",
+   "k": "Many studies show praising effort ('You tried to the end') builds a willingness to take on challenges more than praising results ('So smart').",
+   "act": "Praise the effort, not the result, in one sentence"
+  },
+  {
+   "id": "wm4",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "When my baby smiles or babbles, I smile back and answer with words",
+   "o": [
+    "Almost always",
+    "Often",
+    "Sometimes",
+    "Too busy to, usually"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Answers babbling warmly",
+   "k": "When a baby sends a signal and you answer it, this 'serve and return' is the core of early brain development. Copy the sounds and answer with your face.",
+   "act": "Answer your baby's babbling with sounds and expressions"
+  },
+  {
+   "id": "wm5",
+   "d": "wm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "After scolding my child, I go back and make up",
+   "o": [
+    "Always, with a hug",
+    "Usually",
+    "Sometimes",
+    "I just leave it"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Always makes up after scolding",
+   "k": "Discipline ends with repairing the relationship. Say, 'What you did isn't okay, but I still love you.'",
+   "act": "Within 5 minutes of scolding, hug and say 'I still love you'"
+  },
+  {
+   "id": "wm6",
+   "d": "wm",
+   "g": [
+    0
+   ],
+   "t": "I make eye contact and talk while changing or feeding my baby",
+   "o": [
+    "Almost every time",
+    "Often",
+    "Sometimes",
+    "Mostly in silence"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Talks with eye contact during care",
+   "k": "Everyday care like feeding and bathing is your baby's best conversation time. Describe out loud what you're doing.",
+   "act": "Describe what you're doing while changing diapers"
+  },
+  {
+   "id": "tm1",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Time each day I play with my child with full attention, phone put away",
+   "o": [
+    "Over 1 hour",
+    "30 min–1 hour",
+    "10–30 min",
+    "Not even 10 min"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Plays with full attention daily",
+   "k": "Even 15–20 minutes a day of phone-free play led by your child works. Being fully present matters more than the length.",
+   "act": "20 minutes a day of phone-free play your child picks"
+  },
+  {
+   "id": "tm2",
+   "d": "tm",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "I read books to or with my child",
+   "o": [
+    "Every day",
+    "3–4 times a week",
+    "1–2 times a week",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Reads together every day",
+   "k": "Reading together builds vocabulary, focus and bonding all at once. Try making a 10-minute bedtime picture book a habit.",
+   "act": "One bedtime picture book a day"
+  },
+  {
+   "id": "tm3",
+   "d": "tm",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "At least once a week, I play with my child with full attention for over 2 hours (outdoor play, outings, etc.)",
+   "o": [
+    "Every week",
+    "About every 2 weeks",
+    "About once a month",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Has long playtime every week",
+   "k": "Active outdoor play is good for both emotional regulation and fitness. Put half a weekend day on the calendar as a 'date with my child'.",
+   "act": "Book half a day this weekend as playtime with your child"
+  },
+  {
+   "id": "tm4",
+   "d": "tm",
+   "g": [
+    2,
+    3
+   ],
+   "t": "I ask my child how their day was and listen to the end",
+   "o": [
+    "Every day",
+    "Often",
+    "Sometimes",
+    "Rarely manage to"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Listens to the end",
+   "k": "Instead of 'What did you do today?', ask specifically, like 'What was the most fun thing today?', and listen to the end without cutting in.",
+   "act": "Every evening, ask about the most fun thing and listen to the end"
+  },
+  {
+   "id": "tm5",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "I sit on the floor and play physically with my baby (peekaboo, rolling a ball, etc.)",
+   "o": [
+    "Several times a day",
+    "Once a day",
+    "Every few days",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Plays on the floor often",
+   "k": "Simple games like peekaboo and copying build attachment and thinking together. Your face and voice are the best toys.",
+   "act": "Twice a day, sit on the floor and play peekaboo"
+  },
+  {
+   "id": "tm6",
+   "d": "tm",
+   "g": [
+    1
+   ],
+   "t": "When I join my child's play, I follow the rules they set",
+   "o": [
+    "Often",
+    "Sometimes",
+    "I usually lead",
+    "We rarely play together"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Follows the child's lead in play",
+   "k": "Play where the child sets the rules and the adult follows builds autonomy and self-esteem. Instead of teaching, repeat back what your child says.",
+   "act": "For 10 minutes of play, follow your child without teaching"
+  },
+  {
+   "id": "tm8",
+   "d": "tm",
+   "g": [
+    0
+   ],
+   "t": "I eat meals at the same table as my baby",
+   "o": [
+    "At least one meal a day",
+    "3–4 times a week",
+    "1–2 times a week",
+    "We usually eat separately"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Eats together with the baby",
+   "k": "Babies learn how to eat and good eating habits by watching you eat. Try sitting at the same table for at least one meal a day.",
+   "act": "Eat at least one meal a day at the same table as your baby"
+  },
+  {
+   "id": "em1",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "When my child cries or has a tantrum, I first name their feeling ('You're upset')",
+   "o": [
+    "Almost always",
+    "Often",
+    "Sometimes",
+    "I usually say 'Stop crying'"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Names feelings first",
+   "k": "Putting a name to a feeling helps a child's brain calm down faster (emotion coaching). Correct the behavior, but accept the feeling first.",
+   "act": "During tantrums, start with 'You're upset because…'"
+  },
+  {
+   "id": "em2",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "When my baby cries, I…",
+   "o": [
+    "Go and soothe right away",
+    "Wait a bit, then soothe",
+    "Often leave it so it won't become a habit",
+    "Often let them cry for a long time"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Responds quickly to crying",
+   "k": "Until around the first birthday, the faster you respond to crying, the less babies cry and the more secure their attachment. Holding a baby doesn't spoil them.",
+   "act": "When your baby cries, go and pick them up first, then find the reason"
+  },
+  {
+   "id": "em3",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "When my child wants to do it themselves (dressing, eating), I wait even if it's slow",
+   "o": [
+    "I usually wait",
+    "I do it for them when busy",
+    "I do most of it for them",
+    "I get impatient and do it myself"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Waits for the child to do it",
+   "k": "Doing it themselves, however slowly, builds confidence and self-help skills. Starting 5 minutes early makes waiting easier.",
+   "act": "Let your child finish getting dressed alone, however slow"
+  },
+  {
+   "id": "em4",
+   "d": "em",
+   "g": [
+    1,
+    2
+   ],
+   "t": "I give my child small choices ('Red shirt or blue shirt?')",
+   "o": [
+    "Every day",
+    "Often",
+    "Sometimes",
+    "I usually decide"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Offers small choices",
+   "k": "Choosing between two options makes children feel respected and cuts down tantrums. Only offer options that are fine either way.",
+   "act": "Three times a day, let your child choose between two"
+  },
+  {
+   "id": "em5",
+   "d": "em",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "I compare my child to siblings or other kids ('So-and-so can do it')",
+   "o": [
+    "Hardly ever",
+    "Sometimes",
+    "Often",
+    "Very often"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Doesn't compare with others",
+   "k": "Comparisons cause shrinking and sibling conflict more than motivation. If you want to compare, compare with 'yesterday's you'.",
+   "act": "Instead of comparing, name one thing better than yesterday"
+  },
+  {
+   "id": "em6",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "I notice my baby's signals (hunger, sleepiness, discomfort) and respond",
+   "o": [
+    "I notice most of them",
+    "Often",
+    "Sometimes",
+    "I'm not sure"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Reads baby's signals well",
+   "k": "Yawning and eye-rubbing mean sleepy; sucking hands and opening the mouth mean hungry. Responding to small signals before crying makes it easier for both of you.",
+   "act": "Look for small signals (yawning, hand-sucking) before crying"
+  },
+  {
+   "id": "em8",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "When my baby points at or looks at something, I talk about it ('A doggy!')",
+   "o": [
+    "Almost always",
+    "Often",
+    "Sometimes",
+    "Hardly ever"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Puts words to the baby's interests",
+   "k": "Looking at what your baby looks at and naming it ('joint attention') is where language begins.",
+   "act": "Name what your baby is looking at"
+  },
+  {
+   "id": "em9",
+   "d": "em",
+   "g": [
+    0
+   ],
+   "t": "When my baby is shy or anxious with strangers, I stay close and reassure them",
+   "o": [
+    "Almost always",
+    "Often",
+    "Sometimes",
+    "I say 'It's fine' and hand them over"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Accepts shyness warmly",
+   "k": "Stranger anxiety is a sign of healthy attachment. Rather than pulling away, let your baby warm up slowly from your arms.",
+   "act": "With new people, hold your baby first and greet slowly"
+  },
+  {
+   "id": "em10",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "When deciding family things (weekend plans, etc.), I ask for and use my child's opinion",
+   "o": [
+    "Often",
+    "Sometimes",
+    "I only ask",
+    "Adults usually decide"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Listens to the child's opinion",
+   "k": "Having their opinion count builds responsibility and the ability to speak up. Let your child make at least one small decision.",
+   "act": "Let your child decide one weekend plan"
+  },
+  {
+   "id": "em11",
+   "d": "em",
+   "g": [
+    3
+   ],
+   "t": "Instead of doing homework or tasks for my child or pushing them, I help them do it themselves",
+   "o": [
+    "I help them do it themselves",
+    "Sometimes I do it for them",
+    "I often do it or push them",
+    "I usually take care of it"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Helps the child do tasks alone",
+   "k": "Doing it for them is faster now, but slows their ability to plan on their own. Decide the order together and leave the doing to your child.",
+   "act": "Plan the order together, then let your child do it"
+  },
+  {
+   "id": "st1",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "My child goes to bed at about the same time every day",
+   "o": [
+    "Same time almost daily",
+    "Usually (within 30 min)",
+    "Varies day to day",
+    "No set time"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Consistent bedtime",
+   "k": "The same time and the same steps (bath → book → lights out) improve both sleep and emotional regulation. Ages 3–5 need 10–13 hours of sleep a day.",
+   "act": "Same bedtime routine (bath → book → lights out) at the same time"
+  },
+  {
+   "id": "st2",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "Once I say 'no', I stick to it even if my child throws a tantrum",
+   "o": [
+    "Almost always",
+    "Usually",
+    "I give in if it's bad",
+    "It varies"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Sticks to what's decided",
+   "k": "If tantrums sometimes work, children learn to tantrum harder. Say 'no' only to what really matters, and stick to it.",
+   "act": "Set just 3 must-keep rules and give the same answer during tantrums"
+  },
+  {
+   "id": "st3",
+   "d": "st",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "Caregivers (mom, dad, grandparents) follow the same rules with my child",
+   "o": [
+    "Almost the same",
+    "Mostly the same",
+    "Often different",
+    "Often opposite"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Caregivers share the same rules",
+   "k": "When each adult has different rules, children get confused and look for whoever says yes. Agree on a few key rules in advance.",
+   "act": "Agree on three must-keep rules with other caregivers"
+  },
+  {
+   "id": "st4",
+   "d": "st",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "I tell my child what's coming next ahead of time ('In 5 minutes, let's tidy up and wash')",
+   "o": [
+    "Almost always",
+    "Often",
+    "Sometimes",
+    "I usually just say stop now"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Gives a heads-up before transitions",
+   "k": "Sudden stops cause more tantrums. A heads-up like 'in 5 minutes' or 'just this round' helps your child get ready.",
+   "act": "Give a 5-minute warning before playtime ends"
+  },
+  {
+   "id": "st5",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "My baby's daily rhythm (eat, play, sleep) is mostly regular",
+   "o": [
+    "Very regular",
+    "Mostly regular",
+    "Often changes",
+    "No set rhythm"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Baby's daily rhythm is regular",
+   "k": "When eat, play and sleep repeat in a similar order, babies predict what's next and feel secure. Keeping the order matters more than exact times.",
+   "act": "Keep eat → play → sleep in the same order daily"
+  },
+  {
+   "id": "st6",
+   "d": "st",
+   "g": [
+    0
+   ],
+   "t": "I've made my baby's surroundings safe to cut down on 'no' (safety gates, corner guards, etc.)",
+   "o": [
+    "All done",
+    "Mostly done",
+    "Partly done",
+    "Hardly done"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Has a safe home environment",
+   "k": "Putting dangerous things away means fewer 'no's and more free exploring. Look around your home at baby's eye level before they start crawling.",
+   "act": "Check your home at baby's eye level and remove one hazard"
+  },
+  {
+   "id": "ds1",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "In the past month, I've hit my child with a hand or object (including spanking or slapping hands)",
+   "o": [
+    "Never",
+    "Once",
+    "2–3 times",
+    "More than once a week"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Disciplines without hitting",
+   "k": "Research shows physical punishment only stops behavior briefly, while raising aggression and anxiety and harming the relationship. Dozens of countries now ban it by law. When angry, take a 10-second breath first, then speak briefly and firmly.",
+   "act": "When angry, breathe for 10 seconds and speak in a low voice instead of using your hands"
+  },
+  {
+   "id": "ds1b",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "In the past month, I've hit or handled my baby roughly out of anger",
+   "o": [
+    "Never",
+    "Once",
+    "2–3 times",
+    "More than once a week"
+   ],
+   "s": [
+    3,
+    1,
+    0,
+    0
+   ],
+   "ok": "Always gentle with the baby",
+   "k": "Shaking a baby hard can cause serious brain injury. When crying won't stop and anger rises, it's okay to lay your baby in a safe crib and catch your breath in another room before coming back.",
+   "act": "When anger rises, lay baby in the crib and breathe for 5 minutes"
+  },
+  {
+   "id": "ds2",
+   "d": "ds",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "When angry, I yell at my child or use harsh words ('Stupid', 'It's your fault')",
+   "o": [
+    "Hardly ever",
+    "A few times a month",
+    "A few times a week",
+    "Almost every day"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Avoids harsh words even when angry",
+   "k": "Yelling and insults can hurt a child's self-esteem and feelings as much as hitting. When your voice wants to rise, try lowering it. Children listen more closely.",
+   "act": "The angrier you get, the lower your voice"
+  },
+  {
+   "id": "ds3",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "I use scary words like 'I'll leave you here' or 'I'll call the police' to make my child listen",
+   "o": [
+    "Hardly ever",
+    "Sometimes",
+    "Often",
+    "Very often"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Teaches without threats",
+   "k": "Threats work for the moment but raise anxiety, and once children realize they won't happen, they stop working. Only name consequences you'll really follow through on.",
+   "act": "Name a consequence you'll keep instead of a threat"
+  },
+  {
+   "id": "ds4",
+   "d": "ds",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "When my child doesn't listen, I usually…",
+   "o": [
+    "Explain briefly and follow through on a set consequence",
+    "Repeat myself and end up angry",
+    "Give them what they want and move on",
+    "Yell or hit to make them stop"
+   ],
+   "s": [
+    3,
+    1,
+    1,
+    0
+   ],
+   "ok": "Calmly follows through on consequences",
+   "k": "Calmly following through on a consequence you named in advance, like 'If you throw toys, I'll put them away for 10 minutes', works best. Don't repeat yourself more than three times.",
+   "act": "Follow through on a set consequence once, without anger"
+  },
+  {
+   "id": "ds5",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "When my baby throws things or bites, I…",
+   "o": [
+    "Say 'Ouch, no' briefly and redirect to another game",
+    "Explain several times",
+    "Scold loudly",
+    "Bite back to show it hurts"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Redirects and teaches calmly",
+   "k": "Around the first birthday, babies can't yet follow spoken explanations. Say it briefly and firmly, then redirect. Biting back actually teaches biting.",
+   "act": "If baby bites, say 'Ouch' once and switch to another game"
+  },
+  {
+   "id": "ds6",
+   "d": "ds",
+   "g": [
+    0
+   ],
+   "t": "I have my own way to calm down when parenting gets overwhelming",
+   "o": [
+    "Yes, and I use it",
+    "Yes, but it doesn't work well",
+    "Not sure",
+    "I often let my anger out"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Has a way to calm down",
+   "k": "A worn-out caregiver needs care before discipline does. Pick one, like deep breaths, a glass of water or stepping away, and don't hold it all alone: ask people around you for help.",
+   "act": "Pick one way to calm down when angry"
+  },
+  {
+   "id": "md1",
+   "d": "md",
+   "g": [
+    0
+   ],
+   "t": "Time per day my baby watches videos (TV, YouTube)",
+   "o": [
+    "None except video calls",
+    "Under 30 min",
+    "30 min–1 hour",
+    "Over 1 hour"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Rarely shows videos",
+   "k": "WHO and the American Academy of Pediatrics recommend no screens other than video calls before age 2. Babies learn language from people, not screens.",
+   "act": "Turn off the TV around your baby and play with songs and words"
+  },
+  {
+   "id": "md2",
+   "d": "md",
+   "g": [
+    1,
+    2
+   ],
+   "t": "Time per weekday my child watches videos (TV, YouTube, tablet)",
+   "o": [
+    "1 hour or less",
+    "1–2 hours",
+    "2–3 hours",
+    "Over 3 hours"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Videos 1 hour a day or less",
+   "k": "For ages 2–5, 1 hour a day or less is recommended, ideally watched with an adult (WHO, American Academy of Pediatrics). Agree on an end time and let your child set the timer.",
+   "act": "Videos 1 hour a day, and let your child set the timer"
+  },
+  {
+   "id": "md3",
+   "d": "md",
+   "g": [
+    3
+   ],
+   "t": "Time per day my child spends on videos and games, not counting homework",
+   "o": [
+    "1 hour or less",
+    "1–2 hours",
+    "2–3 hours",
+    "Over 3 hours"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Keeps to screen limits",
+   "k": "At school age, set screen time together as a family rule, making sure sleep, exercise and homework come first. Rules made together are kept better.",
+   "act": "Set screen time with your child and post it up"
+  },
+  {
+   "id": "md4",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2
+   ],
+   "t": "I show videos while my child eats",
+   "o": [
+    "Hardly ever",
+    "Sometimes",
+    "Often",
+    "Almost every meal"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "No videos at mealtimes",
+   "k": "Eating while watching makes it hard to feel full, and can create a habit of not eating without a screen. Talk at the table instead.",
+   "act": "Turn screens off at meals and talk about the day"
+  },
+  {
+   "id": "md5",
+   "d": "md",
+   "g": [
+    1,
+    2,
+    3
+   ],
+   "t": "When my child uses a phone or tablet…",
+   "o": [
+    "An adult always watches and talks with them",
+    "I pick the content, they watch alone",
+    "They pick and watch alone",
+    "They often watch alone for a long time"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Watches together and talks",
+   "k": "The same video becomes learning when watched and discussed with an adult, but stays mere stimulation alone. Turn off autoplay and choose videos together in advance.",
+   "act": "Turn off autoplay and choose videos together"
+  },
+  {
+   "id": "md6",
+   "d": "md",
+   "g": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "I turn off screens (TV, phone) an hour before bedtime",
+   "o": [
+    "Almost every day",
+    "Often",
+    "Sometimes",
+    "My child often falls asleep watching"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Screens off before bed",
+   "k": "Screen light before bed delays falling asleep and lowers sleep quality. From an hour before bed, switch to picture books and quiet play.",
+   "act": "Turn off all screens an hour before bed"
+  },
+  {
+   "id": "md7",
+   "d": "md",
+   "g": [
+    0,
+    3
+   ],
+   "t": "I tend to look at my phone when I'm with my child",
+   "o": [
+    "Hardly ever",
+    "Only when needed",
+    "Often",
+    "Almost all the time"
+   ],
+   "s": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ok": "Uses the phone less around the child",
+   "k": "When a caregiver is absorbed in a phone, it's easy to miss a child's words and signals, and children copy what they see. Try leaving your phone in another room while you're together.",
+   "act": "Leave your phone in another room for an evening hour with your child"
+  }
+ ]
+}

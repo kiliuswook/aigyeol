@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:childmbti/content.dart';
 import 'package:childmbti/daily.dart';
 import 'package:childmbti/dev.dart';
+import 'package:childmbti/par.dart';
 import 'package:childmbti/i18n.dart';
 import 'package:childmbti/notify.dart';
 import 'package:childmbti/main.dart';
@@ -28,7 +29,7 @@ List<String> korean(WidgetTester t) => [
 Future<void> boot(WidgetTester t, String code) async {
   SharedPreferences.setMockInitialValues({});
   await t.runAsync(() async {
-    await setLang(code, () async => Future.wait([loadContent(), loadDaily(), loadDev()]));
+    await setLang(code, () async => Future.wait([loadContent(), loadDaily(), loadDev(), loadPar()]));
     await store.load();
     await daily.load();
   });
@@ -53,7 +54,7 @@ Future<void> check(WidgetTester t, String where) async {
 
 void main() {
   tearDown(() async {
-    await setLang('ko', () async => Future.wait([loadContent(), loadDaily(), loadDev()]));
+    await setLang('ko', () async => Future.wait([loadContent(), loadDaily(), loadDev(), loadPar()]));
   });
 
   for (final code in kLangs.keys.where((c) => c != 'ko' && _ready(c))) {
@@ -150,6 +151,46 @@ void main() {
     await t.tap(find.text(tr('읽는 법')));
     await check(t, 'dev info');
   });
+
+  // 양육 태도 검사: 나이 묶음마다(만 2세 전·만 6세 이상) 문항·알아 두기·결과·상세
+  for (final mo in [10, 80]) {
+    testWidgets('$code: 양육 태도 검사 $mo개월 (360x640)', (t) async {
+      await boot(t, code);
+      final now = DateTime.now(), b = DateTime(now.year, now.month - mo);
+      store.setInfo(name: 'Kongi', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}', sex: 'F');
+      await t.pumpWidget(const App());
+      await check(t, 'home par tile');
+      await t.tap(find.byKey(const Key('home-par-0')));
+      await check(t, 'par intro');
+      await t.tap(find.text(tr('광고 보고 무료로 검사 시작')));
+      await check(t, 'par item');
+      for (var k = 0; k < 24; k++) {
+        await t.tap(find.byKey(Key('par-opt-${k % 3 == 0 ? 2 : 0}')));
+        await t.pump(const Duration(milliseconds: 800));
+        await check(t, 'par item $k');
+        if (k % 3 == 0) {
+          await t.tap(find.text(tr(k == 23 ? '결과 보기' : '다음')));
+          await t.pumpAndSettle();
+        }
+      }
+      await check(t, 'par result');
+      for (final k in ['par-type', 'par-d0', 'par-d4']) {
+        await t.tap(find.byKey(Key(k)));
+        await check(t, 'par $k');
+        await t.tap(find.byKey(const Key('back')));
+        await t.pumpAndSettle();
+      }
+      for (final x in [find.byKey(const Key('par-next')), find.text(tr('지난 기록'))]) {
+        await t.ensureVisible(x);
+        await t.tap(x);
+        await check(t, 'par $x');
+        await t.tap(find.byKey(const Key('back')));
+        await t.pumpAndSettle();
+      }
+      await t.tap(find.text(tr('읽는 법')));
+      await check(t, 'par info');
+    });
+  }
   }
 }
 

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:childmbti/content.dart';
 import 'package:childmbti/daily.dart';
 import 'package:childmbti/dev.dart';
+import 'package:childmbti/par.dart';
 import 'package:childmbti/notify.dart';
 import 'package:childmbti/main.dart';
 import 'package:childmbti/scoring.dart';
@@ -28,6 +29,7 @@ Future<void> boot(WidgetTester t, Size size, {bool intro = false}) async {
     await loadContent();
     await loadDaily();
     await loadDev();
+    await loadPar();
     await store.load();
     await daily.load();
   });
@@ -433,6 +435,63 @@ void main() {
       await t.pumpAndSettle();
     }
   });
+
+  // 양육 태도 검사: 아이 나이 묶음에 맞는 24문항, 답마다 알아 두기, 양육 유형·영역·해 볼 것·지난 기록
+  for (final size in const [Size(360, 640), Size(390, 844)]) {
+    testWidgets('양육 태도 검사: 홈 → 광고 → 24문항(알아 두기) → 결과 → 상세 (${size.width.round()}x${size.height.round()})', (t) async {
+      await boot(t, size);
+      final now = DateTime.now(), b = DateTime(now.year, now.month - 40);
+      store.setInfo(name: '콩이', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}');
+      await t.pumpAndSettle();
+      expect(find.text('검사 전 · 나이 맞춤 24문항'), findsOneWidget);
+      await t.tap(find.byKey(const Key('home-par-0')));
+      await t.pumpAndSettle();
+      expect(find.textContaining('만 2~3세'), findsWidgets);
+      await t.tap(find.text('광고 보고 무료로 검사 시작'));
+      await t.pumpAndSettle();
+      final r = store.kid.parOpen!;
+      expect(r.g, 1);
+      expect(r.items.length, 24);
+      for (var k = 0; k < 24; k++) {
+        // 영역마다 첫 문항은 아쉬운 답(알아 두기 → 다음), 나머지는 가장 좋은 답
+        if (k % 4 == 0) {
+          await t.tap(find.byKey(const Key('par-opt-2')));
+          await t.pumpAndSettle();
+          expect(find.byKey(const Key('par-tip')), findsOneWidget);
+          await t.tap(find.text(k == 23 ? '결과 보기' : '다음'));
+        } else {
+          await t.tap(find.byKey(const Key('par-opt-0')));
+          await t.pump(const Duration(milliseconds: 800));
+        }
+        await t.pumpAndSettle();
+      }
+      final last = store.kid.parLast!;
+      final res = parScore(last);
+      expect(res.next.length, 3);
+      expect(find.text(PV.types[res.type]!.n), findsWidgets);
+      for (var i = 0; i < 6; i++) {
+        await t.tap(find.byKey(Key('par-d$i')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('back')));
+        await t.pumpAndSettle();
+      }
+      await t.tap(find.byKey(const Key('par-type')));
+      await t.pumpAndSettle();
+      expect(find.text('민주적'), findsOneWidget);
+      await t.tap(find.byKey(const Key('back')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('해 볼 것 3가지'));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(Key('par-goal-${res.next.first.id}')));
+      await t.pumpAndSettle();
+      expect(store.kid.parLast!.goals, [res.next.first.id]);
+      await t.tap(find.byKey(const Key('back')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('지난 기록'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('양육 태도 검사 1번'), findsOneWidget);
+    });
+  }
 
   // 성장 발달 체크: 개월 수·성별에 맞는 24문항, 키·몸무게 성장 기준, 또래 평균, 기록
   for (final size in const [Size(360, 640), Size(390, 844)]) {
