@@ -74,6 +74,31 @@ Future<Uint8List?> capture(GlobalKey key, {double pixelRatio = 3}) async {
   }
 }
 
+/// 화면에 없는 그림(예: 양육자 초대 때 보낼 아이 결과 카드)을 화면 밖에 잠깐 그려 PNG 로 찍는다. 못 찍으면 null.
+/// [images]: 찍기 전에 미리 풀어 둘 그림(빈 칸으로 찍히지 않게).
+Future<Uint8List?> captureOffscreen(BuildContext context, Widget child, {double width = 340, List<String> images = const []}) async {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return null;
+  try {
+    await Future.wait([for (final a in images) precacheImage(AssetImage(a), context)]);
+  } catch (_) {}
+  final key = GlobalKey();
+  final entry = OverlayEntry(
+      builder: (_) => Positioned(
+          left: -width - 2000,
+          top: 0,
+          width: width,
+          child: IgnorePointer(child: RepaintBoundary(key: key, child: Material(type: MaterialType.transparency, child: child)))));
+  overlay.insert(entry);
+  try {
+    await WidgetsBinding.instance.endOfFrame;
+    await WidgetsBinding.instance.endOfFrame;
+    return await capture(key);
+  } finally {
+    entry.remove();
+  }
+}
+
 const _shareCh = MethodChannel('childmbti/share');
 
 /// 카카오 개발자 콘솔 앱 '내 아이의 MBTI'(ID 1656799)의 키. 둘 다 공개되는 값이다(앱·웹 코드에 들어감).

@@ -8,7 +8,7 @@
 <title>내 아이의 MBTI</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="내 아이의 MBTI · 영유아 기질검사">
-<meta property="og:description" content="부모가 답하는 만 2~7세 기질검사. 우리 아이는 어떤 네 글자일까요?">
+<meta property="og:description" content="부모가 답하는 만 2~7세 기질·성격 검사. 전문기관 수준의 정밀 리포트로 우리 아이 MBTI를 알아보세요.">
 <meta property="og:image" content="https://childmbti.wonderwheel.co.kr/assets/og_v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,54 +17,61 @@
 <link rel="icon" href="../assets/icon_180.png">
 <!--
   공유 링크 연결 페이지. 설명 docs/systems/share-links.md
-  앱의 공유 링크는 모두 이곳(https://childmbti.wonderwheel.co.kr/go/#값)으로 온다. 웹 검사로 보내지 않고 기기에 맞는 스토어로 바로 보낸다.
-  - 안드로이드: 앱이 있으면 앱을 열고(childmbti://open?값), 없으면 구글 플레이로. 플레이 주소의 referrer 에 값을 실어
-    설치 뒤 처음 켤 때 앱이 초대를 이어 간다(app/lib/deeplink.dart).
-  - 아이폰: 앱스토어로. 앱스토어는 설치 정보를 넘겨주지 않아 초대는 초대 코드를 복사해 두고 앱에서 넣는다.
-    IOS_LIVE 가 false 인 동안(앱스토어 출시 전)은 스토어 주소가 열리지 않으므로 웹 검사를 대신 안내한다.
-  - PC: 두 스토어 버튼과 초대 코드.
+  앱의 공유 링크는 모두 이곳(https://childmbti.wonderwheel.co.kr/go/#값)으로 온다. 웹 검사로는 보내지 않는다(2026-12-02 원더: 웹에서 바로 검사 제거).
+  - 일반 공유(앱 추천 r=app, 결과 공유 t=유형): 간단한 앱 설명 + 구글 플레이·앱스토어 받기 버튼. 자동으로 넘기지 않는다.
+    기기에 맞는 스토어 버튼이 위(진하게). 휴대폰은 '앱 열기'도 둔다.
+  - 양육자 초대(f=코드, 예전 i=): 안드로이드는 앱이 있으면 앱을 열고(childmbti://open?값), 없으면 구글 플레이로 바로 간다.
+    플레이 주소의 referrer 에 값을 실어 설치 뒤 처음 켤 때 앱이 초대를 이어 간다(app/lib/deeplink.dart).
+    아이폰은 초대 코드를 복사하고 앱스토어로(앱스토어는 설치 정보를 넘겨주지 않아 앱에서 코드를 넣는다).
   값: f=가족 연결 코드(&w=역할), t=유형(결과 공유), r=app(앱 추천), i=·c=(예전 초대·결과 링크)
 -->
 <style>
 :root{--bg:#FBF5EA;--card:#FFFDF8;--fg:#2B3550;--muted:#7A7F8F;--accent:#F2A57E;--line:#E7DCCB}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;line-height:1.6}
-main{max-width:420px;margin:0 auto;padding:32px 16px 40px;text-align:center}
-.mascot{width:120px;height:120px;object-fit:contain}
-h1{font-size:22px;margin:10px 0 6px}
+main{max-width:420px;margin:0 auto;padding:28px 16px 40px;text-align:center}
+.mascot{width:132px;height:132px;object-fit:contain}
+.type{display:inline-block;margin:2px 0 0;padding:2px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:22px;font-weight:800;letter-spacing:3px}
+h1{font-size:22px;margin:10px 0 4px;line-height:1.35}
 p{margin:6px 0;color:var(--muted);font-size:15px}
+ul{list-style:none;margin:16px 0 6px;padding:14px 16px;background:var(--card);border:2px solid var(--line);border-radius:16px;text-align:left}
+li{position:relative;padding:4px 0 4px 22px;font-size:15px}
+li:before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .code{display:inline-block;margin:14px 0 4px;padding:10px 18px;border:2px dashed var(--line);border-radius:14px;background:var(--card);font-size:26px;font-weight:700;letter-spacing:3px;color:var(--fg)}
-.btn{display:block;width:100%;margin:10px 0 0;padding:14px 16px;border-radius:14px;border:0;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border-radius:14px;border:0;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn svg{width:22px;height:22px;flex:none}
 .dark{background:var(--fg);color:#fff}
 .ghost{background:var(--card);color:var(--fg);border:2px solid var(--line)}
+.link{display:inline-block;margin:14px 0 0;color:var(--muted);font-size:14px}
 .small{font-size:13px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <img class="mascot" src="../assets/mascot_child.webp" alt="">
+  <img class="mascot" id="mascot" src="../assets/mascot_child.webp" alt="">
+  <div id="typeBox" hidden><span class="type" id="type"></span></div>
   <h1 id="title"></h1>
   <p id="desc"></p>
+  <ul id="feat" hidden></ul>
   <div id="codeBox" hidden><div class="code" id="code"></div><p class="small" id="codeHelp"></p></div>
   <div id="btns"></div>
+  <a class="link" id="open" hidden></a>
   <p class="small" id="note"></p>
 </main>
 <script>
 (function(){
   var PKG='kr.co.wonderwheel.childmbti';
   var IOS_STORE='https://apps.apple.com/app/id6836670196';
-  var IOS_LIVE=false; // 앱스토어 정식 출시 뒤 true 로 바꾼다
-  var SITE='https://childmbti.wonderwheel.co.kr/';
 
   var L={
-    ko:{t:'내 아이의 MBTI',d:'부모가 답하는 만 2~7세 기질검사',inv:'가족이 아이 기질검사에 초대했어요',invD:'앱을 설치하면 같은 아이의 검사로 바로 이어집니다.',play:'구글 플레이에서 받기',ios:'앱스토어에서 받기',iosCopy:'초대 코드 복사하고 앱스토어로',open:'앱이 이미 있어요 · 앱 열기',codeHelp:'앱을 연 뒤 더보기의 \'초대 코드 입력\'에 넣어 주세요.',copied:'초대 코드를 복사했어요.',web:'웹에서 바로 검사하기',iosSoon:'아이폰 앱은 곧 앱스토어에 나옵니다. 그동안은 웹에서 검사할 수 있어요.',wait:'스토어로 이동하는 중…'},
-    en:{t:"My Child's MBTI",d:'A temperament test for ages 2–7, answered by parents',inv:'Your family invited you to a temperament test',invD:"Install the app to continue with the same child's test.",play:'Get it on Google Play',ios:'Download on the App Store',iosCopy:'Copy invite code & open App Store',open:'I already have the app · Open',codeHelp:"Open the app and enter it under More > 'Enter invite code'.",copied:'Invite code copied.',web:'Take the test on the web',iosSoon:'The iPhone app is coming to the App Store soon. Meanwhile you can take the test on the web.',wait:'Opening the store…'},
-    ja:{t:'わが子のMBTI',d:'保護者が答える2〜7歳の気質診断',inv:'家族から気質診断に招待されました',invD:'アプリを入れると同じ子の診断にそのまま進めます。',play:'Google Play で入手',ios:'App Store で入手',iosCopy:'招待コードをコピーして App Store へ',open:'アプリを持っています・開く',codeHelp:'アプリを開き、その他の「招待コード入力」に入れてください。',copied:'招待コードをコピーしました。',web:'Webで診断する',iosSoon:'iPhoneアプリはまもなく App Store に登場します。それまではWebで診断できます。',wait:'ストアへ移動しています…'},
-    zh:{t:'我家孩子的MBTI',d:'由父母作答的2~7岁气质测评',inv:'家人邀请你参加孩子的气质测评',invD:'安装应用后即可继续同一个孩子的测评。',play:'在 Google Play 下载',ios:'在 App Store 下载',iosCopy:'复制邀请码并前往 App Store',open:'已安装应用 · 打开',codeHelp:'打开应用后，在“更多”的“输入邀请码”中填写。',copied:'已复制邀请码。',web:'在网页上测评',iosSoon:'iPhone 应用即将上架 App Store。在此之前可以在网页上测评。',wait:'正在前往应用商店…'},
-    tw:{t:'我家孩子的MBTI',d:'由父母作答的2~7歲氣質測評',inv:'家人邀請你參加孩子的氣質測評',invD:'安裝應用後即可繼續同一個孩子的測評。',play:'在 Google Play 下載',ios:'在 App Store 下載',iosCopy:'複製邀請碼並前往 App Store',open:'已安裝應用 · 開啟',codeHelp:'開啟應用後，在“更多”的“輸入邀請碼”中填寫。',copied:'已複製邀請碼。',web:'在網頁上測評',iosSoon:'iPhone 應用即將上架 App Store。在此之前可以在網頁上測評。',wait:'正在前往應用商店…'},
-    es:{t:'El MBTI de mi peque',d:'Test de temperamento de 2 a 7 años, respondido por los padres',inv:'Tu familia te invitó a un test de temperamento',invD:'Instala la app para seguir con el test del mismo niño.',play:'Disponible en Google Play',ios:'Descargar en App Store',iosCopy:'Copiar código e ir a App Store',open:'Ya tengo la app · Abrir',codeHelp:"Abre la app e introdúcelo en Más > 'Introducir código'.",copied:'Código copiado.',web:'Hacer el test en la web',iosSoon:'La app de iPhone llegará pronto a App Store. Mientras tanto puedes hacer el test en la web.',wait:'Abriendo la tienda…'},
-    vi:{t:'MBTI của con tôi',d:'Bài kiểm tra khí chất cho trẻ 2–7 tuổi do cha mẹ trả lời',inv:'Gia đình đã mời bạn làm bài kiểm tra khí chất',invD:'Cài ứng dụng để tiếp tục bài kiểm tra của cùng bé.',play:'Tải trên Google Play',ios:'Tải trên App Store',iosCopy:'Sao chép mã mời và mở App Store',open:'Đã có ứng dụng · Mở',codeHelp:"Mở ứng dụng và nhập ở Thêm > 'Nhập mã mời'.",copied:'Đã sao chép mã mời.',web:'Làm bài trên web',iosSoon:'Ứng dụng iPhone sắp có trên App Store. Trong lúc chờ, bạn có thể làm bài trên web.',wait:'Đang mở cửa hàng…'}
+    ko:{t:'내 아이의 MBTI',d:'부모가 답하는 만 2~7세 기질·성격 검사',q:'우리 아이는 어떤 네 글자일까요?',f:['아이의 MBTI를 네 글자 유형으로','기질·성격 검사 66문항, 약 10분','전문기관 수준의 정밀 리포트','양육자 비교 · 형제 궁합 · 성장 발달 체크'],inv:'가족이 아이 기질검사에 초대했어요',invD:'앱을 설치하면 같은 아이의 검사로 바로 이어집니다.',play:'구글 플레이에서 받기',ios:'앱스토어에서 받기',iosCopy:'초대 코드 복사하고 앱스토어로',open:'앱이 이미 있어요 · 앱 열기',codeHelp:'앱을 연 뒤 더보기의 \'초대 코드 입력\'에 넣어 주세요.',wait:'스토어로 이동하는 중…'},
+    en:{t:"My Child's MBTI",d:'A temperament & personality test for ages 2–7, answered by parents',q:'What 4 letters is your child?',f:["Your child's MBTI as a 4-letter type",'Temperament & personality test: 66 questions, about 10 min','Professional-grade detailed report','Compare caregivers · sibling match · growth check'],inv:'Your family invited you to a temperament test',invD:"Install the app to continue with the same child's test.",play:'Get it on Google Play',ios:'Download on the App Store',iosCopy:'Copy invite code & open App Store',open:'I already have the app · Open',codeHelp:"Open the app and enter it under More > 'Enter invite code'.",wait:'Opening the store…'},
+    ja:{t:'わが子のMBTI',d:'保護者が答える2〜7歳の気質・性格診断',q:'わが子はどの4文字？',f:['わが子のMBTIを4文字のタイプで','気質・性格検査66問、約10分','専門機関レベルの詳しいレポート','保護者比較・きょうだい相性・成長発達チェック'],inv:'家族から気質診断に招待されました',invD:'アプリを入れると同じ子の診断にそのまま進めます。',play:'Google Play で入手',ios:'App Store で入手',iosCopy:'招待コードをコピーして App Store へ',open:'アプリを持っています・開く',codeHelp:'アプリを開き、その他の「招待コード入力」に入れてください。',wait:'ストアへ移動しています…'},
+    zh:{t:'我家孩子的MBTI',d:'由父母作答的2~7岁气质·性格测评',q:'你家孩子是哪四个字母？',f:['用四个字母读懂孩子的MBTI','气质·性格测评66题，约10分钟','专业机构水准的详细报告','养育者对比 · 兄弟姐妹相处 · 成长发育检查'],inv:'家人邀请你参加孩子的气质测评',invD:'安装应用后即可继续同一个孩子的测评。',play:'在 Google Play 下载',ios:'在 App Store 下载',iosCopy:'复制邀请码并前往 App Store',open:'已安装应用 · 打开',codeHelp:'打开应用后，在“更多”的“输入邀请码”中填写。',wait:'正在前往应用商店…'},
+    tw:{t:'我家孩子的MBTI',d:'由父母作答的2~7歲氣質·性格測評',q:'你家孩子是哪四個字母？',f:['用四個字母讀懂孩子的MBTI','氣質·性格測評66題，約10分鐘','專業機構水準的詳細報告','照顧者比較 · 兄弟姊妹相處 · 成長發育檢查'],inv:'家人邀請你參加孩子的氣質測評',invD:'安裝應用後即可繼續同一個孩子的測評。',play:'在 Google Play 下載',ios:'在 App Store 下載',iosCopy:'複製邀請碼並前往 App Store',open:'已安裝應用 · 開啟',codeHelp:'開啟應用後，在“更多”的“輸入邀請碼”中填寫。',wait:'正在前往應用商店…'},
+    es:{t:'El MBTI de mi peque',d:'Test de temperamento y personalidad de 2 a 7 años, respondido por los padres',q:'¿Cuáles son las 4 letras de tu peque?',f:['El MBTI de tu peque en un tipo de 4 letras','Test de temperamento y personalidad: 66 preguntas, unos 10 min','Informe detallado de nivel profesional','Compara cuidadores · hermanos · desarrollo'],inv:'Tu familia te invitó a un test de temperamento',invD:'Instala la app para seguir con el test del mismo niño.',play:'Disponible en Google Play',ios:'Descargar en App Store',iosCopy:'Copiar código e ir a App Store',open:'Ya tengo la app · Abrir',codeHelp:"Abre la app e introdúcelo en Más > 'Introducir código'.",wait:'Abriendo la tienda…'},
+    vi:{t:'MBTI của con tôi',d:'Bài kiểm tra khí chất & tính cách cho trẻ 2–7 tuổi do cha mẹ trả lời',q:'Bé nhà bạn là 4 chữ cái nào?',f:['MBTI của bé thành một kiểu 4 chữ cái','Kiểm tra khí chất & tính cách: 66 câu, khoảng 10 phút','Báo cáo chi tiết chuẩn chuyên gia','So sánh người chăm sóc · anh chị em · phát triển'],inv:'Gia đình đã mời bạn làm bài kiểm tra khí chất',invD:'Cài ứng dụng để tiếp tục bài kiểm tra của cùng bé.',play:'Tải trên Google Play',ios:'Tải trên App Store',iosCopy:'Sao chép mã mời và mở App Store',open:'Đã có ứng dụng · Mở',codeHelp:"Mở ứng dụng và nhập ở Thêm > 'Nhập mã mời'.",wait:'Đang mở cửa hàng…'}
   };
   var nl=(navigator.language||'ko').toLowerCase();
   var lang=/^zh-(tw|hk|mo|hant)/.test(nl)?'tw':nl.slice(0,2);
@@ -73,51 +80,67 @@ p{margin:6px 0;color:var(--muted);font-size:15px}
   var h=location.hash.replace(/^#/,'');
   var q={}; h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[kv.slice(0,i)]=kv.slice(i+1);});
   var code=/^[A-HJ-NP-Z2-9]{10}$/.test(q.f||'')?q.f:'';
+  var type=/^[EI][SN][FT][JP]$/.test(q.t||'')?q.t:'';
   var invite=!!(code||q.i);
   var ua=navigator.userAgent||'';
   var android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
   var play='https://play.google.com/store/apps/details?id='+PKG+(h?'&referrer='+encodeURIComponent(h):'');
   var appUrl='childmbti://open'+(h?'?'+h:'');
-  var webUrl=SITE+(h&&!code?'#'+h:'');
+  var intent='intent://open'+(h?'?'+h:'')+'#Intent;scheme=childmbti;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(play)+';end';
   var showCode=code?code.slice(0,5)+'-'+code.slice(5):'';
 
   var $=function(id){return document.getElementById(id)};
-  $('title').textContent=invite?T.inv:T.t;
-  $('desc').textContent=invite?T.invD:T.d;
   document.title=T.t;
-  if(code){ $('code').textContent=showCode; $('codeHelp').textContent=T.codeHelp; $('codeBox').hidden=false; }
-
-  function btn(label,cls,href,onclick){var a=document.createElement('a');a.className='btn '+cls;a.textContent=label;a.href=href||'#';if(onclick)a.onclick=onclick;$('btns').appendChild(a);return a;}
+  var ICON={
+    play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.1-9.4-9.1-9.4zm10.3 10.6 2.6 2.7-11 6.3c-.4.2-.8.3-1.1.2l9.5-9.2zm0-2.4L5 1.6c.3-.1.7 0 1.1.2l11 6.3-2.6 2.7zm3.9-1.9 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-2.8-2.7 2.8-2.6z"/></svg>',
+    ios:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.2-4.3zM13.9 4.9c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>'
+  };
+  function btn(label,cls,href,icon,onclick){var a=document.createElement('a');a.className='btn '+cls;a.innerHTML=(icon?ICON[icon]:'')+'<span></span>';a.lastChild.textContent=label;a.href=href||'#';if(onclick)a.onclick=onclick;$('btns').appendChild(a);return a;}
+  function openLink(href){var a=$('open');a.textContent=T.open;a.href=href;a.hidden=false;}
   function copyCode(){ if(!code) return; var t=T.inv+' · '+showCode;
     try{ navigator.clipboard.writeText(t); }catch(e){ var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove(); } }
 
-  if(android){
-    var intent='intent://open'+(h?'?'+h:'')+'#Intent;scheme=childmbti;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(play)+';end';
-    btn(T.play,'dark',play);
-    btn(T.open,'ghost',intent);
-    $('note').textContent=T.wait;
-    // 앱이 있으면 앱이 열리고, 없으면 구글 플레이(설치 정보에 링크 값)로 간다
-    location.replace(intent);
-    setTimeout(function(){ $('note').textContent=''; },2500);
-  } else if(ios){
-    if(IOS_LIVE){
-      if(invite){
-        btn(code?T.iosCopy:T.ios,'dark',IOS_STORE,function(){copyCode();});
-        btn(T.open,'ghost',appUrl);
-      } else {
-        btn(T.ios,'dark',IOS_STORE);
-        $('note').textContent=T.wait;
-        location.replace(IOS_STORE);
-      }
+  if(invite){
+    // 양육자 초대: 같은 아이의 검사로 이어 가게 앱(또는 스토어)으로 바로
+    $('title').textContent=T.inv;
+    $('desc').textContent=T.invD;
+    if(code){ $('code').textContent=showCode; $('codeHelp').textContent=T.codeHelp; $('codeBox').hidden=false; }
+    if(android){
+      btn(T.play,'dark',play,'play');
+      openLink(intent);
+      $('note').textContent=T.wait;
+      // 앱이 있으면 앱이 열리고, 없으면 구글 플레이(설치 정보에 링크 값)로 간다
+      location.replace(intent);
+      setTimeout(function(){ $('note').textContent=''; },2500);
+    } else if(ios){
+      btn(code?T.iosCopy:T.ios,'dark',IOS_STORE,'ios',function(){copyCode();});
+      openLink(appUrl);
     } else {
-      $('note').textContent=T.iosSoon;
-      btn(T.open,'ghost',appUrl);
-      if(!code) btn(T.web,'dark',webUrl);
+      btn(T.play,'dark',play,'play');
+      btn(T.ios,'ghost',IOS_STORE,'ios');
     }
+    return;
+  }
+
+  // 일반 공유(앱 추천·결과 공유): 간단한 앱 설명과 두 스토어 버튼
+  if(type){
+    $('mascot').src='../assets/assets/img/t_'+type+'.webp';
+    $('type').textContent=type; $('typeBox').hidden=false;
+    $('title').textContent=T.q;
   } else {
-    btn(T.play,'dark',play);
-    if(IOS_LIVE) btn(T.ios,'ghost',IOS_STORE);
-    if(!code) btn(T.web,'ghost',webUrl);
+    $('title').textContent=T.t;
+  }
+  $('desc').textContent=T.d;
+  T.f.forEach(function(x){var li=document.createElement('li');li.textContent=x;$('feat').appendChild(li);});
+  $('feat').hidden=false;
+  if(ios){
+    btn(T.ios,'dark',IOS_STORE,'ios');
+    btn(T.play,'ghost',play,'play');
+    openLink(appUrl);
+  } else {
+    btn(T.play,'dark',play,'play');
+    btn(T.ios,android?'ghost':'dark',IOS_STORE,'ios');
+    if(android) openLink(intent);
   }
 })();
 </script>

@@ -109,4 +109,37 @@ void main() {
     expect(find.text('초대 코드를 복사했습니다.'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('양육자 초대: 아이 결과 카드를 화면 밖에서 그림으로 찍는다, 결과가 없으면 기본 그림 (360x640)', (t) async {
+    await t.runAsync(loadContent);
+    await t.binding.setSurfaceSize(const Size(360, 640));
+    store.kids = [Kid(name: '하늘')];
+    store.kidId = store.kids.first.id;
+    late BuildContext ctx;
+    await t.pumpWidget(MaterialApp(home: Builder(builder: (c) {
+      ctx = c;
+      return const Scaffold();
+    })));
+    // 결과 없음 → null(카카오는 기본 그림)
+    Uint8List? png = Uint8List(0);
+    await t.runAsync(() async => png = await kidCardImage(ctx));
+    expect(png, isNull);
+    store.cur
+      ..ans = store.genAns(C.items, {'A': 4, 'B': 2, 'C': 4, 'D': 2}, 3)
+      ..paid = true;
+    final f = kidCardImage(ctx);
+    await t.pump();
+    // 화면 밖 카드에 이름이 들어간다
+    expect(find.text('하늘의 MBTI', skipOffstage: false), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await t.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+      await t.pump();
+    }
+    await t.runAsync(() async => png = await f);
+    expect(png, isNotNull);
+    expect(png!.length, greaterThan(1000));
+    await t.pump();
+    expect(find.byType(ResultCard, skipOffstage: false), findsNothing); // 찍고 나면 치운다
+    expect(t.takeException(), isNull);
+  });
 }

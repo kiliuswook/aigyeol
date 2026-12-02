@@ -71,7 +71,7 @@ class ShareActions {
           (title: tr('결과 보내기'), icon: 'i_send',
               onTap: () => popup(context, title: tr('결과 보내기'), (c, set) => [
                     muted(tr("{0}의 휴대폰 '양육자 비교'에 합쳐집니다. 결과 링크에는 아이 이름·연령과 답이 실립니다.", [from])),
-                    buttons(c, 'back'),
+                    buttons(c, 'back', image: () => kidCardImage(c)),
                   ])),
         (title: tr('양육자 초대'), icon: 'i_heart', onTap: () => inviteCg(context)),
         (title: tr('결과 공유'), icon: 'i_share', onTap: r == null ? null : () => shareResult(context)),
@@ -113,7 +113,7 @@ Future<void> inviteCg(BuildContext context) {
           final v = await getCode(c, set);
           if (v == null && c.mounted) toast(c, tr('인터넷 연결이 없어 예전 방식 링크로 보냅니다. 결과는 링크로 주고받아요.'));
           return v;
-        }),
+        }, image: () => kidCardImage(c)),
         // 초대 코드와 복사 버튼: 받는 사람이 앱의 '초대 코드 입력'에 넣는 값
         NineBox(nSoft,
             padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
@@ -163,6 +163,14 @@ Future<void> enterCode(BuildContext context) {
           }, kind: BtnKind.dark, dense: true)),
         ]),
       ]);
+}
+
+/// 지금 아이의 결과 카드 그림(이름 넣음). 양육자 초대처럼 창에 카드가 없는 공유에서 쓴다. 아직 결과가 없으면 null(기본 그림).
+Future<Uint8List?> kidCardImage(BuildContext context) async {
+  final cur = store.cur;
+  if (!(fullDone(cur.ans) && cur.paid)) return null;
+  final code = score(cur.ans).code;
+  return captureOffscreen(context, const ResultCard(withName: true), images: ['assets/img/t_$code.webp', 'assets/img/f_mascot_child.webp']);
 }
 
 /// 결과 공유: 결과 화면(유형·별명·네 축)을 그림으로 찍어 링크와 함께 보낸다. 창에 보이는 카드가 그대로 그림이 된다.
