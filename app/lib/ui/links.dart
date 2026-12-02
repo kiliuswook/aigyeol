@@ -28,7 +28,7 @@ Future<void> openPrivacy() => launchUrl(Uri.parse(privacyUrl()), mode: LaunchMod
       final code = score(store.cur.ans).code;
       return (tr("우리 아이는 {0} '{1}'", [code, C.nick[code]]), tr('만 2~7세 아이 기질을 MBTI처럼 네 글자로. 우리 아이 MBTI도 알아보세요.'), Store.typeUrl(code));
     case 'invite':
-      final t = tr('{0}의 눈으로 본 {1}는 어떤 아이일까요? 따로 답하고 결과를 나란히 비교해요.', [cg(role), nm]);
+      final t = eun(tr('{0}의 눈으로 본 {1}는 어떤 아이일까요? 따로 답하고 결과를 나란히 비교해요.', [cg(role), nm]), nm);
       if (code == null) return (tr('{0} {1} 기질검사에 초대했어요', [ga(cg(k.who)), nm]), t, store.inviteUrl(role));
       return (
         tr('{0} {1} 기질검사에 초대했어요', [ga(cg(k.who)), nm]),
@@ -40,6 +40,14 @@ Future<void> openPrivacy() => launchUrl(Uri.parse(privacyUrl()), mode: LaunchMod
     default:
       return (tr('내 아이의 MBTI · 영유아 기질검사'), tr('부모가 답하는 만 2~7세 기질검사. 우리 아이는 어떤 네 글자일까요?'), Store.appUrl);
   }
+}
+
+/// 한국어 문장 속 '이름는'을 받침에 맞게('하늘은', '지우는') 고친다
+String eun(String text, String w) {
+  if (!isKo || w.isEmpty) return text;
+  final c = w.codeUnitAt(w.length - 1);
+  final batchim = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0;
+  return batchim ? text.replaceFirst('$w는', '$w은') : text;
 }
 
 /// 받침이 있으면 '이', 없으면 '가'
@@ -93,6 +101,11 @@ Future<Uint8List?> captureOffscreen(BuildContext context, Widget child, {double 
   try {
     await WidgetsBinding.instance.endOfFrame;
     await WidgetsBinding.instance.endOfFrame;
+    // 웹은 화면에 처음 나오는 글자의 글꼴 조각을 그때 받아 오므로, 받아 온 뒤 다시 그려질 때까지 기다린다(안 그러면 네모로 찍힘)
+    if (kIsWeb) {
+      await Future.delayed(const Duration(milliseconds: 900));
+      await WidgetsBinding.instance.endOfFrame;
+    }
     return await capture(key);
   } finally {
     entry.remove();
