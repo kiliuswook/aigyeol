@@ -4,8 +4,10 @@
 // 결과: 양육 점수, 영역별 점수, 양육 유형(Baumrind 양육 유형: 따뜻함 × 체계 + 거친 훈육), 이번 주 해 볼 것.
 // 설명: docs/systems/parenting.md. 문항: assets/data/par.json(자체 문항, 전문가 감수 전 초안).
 import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'i18n.dart';
-import 'store.dart' show rid;
+import 'stats.dart' show Avg, kStatMin, countryOf, countryBucket;
+import 'store.dart';
 
 /// 문항 하나. g: 나이 묶음(0 만 2세 전, 1 만 2~3세, 2 만 4~5세, 3 만 6세부터). o 보기, s 보기마다 점수(0~3).
 /// ok: 잘하고 있을 때 짧은 이름, k: 알아 두기, act: 해 볼 것 한 줄
@@ -69,7 +71,9 @@ class ParRec {
   int mo, g, t;
   Map<String, int> ans;
   List<String> goals;
-  ParRec({String? id, required this.date, required this.who, required this.mo, required this.g, Map<String, int>? ans, List<String>? goals, this.t = 0})
+  /// 또래 평균(서버 pstats)에 이미 더했는지
+  bool st;
+  ParRec({String? id, required this.date, required this.who, required this.mo, required this.g, Map<String, int>? ans, List<String>? goals, this.t = 0, this.st = false})
       : id = id ?? 'p${rid()}', ans = ans ?? {}, goals = goals ?? [];
   List<ParItem> get items => parItems(g);
   bool get done => items.every((x) => ans[x.id] != null);
@@ -80,12 +84,13 @@ class ParRec {
     return a == null || a < 0 || a >= x.s.length ? 0 : x.s[a];
   }
 
-  Map<String, dynamic> toJson() => {'id': id, 'date': date, 'who': who, 'mo': mo, 'g': g, 'ans': ans, if (goals.isNotEmpty) 'goals': goals, if (t > 0) 't': t};
+  Map<String, dynamic> toJson() => {'id': id, 'date': date, 'who': who, 'mo': mo, 'g': g, 'ans': ans, if (goals.isNotEmpty) 'goals': goals, if (t > 0) 't': t, if (st) 'st': true};
   factory ParRec.fromJson(dynamic j) => ParRec(
         id: '${j['id']}', date: '${j['date'] ?? ''}', who: '${j['who'] ?? ''}', mo: (j['mo'] as num?)?.round() ?? 0, g: (j['g'] as num?)?.round() ?? 0,
         ans: j['ans'] is Map ? {for (final e in (j['ans'] as Map).entries) '${e.key}': (e.value as num).round()} : {},
         goals: j['goals'] is List ? [for (final x in j['goals']) '$x'] : [],
         t: (j['t'] as num?)?.round() ?? 0,
+        st: j['st'] == true,
       );
 }
 
@@ -161,3 +166,128 @@ ParResult parScore(ParRec r) {
   }
   return ParResult(ds, warm, struct, calm, total, parType(warm, struct, calm), harsh, next);
 }
+
+// ---------- 또래 평균(서버) ----------
+// 2026-12-02 원더: "성장발달, 육아스타일도 평균을 볼수있게". 같은 나이 묶음 양육자들의 영역 점수 평균과 양육 유형 비율.
+// 서버: pstats/p<나이 묶음> 에 검사 건수 n, 영역마다 점수 합 s<영역>, 유형마다 건수 t<유형>. 쓰기는 '한 건 더하기'만 된다.
+//       presults/{id} 에 한 건(이름·계정 없이 나이 묶음·개월 수·답한 사람·영역 점수·문항 답·유형). 규칙은 저장소 firestore.rules.
+
+const _docs = 'projects/childmbti-wonderwheel/databases/(default)/documents';
+const _base = 'https://firestore.googleapis.com/v1/$_docs';
+const kParTypes = ['A', 'P', 'M', 'R', 'N'];
+
+/// 평균 묶음: 'p<나이 묶음>' (예: p2)
+String parBucket(ParRec r) => 'p${r.g}';
+
+class ParStats {
+  http.Client client = http.Client();
+  final _cache = <String, Map<String, Avg>>{};
+  final _at = <String, DateTime>{};
+
+  /// 영역별 평균(wm~md), 양육 점수 평균(total), 유형 비율(tA~tN, 0~100). 10분 동안은 받은 값을 다시 쓴다. 못 받으면 null.
+  Future<Map<String, Avg>?> load(int g) async {
+    final b = 'p$g', at = _at[b];
+    if (at != null && DateTime.now().difference(at).inMinutes < 10) return _cache[b];
+    try {
+      final r = await client.get(Uri.parse('$_base/pstats/$b')).timeout(const Duration(seconds: 8));
+      // 404: 아직 한 건도 없음. 403: 서버 규칙이 아직 배포 전 → 둘 다 '수집 중'으로
+      if (r.statusCode == 404 || r.statusCode == 403) {
+        _cache[b] = {};
+      } else if (r.statusCode == 200) {
+        _cache[b] = parse(jsonDecode(utf8.decode(r.bodyBytes)));
+      } else {
+        return _cache[b];
+      }
+      _at[b] = DateTime.now();
+      return _cache[b];
+    } catch (_) {
+      return _cache[b];
+    }
+  }
+
+  static Map<String, Avg> parse(Map doc) {
+    final f = (doc['fields'] ?? {}) as Map;
+    num v(String k) => num.tryParse('${(f[k] as Map?)?['integerValue'] ?? (f[k] as Map?)?['doubleValue'] ?? ''}') ?? 0;
+    final n = v('n').round();
+    if (n <= 0) return {};
+    final ds = {for (final d in PV.domains) d.id: v('s${d.id}') / n};
+    return {
+      for (final e in ds.entries) e.key: (avg: e.value, n: n),
+      'total': (avg: ds.values.fold<double>(0, (a, b) => a + b) / (ds.isEmpty ? 1 : ds.length), n: n),
+      for (final t in kParTypes) 't$t': (avg: v('t$t') * 100 / n, n: n),
+    };
+  }
+
+  /// 검사 한 건을 통계에 더하는 요청 본문: pstats 에 더하기(전체 국가 + [cc] 나라) + presults 에 한 건
+  static Map<String, dynamic> commitBody(ParRec r, String who, String id, {String? cc}) {
+    final res = parScore(r), b = parBucket(r);
+    return {
+      'writes': [
+        for (final sb in [b, if (cc != null) countryBucket(cc, b)])
+          {
+            'update': {'name': '$_docs/pstats/$sb', 'fields': {}},
+            'updateMask': {'fieldPaths': []},
+            'updateTransforms': [
+              {'fieldPath': 'n', 'increment': {'integerValue': '1'}},
+              for (final x in res.ds) {'fieldPath': 's${x.d.id}', 'increment': {'integerValue': '${x.sc}'}},
+              {'fieldPath': 't${res.type}', 'increment': {'integerValue': '1'}},
+            ],
+          },
+        {
+          'update': {
+            'name': '$_docs/presults/$id',
+            'fields': {
+              'g': {'integerValue': '${r.g}'},
+              'mo': {'integerValue': '${r.mo}'},
+              'who': {'stringValue': who},
+              if (cc != null) 'cc': {'stringValue': cc},
+              'sc': {'mapValue': {'fields': {for (final x in res.ds) x.d.id: {'integerValue': '${x.sc}'}}}},
+              'a': {'mapValue': {'fields': {for (final e in r.ans.entries) e.key: {'integerValue': '${e.value}'}}}},
+              'ty': {'stringValue': res.type},
+            },
+          },
+          'currentDocument': {'exists': false},
+          'updateTransforms': [
+            {'fieldPath': 'at', 'setToServerValue': 'REQUEST_TIME'},
+          ],
+        },
+      ],
+    };
+  }
+
+  void clear() {
+    _cache.clear();
+    _at.clear();
+  }
+
+  bool _busy = false;
+
+  /// 아직 보내지 않은 끝난 검사를 보낸다. 인터넷이 없으면 다음에.
+  Future<void> submitPending() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      for (final k in List.of(store.kids)) {
+        for (final r in List.of(k.pars)) {
+          if (r.st || !r.done) continue;
+          final who = kCgl.contains(r.who) ? r.who : '기타 양육자';
+          final res = await client
+              .post(Uri.parse('$_base:commit'), headers: {'content-type': 'application/json'}, body: jsonEncode(commitBody(r, who, rid(), cc: countryOf())))
+              .timeout(const Duration(seconds: 10));
+          if (res.statusCode != 200) return;
+          r.st = true;
+          _at.remove(parBucket(r));
+          store.save();
+        }
+      }
+    } catch (_) {
+    } finally {
+      _busy = false;
+    }
+  }
+}
+
+final parStats = ParStats();
+
+/// 평균을 보여 주는 최소 건수(기질 통계와 같게)
+const kParStatMin = kStatMin;

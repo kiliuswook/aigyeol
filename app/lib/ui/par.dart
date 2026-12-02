@@ -9,6 +9,7 @@ import '../main.dart' show tab;
 import '../par.dart';
 import '../store.dart';
 import 'kit.dart';
+import 'peer.dart';
 import 'report.dart' show Drill;
 import 'setup.dart' show editKid;
 
@@ -177,6 +178,7 @@ class _ParScreenState extends State<ParScreen> {
                         Text('${res.total}', style: disp(34, color: kAccentInk)),
                         Text(tr('양육 점수'), style: smallMuted),
                       ]),
+                      Padding(padding: const EdgeInsets.only(bottom: 6), child: peerBtn(const Key('par-peer'), () => open('peer'))),
                     ]),
                   ),
                   for (var i = 0; i < res.ds.length; i++)
@@ -221,6 +223,7 @@ class _ParScreenState extends State<ParScreen> {
                 'type': typePage(res, ty),
                 'next': nextPage(r, res),
                 'hist': histPage(r.who),
+                'peer': peerPage(r, res),
               }),
     );
   }
@@ -324,6 +327,49 @@ class _ParScreenState extends State<ParScreen> {
         muted(tr('해 볼 것을 누르면 다짐으로 남아요. 한두 달 뒤 다시 검사해 점수가 어떻게 달라졌는지 확인해 보세요.')),
       ], gap: 10);
 
+  /// 또래 평균: 같은 나이 묶음 양육자들의 영역 점수 평균(빈 동그라미)과 양육 유형 비율
+  Widget peerPage(ParRec r, ParResult res) => FutureBuilder(
+      future: parStats.load(r.g),
+      builder: (_, snap) {
+        if (snap.connectionState != ConnectionState.done) return const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator()));
+        final all = snap.data, label = tr('{0} 아이 양육자', [parGroupLabel(r.g)]), n = all?['total']?.n ?? 0;
+        Widget legend(String dot, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
+              Image.asset('assets/ui/$dot.webp', width: 12, height: 12),
+              const SizedBox(width: 4),
+              Flexible(child: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted)),
+            ]);
+        String diff(double d) => d.abs() < 3 ? tr('비슷') : d > 0 ? '+${d.round()}' : '${d.round()}';
+        return col([
+          eyebrow(tr('또래 평균')),
+          h2(tr('{0} 평균과 비교', [label])),
+          if (all == null)
+            Text(tr('평균을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'), style: small)
+          else if (n < kParStatMin)
+            peerCollecting(label)
+          else ...[
+            Wrap(spacing: 12, runSpacing: 4, children: [legend('dot_g', tr('나')), legend('dot_ring', tr('또래 평균'))]),
+            Row(children: [
+              Expanded(child: Text(tr('양육 점수'), style: disp(isKo ? 18 : 15))),
+              Text(tr('나 {0} · 평균 {1}', [res.total, all['total']!.avg.round()]), style: disp(18, color: kAccentInk)),
+            ]),
+            for (final x in res.ds)
+              Row(children: [
+                SizedBox(width: isKo ? 104 : 124, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(x.d.n, maxLines: 1, style: disp(isKo ? 17 : 15)))),
+                const SizedBox(width: 6),
+                Expanded(child: Track(x.sc, 'g', thin: true, was: all[x.d.id]!.avg.round())),
+                SizedBox(width: 52, child: Text(diff(x.sc - all[x.d.id]!.avg), textAlign: TextAlign.right, style: smallMuted)),
+              ]),
+            Text(tr('양육 유형 비율'), style: disp(19)),
+            for (final t in kParTypes)
+              Row(children: [
+                Expanded(child: Text(PV.types[t]!.n, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, fontWeight: t == res.type ? FontWeight.w700 : FontWeight.w500, color: t == res.type ? kAccentInk : kFg))),
+                SizedBox(width: 44, child: Text('${all['t$t']!.avg.round()}%', textAlign: TextAlign.right, style: disp(17))),
+              ]),
+            muted(tr('이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.', [n])),
+          ],
+        ], gap: 10);
+      });
+
   Widget histPage(String who) {
     final all = store.kid.pars.where((r) => r.done && r.who == who).toList().reversed.toList();
     return col([
@@ -391,6 +437,7 @@ class _ParTestScreenState extends State<ParTestScreen> {
       });
     } else {
       Navigator.of(context).pop();
+      parStats.submitPending();
     }
   }
 

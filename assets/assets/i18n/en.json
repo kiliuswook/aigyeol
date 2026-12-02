@@ -805,5 +805,10 @@
  "알아 두기": "Good to know",
  "결과 보기": "See results",
  "답 바꾸기": "Change answer",
- "육아 스타일": "Parenting"
+ "육아 스타일": "Parenting",
+ "나": "Me",
+ "나 {0} · 평균 {1}": "Me {0} · Avg {1}",
+ "양육 유형 비율": "Parenting style mix",
+ "{0} 아이 양육자": "parents of kids ({0})",
+ "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Average of {0} checks taken in this app by parents of children in the same age group."
 }

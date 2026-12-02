@@ -70,4 +70,22 @@ void main() {
     expect(m.length, 2);
     expect(m.firstWhere((x) => x.id == r.id).goals, isEmpty);
   });
+
+  test('또래 평균: 보내는 본문과 읽기', () {
+    final r = rec(2, (x) => 3);
+    final body = ParStats.commitBody(r, '엄마', 'x1', cc: 'KR');
+    final w = body['writes'] as List;
+    expect(w.length, 3); // 전체·나라 묶음 + 한 건
+    expect((w[0]['update'] as Map)['name'], endsWith('/pstats/p2'));
+    expect((w[1]['update'] as Map)['name'], endsWith('/pstats/cKR_p2'));
+    final tr = (w[0]['updateTransforms'] as List).map((x) => x['fieldPath']).toList();
+    expect(tr, containsAll(['n', 'swm', 'sds', 't${parScore(r).type}']));
+    expect(tr.where((x) => '$x'.startsWith('t')).length, 1);
+    final m = ParStats.parse({
+      'fields': {'n': {'integerValue': '4'}, 'swm': {'integerValue': '320'}, 'tA': {'integerValue': '3'}, 'tP': {'integerValue': '1'}},
+    });
+    expect(m['wm']!.avg, 80);
+    expect(m['tA']!.avg, 75);
+    expect(m['total']!.n, 4);
+  });
 }

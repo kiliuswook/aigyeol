@@ -75,7 +75,7 @@ class MoreView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = const ShareActions().items(context);
-    // 양육자 초대·결과 공유는 홈에 있어 여기서는 빼고, 이 화면에만 있는 것(결과 보내기 · 앱 추천)만 남긴다
+    // 결과 공유는 홈 아이 카드에 있어 여기서는 빼고, 가족 초대·결과 보내기·앱 추천을 둔다
     ShareItem? item(String t) => items.where((x) => x.title == t).firstOrNull;
     final back = item(tr('결과 보내기')), rec = item(tr('앱 추천'));
     return Frame(
@@ -93,6 +93,8 @@ class MoreView extends StatelessWidget {
                   if (notify.supported) SetRow(tr('푸시 알림'), 'i_bulb', value: daily.anyAlarm ? tr('켜짐') : tr('꺼짐'), onTap: () => alarmPopup(context)),
                   // 다른 언어로 잘못 바뀌어도 찾을 수 있게 영어 이름을 함께 적는다
                   SetRow(langCode == 'en' ? 'Language' : '${tr('언어')} · Language', 'i_chat', value: kLangs[langCode], onTap: () => langPopup(context)),
+                  // 2026-12-02 원더: 가족 초대는 홈에서 이 탭으로 옮김
+                  SetRow(tr('가족 초대'), 'i_heart', onTap: () => inviteCg(context)),
                   SetRow(tr('초대 코드 입력'), 'i_send', onTap: () => enterCode(context)),
                   if (back != null) SetRow(back.title, 'i_send', onTap: back.onTap),
                   if (rec != null) SetRow(rec.title, 'i_share', onTap: rec.onTap),
@@ -188,7 +190,10 @@ String nyamStoreUrl() {
 class NyamPromo extends StatelessWidget {
   const NyamPromo({super.key});
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) {
+    // const 위젯이라 언어를 바꿔도 다시 그려지지 않던 것: 언어(Locale)에 기대게 해서 언어가 바뀌면 다시 그린다
+    Localizations.localeOf(context);
+    return GestureDetector(
         key: const Key('promo-nyam'),
         behavior: HitTestBehavior.opaque,
         onTap: () => launchUrl(Uri.parse(nyamStoreUrl()), mode: LaunchMode.externalApplication),
@@ -206,4 +211,5 @@ class NyamPromo extends StatelessWidget {
               Text(tr('받기'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kAccentInk)),
             ])),
       );
+  }
 }

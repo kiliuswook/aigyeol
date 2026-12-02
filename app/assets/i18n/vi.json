@@ -805,5 +805,10 @@
  "알아 두기": "Nên biết",
  "결과 보기": "Xem kết quả",
  "답 바꾸기": "Đổi câu trả lời",
- "육아 스타일": "Nuôi dạy"
+ "육아 스타일": "Nuôi dạy",
+ "나": "Tôi",
+ "나 {0} · 평균 {1}": "Tôi {0} · TB {1}",
+ "양육 유형 비율": "Tỉ lệ các kiểu nuôi dạy",
+ "{0} 아이 양육자": "cha mẹ có con {0}",
+ "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Trung bình của {0} lần kiểm tra trong ứng dụng do cha mẹ có con cùng nhóm tuổi thực hiện."
 }

@@ -174,7 +174,9 @@ void main() {
         }
       }
       await check(t, 'par result');
-      for (final k in ['par-type', 'par-d0', 'par-d4']) {
+      for (final k in ['par-type', 'par-d0', 'par-d4', 'par-peer']) {
+        await t.ensureVisible(find.byKey(Key(k)));
+        await t.pumpAndSettle();
         await t.tap(find.byKey(Key(k)));
         await check(t, 'par $k');
         await t.tap(find.byKey(const Key('back')));

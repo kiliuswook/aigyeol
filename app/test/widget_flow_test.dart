@@ -646,4 +646,19 @@ void main() {
     expect(MediaQuery.boldTextOf(ctx), isFalse);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('좌우로 밀면 아래 메뉴 순서(홈·오늘·기질·성격·성장 발달·육아 스타일·더보기)대로 탭이 넘어간다', (t) async {
+    await boot(t, const Size(360, 640));
+    await t.pumpAndSettle();
+    tab.value = 0;
+    await t.pumpAndSettle();
+    for (final want in [3, 1, 4, 5, 2, 2]) {
+      await t.flingFrom(const Offset(330, 200), const Offset(-250, 0), 1500);
+      await t.pumpAndSettle();
+      expect(tab.value, want);
+    }
+    await t.flingFrom(const Offset(30, 200), const Offset(250, 0), 1500);
+    await t.pumpAndSettle();
+    expect(tab.value, 5);
+  });
 }

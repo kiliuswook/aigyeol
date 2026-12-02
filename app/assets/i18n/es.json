@@ -805,5 +805,10 @@
  "알아 두기": "Bueno saber",
  "결과 보기": "Ver resultados",
  "답 바꾸기": "Cambiar respuesta",
- "육아 스타일": "Crianza"
+ "육아 스타일": "Crianza",
+ "나": "Yo",
+ "나 {0} · 평균 {1}": "Yo {0} · Media {1}",
+ "양육 유형 비율": "Reparto de estilos de crianza",
+ "{0} 아이 양육자": "padres de niños de {0}",
+ "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Media de {0} tests hechos en esta app por padres de niños del mismo grupo de edad."
 }

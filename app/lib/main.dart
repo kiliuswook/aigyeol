@@ -46,6 +46,7 @@ Future<void> main() async {
   // 예전에 마친 검사 중 아직 통계에 넣지 않은 것을 보낸다
   unawaited(stats.submitPending());
   unawaited(devStats.submitPending());
+  unawaited(parStats.submitPending());
   // 광고 동의(유럽 등)와 AdMob 초기화는 스플래시 영상이 끝난 뒤(intro.dart toTitle)에 한다.
   // 영상과 겹치면 광고 SDK 준비 때문에 영상이 끊긴다.
   // 인트로를 건너뛴 경우에도 광고는 준비한다(이미 준비 중이면 그대로)
@@ -84,8 +85,11 @@ Future<void> main() async {
 
 /// 아래 메뉴: 0 홈(모든 아이 요약·바로 가기), 1 기질·성격(검사·리포트), 2 더보기(가족 초대·공유, 계정, 안내),
 /// 3 오늘(미션·약속·상황 카드), 4 성장 발달(발달 체크·키 몸무게).
-/// 화면에 놓이는 순서는 홈 · 기질·성격 · 성장 발달 · 육아 스타일 · 오늘 · 더보기(번호는 예전 그대로 두어 tab.value = 1 이 기질·성격, 5 가 육아 스타일).
+/// 5 육아 스타일. 화면에 놓이는 순서는 kTabOrder: 홈 · 오늘 · 기질·성격 · 성장 발달 · 육아 스타일 · 더보기
+/// (2026-12-02 원더: 오늘을 홈 다음으로). 번호는 예전 그대로 두어 tab.value = 1 이 기질·성격, 5 가 육아 스타일.
 final tab = ValueNotifier<int>(0);
+const kTabOrder = [0, 3, 1, 4, 5, 2];
+Map<int, (String, String)> get kTabLabel => {0: (tr('홈'), 'tab_home'), 3: (tr('오늘'), 'tab_today'), 1: (tr('기질·성격'), 'tab_temp'), 4: (tr('성장 발달'), 'tab_grow'), 5: (tr('육아 스타일'), 'tab_par'), 2: (tr('더보기'), 'tab_more')};
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -132,9 +136,19 @@ class Shell extends StatelessWidget {
             child: ListenableBuilder(
               listenable: Listenable.merge([store, sibOther]),
               // 보고 있는 탭만 다시 그린다. 안 보이는 탭은 열 때 한 번 다시 그린다(검사 중 답할 때마다 세 탭을 모두 그리지 않게).
-              builder: (ctx, _) => IndexedStack(index: i, children: [
-                for (var k = 0; k < 6; k++) _TabPage(active: i == k, build: () => switch (k) { 0 => HomeView(), 1 => ReportView(), 2 => MoreView(), 3 => TodayView(), 4 => DevScreen(inTab: true), _ => ParScreen(inTab: true) }),
-              ]),
+              // 좌우로 밀면 아래 메뉴 순서대로 옆 탭으로(2026-12-02 원더 요청). 가로로 넘기는 줄(아이 고르기 등) 위에서는 그 줄이 먼저.
+              builder: (ctx, _) => GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragEnd: (d) {
+                  final v = d.primaryVelocity ?? 0;
+                  if (v.abs() < 300) return;
+                  final at = kTabOrder.indexOf(i), to = at + (v < 0 ? 1 : -1);
+                  if (to >= 0 && to < kTabOrder.length) tab.value = kTabOrder[to];
+                },
+                child: IndexedStack(index: i, children: [
+                  for (var k = 0; k < 6; k++) _TabPage(active: i == k, build: () => switch (k) { 0 => HomeView(), 1 => ReportView(), 2 => MoreView(), 3 => TodayView(), 4 => DevScreen(inTab: true), _ => ParScreen(inTab: true) }),
+                ]),
+              ),
             ),
           ),
           bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -144,7 +158,8 @@ class Shell extends StatelessWidget {
               child: SafeArea(
                 top: false,
                 child: Row(children: [
-                  for (final (k, label, icon) in [(0, tr('홈'), 'tab_home'), (1, tr('기질·성격'), 'tab_temp'), (4, tr('성장 발달'), 'tab_grow'), (5, tr('육아 스타일'), 'tab_par'), (3, tr('오늘'), 'tab_today'), (2, tr('더보기'), 'tab_more')])
+                  for (final k in kTabOrder)
+                    for (final (label, icon) in [kTabLabel[k]!])
                     Expanded(
                       child: InkWell(
                         onTap: () => tab.value = k,

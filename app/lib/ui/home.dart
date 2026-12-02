@@ -11,7 +11,7 @@ import '../store.dart';
 import 'flow.dart';
 import 'par.dart' show parStatus;
 import 'kit.dart';
-import 'share.dart' show enterCode, inviteCg, openShare;
+import 'share.dart' show enterCode, openShare;
 import 'setup.dart';
 
 class HomeView extends StatelessWidget {
@@ -22,20 +22,24 @@ class HomeView extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SetupScreen()));
   }
 
-  /// 바로 가기 칸: 아이콘 + 이름
-  Widget quick(String icon, String label, VoidCallback? onTap) => Expanded(
-      child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: Opacity(
-              opacity: onTap == null ? .5 : 1,
-              child: NineBox(nSoft,
-                  padding: const EdgeInsets.fromLTRB(6, 9, 6, 10),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Image.asset('assets/ui/$icon.webp', width: 26, height: 26),
-                    const SizedBox(height: 3),
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: kFg))),
-                  ])))));
+  /// 이 아이의 기질·성격 검사를 마쳤는지
+  bool done(Kid k) => fullDone(k.cur.ans) && k.cur.paid;
+
+  /// 아이 카드 이름 옆 작은 버튼(그림 + 글자)
+  Widget headBtn(Key key, String icon, String label, VoidCallback onTap) => GestureDetector(
+        key: key,
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: NineBox(nSoft,
+            padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Image.asset('assets/ui/$icon.webp', width: 18, height: 18),
+              const SizedBox(width: 4),
+              ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 96),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: kFg)))),
+            ])),
+      );
 
   /// 순서 한 칸(처음 화면): 번호 + 할 일
   Widget stepCell(int n, String t, String d) => Expanded(
@@ -137,6 +141,12 @@ class HomeView extends StatelessWidget {
         Text(k.label(i), maxLines: 1, overflow: TextOverflow.ellipsis, style: disp(22)),
         Text(info, maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted),
       ])),
+      // 2026-12-02 원더: 결과 공유는 아이 카드에(가족 초대는 더보기 탭으로 옮김). 검사 전이면 같은 자리에 샘플 리포트.
+      if (big) ...[
+        headBtn(Key('home-share-$i'), done(k) ? 'i_share' : 'i_doc', done(k) ? tr('결과 공유') : tr('샘플 리포트'),
+            () => done(k) ? openShare(context, tr('결과 공유')) : showSample(context)),
+        const SizedBox(width: 4),
+      ],
       linkBtn(tr('바꾸기'), () {
         store.setKid(k.id);
         editKid(context);
@@ -221,7 +231,6 @@ class HomeView extends StatelessWidget {
     final fresh = ks.length <= 1 && kid.name.isEmpty && !kid.cgs.any((e) => e.value.hasAny);
     if (fresh) return welcome(context);
     final idx = ks.indexWhere((k) => k.id == kid.id), cur = idx < 0 ? 0 : idx;
-    final done = fullDone(kid.cur.ans) && kid.cur.paid;
     final many = ks.length > 1;
     final sub = many ? tr('아이 카드를 누르면 그 아이로 앱이 진행돼요') : tr('{0}의 오늘을 한눈에', [store.nm]);
     return Frame(
@@ -248,12 +257,6 @@ class HomeView extends StatelessWidget {
                 ]));
           }),
         ],
-        const SizedBox(height: 8),
-        Row(children: [
-          quick('i_heart', tr('가족 초대'), () => inviteCg(context)),
-          const SizedBox(width: 6),
-          if (done) quick('i_share', tr('결과 공유'), () => openShare(context, tr('결과 공유'))) else quick('i_doc', tr('샘플 리포트'), () => showSample(context)),
-        ]),
       ]),
     );
   }
