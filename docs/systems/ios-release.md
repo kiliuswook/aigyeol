@@ -1,7 +1,7 @@
 # iOS 출시 (App Store · TestFlight)
 
-- 최종 수정일: 2026-11-22
-- 버전: 1.2.1 (pubspec `1.2.1+9`, iOS 빌드 번호는 Codemagic 8)
+- 최종 수정일: 2026-12-02
+- 버전: 1.3.3 (pubspec `1.3.3+13`, iOS 빌드 번호는 Codemagic 14)
 
 ## 지금 상태
 
@@ -43,3 +43,12 @@
 ## 홈 화면 앱 이름 (2026-11-30)
 
 - 애플 2.3.8(기기 이름과 스토어 이름이 너무 다름) 대응. 앱스토어 이름이 부모용(예: '육아 MBTI - 부모용 기질검사', 'Parenting MBTI: Temperament')으로 바뀌어서 홈 화면 이름도 언어별로 맞춘다: `ios/Runner/<언어>.lproj/InfoPlist.strings` 의 `CFBundleDisplayName`(ko 육아 MBTI, en Parenting MBTI, ja 子育てMBTI, zh-Hans 育儿MBTI, zh-Hant 育兒MBTI, es MBTI crianza, vi MBTI cha mẹ). `CFBundleLocalizations` 에 7개 언어. 앱 안 제목은 그대로.
+
+## 1.3.3 정식 출시 (2026-12-02, 심사 대기)
+
+- 원더 요청 "여기까지 작업을 구글플레이, 앱스토어 프로덕션에 올려줘 + 앱스토어 정보가 예전 컨셉이면 갱신". 플레이는 클라우드 스레드가 Actions Play deploy 로 진행.
+- Codemagic `ios-testflight` #14 (main 56f245e) → **1.3.3 (14) VALID** (21:27 KST). 편집 중이던 1.3.2(빌드 없음) 를 API 로 **1.3.3** 으로 바꾸고 빌드 14 연결, 출시 방식 `AFTER_APPROVAL` 그대로.
+- 등록정보: 이름·부제·키워드·홍보 문구는 그대로(원더 결정). 7개 언어(ko, en-US, ja, zh-Hans, es-ES, es-MX, vi) '새로운 기능' = `release/store-global/listings.json` releaseNotes(es-MX ← es-419). 설명은 예전 '같은 아이를 검사하는 링크' 공유 단락을 '가족 초대와 결과 공유'(초대하면 결과·기록을 함께 봄)로 바꾸고 '성장 발달 체크' 단락을 더했다. 바꾸기 전 값은 PC `higgsfield/characters_f/store/ios_20261202/asc_text_before_1.3.3.json`.
+- 스크린샷: 새 하단 메뉴 아이콘이 들어간 화면으로 다시 찍어 7개 언어 × (아이폰 6.9" 5장 + 아이패드 13" 5장) = 70장 교체, 모두 COMPLETE·체크섬이 저장소 파일과 같음(release/store-global/README.md).
+- 앱 아이콘(`AppIcon.appiconset`)은 11-26 새 캐릭터 얼굴 그대로.
+- 심사 제출: API reviewSubmissions `9a1e29a9-…` → **WAITING_FOR_REVIEW** (2026-12-02 21:28 KST). 심사 메모(1.3.1 때 2.3.8·ATT·영상 설명)는 그대로. 승인되면 자동 출시.
