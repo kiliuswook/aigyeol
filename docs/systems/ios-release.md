@@ -1,7 +1,7 @@
 # iOS 출시 (App Store · TestFlight)
 
-- 최종 수정일: 2026-12-02
-- 버전: 1.3.3 (pubspec `1.3.3+13`, iOS 빌드 번호는 Codemagic 14)
+- 최종 수정일: 2026-12-03
+- 버전: 1.3.4 (pubspec `1.3.4+15`, iOS 빌드 번호는 Codemagic 15)
 
 ## 지금 상태
 
@@ -52,3 +52,12 @@
 - 스크린샷: 새 하단 메뉴 아이콘이 들어간 화면으로 다시 찍어 7개 언어 × (아이폰 6.9" 5장 + 아이패드 13" 5장) = 70장 교체, 모두 COMPLETE·체크섬이 저장소 파일과 같음(release/store-global/README.md).
 - 앱 아이콘(`AppIcon.appiconset`)은 11-26 새 캐릭터 얼굴 그대로.
 - 심사 제출: API reviewSubmissions `9a1e29a9-…` → **WAITING_FOR_REVIEW** (2026-12-02 21:28 KST). 심사 메모(1.3.1 때 2.3.8·ATT·영상 설명)는 그대로. 승인되면 자동 출시.
+
+## 1.3.4 정식 출시 (2026-12-03, 심사 대기)
+
+- 원더 요청 "구글, 앱스토어 모두 라이브 빌드올려줘". 플레이는 클라우드 스레드가 Actions Play deploy(production)로 진행. 1.3.3 은 그 사이 승인되어 READY_FOR_SALE.
+- 유니버설 링크(커밋 1a98602, `Runner.entitlements` 의 `applinks:childmbti.wonderwheel.co.kr`) 때문에 번들 ID 에 Associated Domains 기능이 켜지면서 배포 프로파일 `ChildMBTI App Store` 가 INVALID 가 됐다. API 로 지우고 같은 이름으로 다시 만들고(`asc_setup.py profile`), Codemagic Code signing identities 에서 옛 `childmbti_app_store` 를 지운 뒤 Fetch profiles 로 같은 참조 이름으로 받았다. 앞으로 앱 기능(Capability)을 더하면 프로파일을 이렇게 다시 만든다.
+- Codemagic `ios-testflight` #15 (main f22b8d8) → **1.3.4 (15) VALID**. 무료 Mac 대기열에서 약 40분 기다림, 빌드 10분.
+- ASC 새 버전 **1.3.4** 를 API 로 만들고(출시 방식 `AFTER_APPROVAL`) 빌드 15 연결. 7개 언어(ko, en-US, ja, zh-Hans, es-ES, es-MX, vi) '새로운 기능' = `release/store-global/listings.json` releaseNotes(zh-Hans ← zh-CN, es-MX ← es-419). 이름·부제·설명·키워드·스크린샷은 1.3.3 그대로(ASC 가 새 버전에 복사).
+- 앱 개인정보 설문·심사 메모는 그대로(육아 스타일 검사 결과는 기기와 기존 로그인 동기화에만 저장, 새 서버 수집 없음).
+- 심사 제출: API reviewSubmissions `69297c63-…` → **WAITING_FOR_REVIEW** (2026-12-03 23:04 KST). 승인되면 자동 출시.
