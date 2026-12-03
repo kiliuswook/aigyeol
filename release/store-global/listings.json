@@ -82,14 +82,14 @@
  },
  "_appstore_description": "App Store description = play.<같은 언어>.fullDescription (en-US←en-US, ja←ja-JP, zh-Hans←zh-CN, es-ES/es-MX←es-ES, vi←vi)",
  "releaseNotes": {
-  "ko-KR": "공유가 쉬워졌어요. 가족을 초대하면 아이의 결과와 기록을 함께 볼 수 있어요. 결과 공개 화면과 새 메뉴 아이콘이 생겼고, 잘못 추가한 아이를 삭제할 수 있어요.",
-  "en-US": "Sharing is easier: invite family and see your child's results and records together. New results reveal screen, new menu icons, and you can now delete a child profile.",
-  "ja-JP": "共有がかんたんになりました。家族を招待すると、お子さまの結果と記録を一緒に見られます。結果発表の画面と新しいメニューアイコンを追加し、まちがえて追加した子を削除できるようになりました。",
-  "zh-CN": "分享更方便：邀请家人后可以一起查看孩子的结果和记录。新增结果揭晓页面和新的菜单图标，还可以删除误添加的孩子。",
-  "zh-TW": "分享更方便：邀請家人後可以一起查看孩子的結果和紀錄。新增結果揭曉頁面和新的選單圖示，還可以刪除誤新增的孩子。",
-  "es-ES": "Compartir es más fácil: invita a la familia y vean juntos los resultados del peque. Nuevos iconos del menú, pantalla de resultados y opción para eliminar un perfil.",
-  "es-419": "Compartir es más fácil: invita a la familia y vean juntos los resultados del peque. Nuevos iconos del menú, pantalla de resultados y opción para eliminar un perfil.",
-  "vi": "Chia sẻ dễ hơn: mời gia đình để cùng xem kết quả và ghi chép của bé. Thêm màn hình công bố kết quả, biểu tượng menu mới, và có thể xóa bé đã thêm nhầm."
+  "ko-KR": "새로 '육아 스타일 검사'가 생겼어요. 아이 나이에 맞는 질문으로 나의 육아 방식을 돌아보고 이번 주 해 볼 것을 알려 줘요. 화면도 단순해졌어요. 아래 메뉴는 홈·리포트·더보기, 오늘의 미션은 홈에서 바로. 가족 초대 링크를 누르면 자동으로 연결돼요.",
+  "en-US": "New: Parenting Style Test. Age-based questions help you reflect on how you parent and suggest something to try this week. A simpler app: the menu is now Home, Report and More, with today's mission right on Home. Family invite links now connect automatically.",
+  "ja-JP": "新しく「子育てスタイル検査」を追加。お子さまの年齢に合った質問で自分の子育てをふり返り、今週やってみることを提案します。画面もシンプルに。下のメニューはホーム・レポート・その他の3つ、今日のミッションはホームで。家族の招待リンクは自動でつながります。",
+  "zh-CN": "新增“育儿风格测评”：根据孩子年龄提问，帮你回顾自己的育儿方式，并给出本周可以尝试的做法。界面更简洁：底部菜单改为首页、报告、更多，今日任务直接在首页。家人邀请链接现在会自动连接。",
+  "zh-TW": "新增「育兒風格測驗」：依孩子年齡提問，幫你回顧自己的育兒方式，並提供本週可以嘗試的做法。介面更簡潔：底部選單改為首頁、報告、更多，今日任務直接在首頁。家人邀請連結現在會自動連結。",
+  "es-ES": "Nuevo: test de estilo de crianza. Preguntas según la edad del peque para reflexionar sobre tu forma de criar, con algo para probar esta semana. App más sencilla: el menú ahora es Inicio, Informe y Más, y la misión del día está en Inicio. Los enlaces de invitación familiar se conectan solos.",
+  "es-419": "Nuevo: test de estilo de crianza. Preguntas según la edad del peque para reflexionar sobre tu forma de criar, con algo para probar esta semana. App más sencilla: el menú ahora es Inicio, Informe y Más, y la misión del día está en Inicio. Los enlaces de invitación familiar se conectan solos.",
+  "vi": "Mới: Bài kiểm tra phong cách nuôi dạy. Câu hỏi theo tuổi của bé giúp bạn nhìn lại cách nuôi dạy và gợi ý điều nên thử trong tuần. Ứng dụng gọn hơn: menu gồm Trang chủ, Báo cáo, Thêm; nhiệm vụ hôm nay nằm ngay ở Trang chủ. Liên kết mời gia đình nay tự động kết nối."
  },
  "_note_appstore_2026_11_26": "애플 2.3.8 리젝(이름에 Child) 대응: 앱스토어 이름·부제를 부모용으로 변경, 한국어는 '육아 MBTI - 부모용 기질검사' / '부모를 위한 기질·성격 정밀 리포트'. 외국어 아이폰 스크린샷 1번(제목 화면) 삭제. 구글 플레이는 그대로."
 }
