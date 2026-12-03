@@ -812,5 +812,12 @@
  "{0} 아이 양육자": "cha mẹ có con {0}",
  "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Trung bình của {0} lần kiểm tra trong ứng dụng do cha mẹ có con cùng nhóm tuổi thực hiện.",
  "답하는 사람: {0} ▾": "Người trả lời: {0} ▾",
- "검사하기": "Làm bài kiểm tra"
+ "검사하기": "Làm bài kiểm tra",
+ "MBTI 검사 시작 ›": "Bắt đầu bài MBTI ›",
+ "{0} · {1} · {2} 답함": "{0} · {1} · {2} trả lời",
+ "{0}가지 ›": "{0} việc ›",
+ "같은 아이를 함께 키우는 가족과 결과를 나눠 봐요.": "Chia sẻ kết quả với gia đình cùng nuôi bé.",
+ "검사하기 (다른 양육자 · 다시 검사)": "Làm bài (người chăm sóc khác · làm lại)",
+ "답하는 사람 바꾸기": "Đổi người trả lời",
+ "아이 바꾸기": "Đổi bé"
 }

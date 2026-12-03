@@ -96,9 +96,8 @@ class _ParScreenState extends State<ParScreen> {
       });
 
   /// 위 줄: 탭이면 제목 + 지금 아이 이름(누르면 홈), 따로 연 화면이면 닫기 줄
-  Widget bar() => widget.inTab
-      ? tabTitle(tr('육아 스타일'), right: kidTag(store.nm, many: store.kids.length > 1, onTap: () => tab.value = 0))
-      : TopBar(tr('육아 스타일 검사'), close: true);
+  /// 리포트 탭 안이면 위 줄 없음(제목·아이 이름은 리포트 위 줄, 2026-12-03)
+  Widget? bar() => widget.inTab ? null : TopBar(tr('육아 스타일 검사'), close: true);
 
   /// 답하는 사람(누르면 바꾸기)
   Widget whoChip() => GestureDetector(
@@ -163,7 +162,16 @@ class _ParScreenState extends State<ParScreen> {
           tabIndex: widget.inTab ? 5 : -1,
           (open) => {
                 'root': col([
-                  Row(children: [Expanded(child: eyebrow(tr('{0} · {1}', [r.date, parGroupLabel(r.g)]))), whoChip()]),
+                  Row(children: [
+                    Expanded(child: eyebrow(tr('{0} · {1} · {2} 답함', [r.date, parGroupLabel(r.g), cg(r.who)]))),
+                    menuBtn(context, key: const Key('par-menu'), [
+                      ('par-hist', tr('지난 기록'), () => open('hist')),
+                      ('par-peer', tr('또래 평균'), () => open('peer')),
+                      ('par-who', tr('답하는 사람 바꾸기'), pickWho),
+                      ('par-info', tr('읽는 법'), info),
+                      ('par-again', tr('다시 검사하기'), () => setState(() => fresh = true)),
+                    ]),
+                  ]),
                   GestureDetector(
                     key: const Key('par-type'),
                     behavior: HitTestBehavior.opaque,
@@ -178,7 +186,8 @@ class _ParScreenState extends State<ParScreen> {
                         Text('${res.total}', style: disp(34, color: kAccentInk)),
                         Text(tr('양육 점수'), style: smallMuted),
                       ]),
-                      Padding(padding: const EdgeInsets.only(bottom: 6), child: peerBtn(const Key('par-peer'), () => open('peer'))),
+                      const SizedBox(width: 6),
+                      Padding(padding: const EdgeInsets.only(bottom: 8), child: Image.asset('assets/ui/i_tri.webp', width: 12, height: 12)),
                     ]),
                   ),
                   for (var i = 0; i < res.ds.length; i++)
@@ -187,37 +196,36 @@ class _ParScreenState extends State<ParScreen> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => open('d$i'),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        padding: const EdgeInsets.symmetric(vertical: 3),
                         child: Row(children: [
                           SizedBox(width: isKo ? 104 : 124, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(res.ds[i].d.n, maxLines: 1, style: disp(isKo ? 17 : 15)))),
                           const SizedBox(width: 6),
                           Expanded(child: Track(res.ds[i].sc, 'g', thin: true, fill: true, was: pres?.ds[i].sc)),
                           const SizedBox(width: 8),
                           SizedBox(width: 30, child: Text('${res.ds[i].sc}', textAlign: TextAlign.right, style: disp(16))),
-                          const SizedBox(width: 4),
-                          Image.asset('assets/ui/dot_${kParLvColor[res.ds[i].lv]}.webp', width: 14, height: 14),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 6),
                           Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
                         ]),
                       ),
                     ),
-                  if (res.next.isNotEmpty && !res.harsh)
-                    Note(Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Image.asset('assets/ui/i_bulb.webp', width: 20, height: 20),
-                      const SizedBox(width: 6),
-                      Expanded(child: rich(tr('**이번 주 먼저** {0}', [res.next.first.act]), style: small)),
-                    ])),
-                  if (res.harsh) Note(Text(tr('때리거나 거칠게 대한 적이 있다고 솔직하게 답해 주셨어요. 그 순간을 돌아본 것만으로도 변화는 시작돼요. 긍정 훈육에서 바꿀 방법을 확인해 보세요.'))),
-                  Row(children: [
-                    Expanded(child: Btn(key: const Key('par-typebtn'), tr('양육 유형'), () => open('type'), kind: BtnKind.ghost, dense: true)),
-                    const SizedBox(width: 8),
-                    Expanded(child: Btn(key: const Key('par-next'), tr('해 볼 것 {0}가지', [res.next.length]), res.next.isEmpty ? null : () => open('next'), kind: BtnKind.ghost, dense: true, icon: Image.asset('assets/ui/i_bulb.webp', width: 20, height: 20))),
-                  ]),
-                  Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, children: [
-                    linkBtn(tr('지난 기록'), () => open('hist')),
-                    linkBtn(tr('읽는 법'), info),
-                    linkBtn(tr('다시 검사하기'), () => setState(() => fresh = true)),
-                  ]),
+                  // 이번 주 해 볼 것 한 가지(누르면 해 볼 것 전체). 거친 훈육 안내는 긍정 훈육 상세와 해 볼 것 쪽에서(2026-12-03)
+                  if (res.next.isNotEmpty)
+                    GestureDetector(
+                      key: const Key('par-next'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => open('next'),
+                      child: NineBox(nPink,
+                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                          child: col([
+                            Row(children: [
+                              Image.asset('assets/ui/i_bulb.webp', width: 22, height: 22),
+                              const SizedBox(width: 6),
+                              Expanded(child: Text(tr('이번 주 해 볼 것'), style: disp(18))),
+                              Text(tr('{0}가지 ›', [res.next.length]), style: smallMuted),
+                            ]),
+                            Text(res.next.first.act, maxLines: 2, overflow: TextOverflow.ellipsis, style: small),
+                          ], gap: 4)),
+                    ),
                 ], gap: 8),
                 for (var i = 0; i < res.ds.length; i++) 'd$i': domainPage(r, res.ds[i], pres?.ds[i].sc),
                 'type': typePage(res, ty),
@@ -307,6 +315,7 @@ class _ParScreenState extends State<ParScreen> {
   Widget nextPage(ParRec r, ParResult res) => col([
         eyebrow(tr('이번 주 해 볼 것')),
         h2(tr('작은 것 하나부터 바꿔 봐요')),
+        if (res.harsh) Note(Text(tr('때리거나 거칠게 대한 적이 있다고 솔직하게 답해 주셨어요. 그 순간을 돌아본 것만으로도 변화는 시작돼요. 긍정 훈육에서 바꿀 방법을 확인해 보세요.'))),
         for (final it in res.next)
           GestureDetector(
             key: Key('par-goal-${it.id}'),

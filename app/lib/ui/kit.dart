@@ -748,3 +748,45 @@ Future<T?> popup<T>(BuildContext ctx, List<Widget> Function(BuildContext c, Stat
                 ),
               )),
     );
+
+/// 요약 화면 아래의 한 줄 링크(2026-12-03 덜어내기): 굵은 이름 · 흐린 값 · 작은 화살표. 줄 전체를 누른다.
+Widget navRow(String t, String v, VoidCallback onTap, {Key? key}) => GestureDetector(
+      key: key,
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: const BoxDecoration(border: Border(top: BorderSide(color: kLine))),
+        child: Row(children: [
+          Flexible(child: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis, style: disp(17))),
+          const SizedBox(width: 8),
+          if (v.isEmpty) const Spacer() else Expanded(child: Text(v, maxLines: 1, overflow: TextOverflow.ellipsis, style: smallMuted)),
+          const SizedBox(width: 4),
+          Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
+        ]),
+      ),
+    );
+
+/// 오른쪽 위 ⋯ 버튼(2026-12-03 덜어내기): 가끔 쓰는 것(지난 기록·읽는 법·다시 검사 …)을 한곳에 모은다.
+/// items: (키, 이름, 누르면). 누르면 팝업을 닫고 실행한다.
+Widget menuBtn(BuildContext context, List<(String, String, VoidCallback)> items, {Key key = const Key('menu')}) => InkWell(
+      key: key,
+      borderRadius: BorderRadius.circular(22),
+      onTap: () => popup(context, (c, set) => [
+            for (final (k, t, f) in items)
+              GestureDetector(
+                key: Key(k),
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  Navigator.of(c).pop();
+                  f();
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: kLine))),
+                  child: Row(children: [Expanded(child: Text(t, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: kFg))), Image.asset('assets/ui/i_tri.webp', width: 12, height: 12)]),
+                ),
+              ),
+          ]),
+      child: const SizedBox(width: 40, height: 36, child: Center(child: Text('⋯', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: kFg, height: 1)))),
+    );

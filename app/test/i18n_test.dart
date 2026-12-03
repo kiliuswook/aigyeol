@@ -36,12 +36,12 @@ Future<void> boot(WidgetTester t, String code) async {
   notify.off = true;
   daily.days.clear();
   daily.plans.clear();
-  todaySeg.value = 0;
   store.kids = [Kid()];
   store.kidId = store.kids.first.id;
   stats.clear();
   stats.client = MockClient((q) async => http.Response('{"fields":{"n":{"integerValue":"9"},"sA":{"integerValue":"450"}}}', 200));
   tab.value = 0;
+  lastRep = 1;
   introDone.value = true;
   await t.binding.setSurfaceSize(const Size(360, 640));
 }
@@ -86,28 +86,39 @@ void main() {
     await check(t, 'home');
     tab.value = 1;
     await check(t, 'report');
-    for (final name in [tr('기질'), tr('자라는 힘'), tr('양육자 비교'), tr('달라진 점'), tr('형제')]) {
-      if (find.text(name).evaluate().isEmpty) continue;
-      await t.tap(find.text(name).first);
-      await check(t, 'report $name');
+    // 축 상세 · 말 상자 · ⋯ 메뉴 · 아래 줄 묶음(자라는 힘·양육자 비교·형제)과 그 안의 자세히 보기
+    final keys = ['ax-0', 'ax-1', 'ax-2', 'ax-3', 'rep-say-box', 'rtab-grow', 'rtab-cg', 'rtab-chg', 'rtab-sib'];
+    for (final k in keys) {
+      if (find.byKey(Key(k)).evaluate().isEmpty) continue;
+      await t.ensureVisible(find.byKey(Key(k)));
+      await t.tap(find.byKey(Key(k)));
+      await check(t, 'report $k');
       final n = find.byType(MoreBtn).evaluate().length;
-      for (var k = 0; k < n; k++) {
-        await t.ensureVisible(find.byType(MoreBtn).at(k));
-        await t.tap(find.byType(MoreBtn).at(k));
-        await check(t, 'report $name more $k');
-        while (find.byKey(const Key('back')).evaluate().isNotEmpty) {
+      for (var j = 0; j < n; j++) {
+        await t.ensureVisible(find.byType(MoreBtn).at(j));
+        await t.tap(find.byType(MoreBtn).at(j));
+        await check(t, 'report $k more $j');
+        if (find.byKey(const Key('popup-close')).evaluate().isNotEmpty) {
+          await t.tap(find.byKey(const Key('popup-close')));
+          await t.pumpAndSettle();
+        } else if (find.byKey(const Key('back')).evaluate().isNotEmpty) {
           await t.tap(find.byKey(const Key('back')));
           await t.pumpAndSettle();
         }
       }
+      while (find.byKey(const Key('back')).evaluate().isNotEmpty) {
+        await t.tap(find.byKey(const Key('back')));
+        await t.pumpAndSettle();
+      }
     }
-    tab.value = 3;
-    for (var i = 0; i < 3; i++) {
-      todaySeg.value = i;
-      await check(t, 'today $i');
-    }
+    await t.tap(find.byKey(const Key('rep-menu')));
+    await check(t, 'report menu');
+    await t.tap(find.byKey(const Key('popup-close')));
+    await t.pumpAndSettle();
     tab.value = 2;
     await check(t, 'more');
+    await t.tap(find.text(tr('가족')));
+    await check(t, 'more family');
   });
 
   testWidgets('$code: 성장 발달 체크 시작 · 문항 · 결과 · 상세 (360x640)', (t) async {
@@ -117,8 +128,8 @@ void main() {
     final now = DateTime.now(), b = DateTime(now.year, now.month - 20);
     store.setInfo(name: 'Kongi', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}', sex: 'M');
     await t.pumpWidget(const App());
-    await check(t, 'home dev tile');
-    await t.tap(find.byKey(const Key('home-dev-0')));
+    await check(t, 'home');
+    tab.value = 4;
     await check(t, 'dev intro');
     await t.tap(find.text(tr('광고 보고 무료로 발달 체크 시작')));
     await check(t, 'dev growth');
@@ -140,15 +151,22 @@ void main() {
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
     }
-    for (final x in [tr('키 · 몸무게'), tr('또래 평균'), tr('지난 기록')]) {
-      await t.ensureVisible(find.text(x).first);
-      await t.tap(find.text(x).first);
-      await check(t, 'dev $x');
+    await t.ensureVisible(find.byKey(const Key('dev-growth')));
+    await t.tap(find.byKey(const Key('dev-growth')));
+    await check(t, 'dev growth page');
+    await t.tap(find.byKey(const Key('back')));
+    await t.pumpAndSettle();
+    for (final k in ['dev-peer', 'dev-hist']) {
+      await t.tap(find.byKey(const Key('dev-menu')));
+      await check(t, 'dev menu');
+      await t.tap(find.byKey(Key(k)));
+      await check(t, 'dev $k');
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
     }
-    await t.ensureVisible(find.text(tr('읽는 법')));
-    await t.tap(find.text(tr('읽는 법')));
+    await t.tap(find.byKey(const Key('dev-menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('dev-info')));
     await check(t, 'dev info');
   });
 
@@ -159,8 +177,8 @@ void main() {
       final now = DateTime.now(), b = DateTime(now.year, now.month - mo);
       store.setInfo(name: 'Kongi', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}', sex: 'F');
       await t.pumpWidget(const App());
-      await check(t, 'home par tile');
-      await t.tap(find.byKey(const Key('home-par-0')));
+      await check(t, 'home');
+      tab.value = 5;
       await check(t, 'par intro');
       await t.tap(find.text(tr('광고 보고 무료로 검사 시작')));
       await check(t, 'par item');
@@ -174,7 +192,7 @@ void main() {
         }
       }
       await check(t, 'par result');
-      for (final k in ['par-type', 'par-d0', 'par-d4', 'par-peer']) {
+      for (final k in ['par-type', 'par-d0', 'par-d4', 'par-next']) {
         await t.ensureVisible(find.byKey(Key(k)));
         await t.pumpAndSettle();
         await t.tap(find.byKey(Key(k)));
@@ -182,14 +200,17 @@ void main() {
         await t.tap(find.byKey(const Key('back')));
         await t.pumpAndSettle();
       }
-      for (final x in [find.byKey(const Key('par-next')), find.text(tr('지난 기록'))]) {
-        await t.ensureVisible(x);
-        await t.tap(x);
-        await check(t, 'par $x');
+      for (final k in ['par-peer', 'par-hist']) {
+        await t.tap(find.byKey(const Key('par-menu')));
+        await check(t, 'par menu');
+        await t.tap(find.byKey(Key(k)));
+        await check(t, 'par $k');
         await t.tap(find.byKey(const Key('back')));
         await t.pumpAndSettle();
       }
-      await t.tap(find.text(tr('읽는 법')));
+      await t.tap(find.byKey(const Key('par-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('par-info')));
       await check(t, 'par info');
     });
   }

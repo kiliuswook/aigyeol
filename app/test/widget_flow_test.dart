@@ -36,7 +36,6 @@ Future<void> boot(WidgetTester t, Size size, {bool intro = false}) async {
   notify.off = true;
   daily.days.clear();
   daily.plans.clear();
-  todaySeg.value = 0;
   store.kids = [Kid()];
   store.kidId = store.kids.first.id;
   sent.clear();
@@ -52,45 +51,79 @@ Future<void> boot(WidgetTester t, Size size, {bool intro = false}) async {
     return http.Response(q.method == 'POST' ? '{}' : '{"fields":{"n":{"integerValue":"$statN"},"sgm":{"integerValue":"${statN * 70}"},"hn":{"integerValue":"$statN"},"hs":{"integerValue":"${statN * 950}"}}}', 200);
   });
   tab.value = 0;
+  lastRep = 1;
   introDone.value = !intro;
   await t.binding.setSurfaceSize(size);
   await t.pumpWidget(const App());
   await t.pump();
 }
 
-/// 리포트 탭 하나: 요약의 '자세히 보기'를 모두 눌러 끝까지 들어갔다가 '이전'으로 돌아온다
-Future<void> walk(WidgetTester t) async {
+Future<void> backAll(WidgetTester t) async {
+  while (find.byKey(const Key('back')).evaluate().isNotEmpty) {
+    await t.tap(find.byKey(const Key('back')));
+    await t.pumpAndSettle();
+  }
+}
+
+/// 한 묶음 안의 '자세히 보기'와 줄을 모두 눌러 들어갔다가 그 묶음 요약으로 돌아온다(경로 한 칸씩)
+Future<void> walkPage(WidgetTester t) async {
   final n = find.byType(MoreBtn).evaluate().length;
   for (var k = 0; k < n; k++) {
     await t.ensureVisible(find.byType(MoreBtn).at(k));
     await t.tap(find.byType(MoreBtn).at(k));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('back')), findsOneWidget);
-    // 상세 안의 자세히 보기는 화면을 옮기지 않고 팝업창을 띄운다
-    if (find.byType(MoreBtn).evaluate().isNotEmpty) {
-      await t.ensureVisible(find.byType(MoreBtn).first);
-      await t.tap(find.byType(MoreBtn).first);
-      await t.pumpAndSettle();
-      expect(find.textContaining('이런 말은 피해 주세요'), findsOneWidget);
-      await t.tap(find.byKey(const Key('popup-close')));
-      await t.pumpAndSettle();
-      await t.tap(find.text('기질 설명'));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('popup-close')));
-      await t.pumpAndSettle();
-    }
-    while (find.byKey(const Key('back')).evaluate().isNotEmpty) {
-      await t.tap(find.byKey(const Key('back')));
-      await t.pumpAndSettle();
-    }
+    await t.tap(find.byKey(const Key('back')));
+    await t.pumpAndSettle();
   }
-  for (final x in ['잘 통하는 말', '강점 · 살펴볼 점']) {
-    if (find.text(x).evaluate().isEmpty) continue;
-    await t.ensureVisible(find.text(x));
-    await t.tap(find.text(x));
+  for (var i = 0; find.byKey(Key('gr-$i')).evaluate().isNotEmpty; i++) {
+    await t.ensureVisible(find.byKey(Key('gr-$i')));
+    await t.tap(find.byKey(Key('gr-$i')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('back')));
     await t.pumpAndSettle();
+  }
+}
+
+/// 기질·성격 리포트: 네 축 상세(이렇게 말해 보세요 팝업·기질 설명), 말 상자, ⋯ 메뉴, 아래 줄 묶음까지 모두 들어갔다 나온다
+Future<void> walk(WidgetTester t) async {
+  for (var i = 0; i < 4; i++) {
+    await t.ensureVisible(find.byKey(Key('ax-$i')));
+    await t.tap(find.byKey(Key('ax-$i')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('back')), findsOneWidget);
+    // 상세 안의 자세히 보기는 화면을 옮기지 않고 팝업창을 띄운다
+    await t.ensureVisible(find.byType(MoreBtn).first);
+    await t.tap(find.byType(MoreBtn).first);
+    await t.pumpAndSettle();
+    expect(find.textContaining('이런 말은 피해 주세요'), findsOneWidget);
+    await t.tap(find.byKey(const Key('popup-close')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('기질 설명'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('popup-close')));
+    await t.pumpAndSettle();
+    await backAll(t);
+  }
+  await t.ensureVisible(find.byKey(const Key('rep-say-box')));
+  await t.tap(find.byKey(const Key('rep-say-box')));
+  await t.pumpAndSettle();
+  await backAll(t);
+  for (final k in ['rep-st', 'rep-say']) {
+    await t.tap(find.byKey(const Key('rep-menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(Key(k)));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('back')), findsOneWidget);
+    await backAll(t);
+  }
+  for (final k in ['rtab-grow', 'rtab-cg', 'rtab-chg', 'rtab-sib']) {
+    if (find.byKey(Key(k)).evaluate().isEmpty) continue;
+    await t.ensureVisible(find.byKey(Key(k)));
+    await t.tap(find.byKey(Key(k)));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('back')), findsOneWidget);
+    await walkPage(t);
+    await backAll(t);
   }
 }
 
@@ -147,7 +180,7 @@ void main() {
       // 홈의 결과 공유는 더보기로 가지 않고 공유 창을 바로 연다
       tab.value = 0;
       await t.pumpAndSettle();
-      await t.tap(find.text('결과 공유'));
+      await t.tap(find.byKey(const Key('home-share-0')));
       await t.pumpAndSettle();
       expect(tab.value, 0);
       expect(find.text('카카오톡'), findsOneWidget);
@@ -165,15 +198,21 @@ void main() {
       expect(sent.length, 1);
       // 지표 옆 아이콘: 5건 이상 모인 지표만 평균이 나온다
       await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('ax-0')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('avg-A')));
       await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await t.pumpAndSettle();
       expect(find.textContaining('수집 중'), findsOneWidget);
       await t.tap(find.byKey(const Key('popup-close')));
       await t.pumpAndSettle();
+      await backAll(t);
       statN = 6;
       stats.clear();
-      await t.tap(find.text('자라는 힘').first);
+      await t.ensureVisible(find.byKey(const Key('rtab-grow')));
+      await t.tap(find.byKey(const Key('rtab-grow')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('gr-0')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('avg-G1')));
       await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
@@ -184,17 +223,18 @@ void main() {
       expect(find.textContaining('전체 국가'), findsNothing);
       await t.tap(find.byKey(const Key('popup-close')));
       await t.pumpAndSettle();
-      // 리포트의 모든 탭, 모든 쪽을 넘겨 본다
-      for (final x in ['기질', '자라는 힘', '양육자 비교', '달라진 점']) {
-        await t.tap(find.text(x).first);
-        await t.pumpAndSettle();
-        await walk(t);
-      }
-      // 양육자 비교의 '다른 휴대폰으로 초대 보내기' 는 더보기 탭으로 가지 않고 초대 창을 바로 연다
-      await t.tap(find.text('양육자 비교').first);
+      await backAll(t);
+      // 리포트의 모든 줄, 모든 쪽을 넘겨 본다(양육자가 한 명이면 양육자 비교·달라진 점 줄은 없다)
+      expect(find.byKey(const Key('rtab-cg')), findsNothing);
+      expect(find.byKey(const Key('rtab-chg')), findsNothing);
+      await walk(t);
+      // ⋯ → 검사하기 → '다른 휴대폰으로 초대하기' 는 더보기 탭으로 가지 않고 초대 창을 바로 연다
+      await t.tap(find.byKey(const Key('rep-menu')));
       await t.pumpAndSettle();
-      await t.ensureVisible(find.text('다른 휴대폰으로 초대 보내기'));
-      await t.tap(find.text('다른 휴대폰으로 초대 보내기'));
+      await t.tap(find.byKey(const Key('rep-test')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text('다른 휴대폰으로 초대하기'));
+      await t.tap(find.text('다른 휴대폰으로 초대하기'));
       await t.pumpAndSettle();
       // 가족 초대 창: 초대 코드 칸이 있고, 누구를 초대할지는 묻지 않는다
       expect(find.byKey(const Key('fam-code')), findsOneWidget);
@@ -206,7 +246,7 @@ void main() {
         tab.value = k;
         await t.pumpAndSettle();
       }
-      // 홈 아이 카드의 기질·성격 줄은 기질·성격 탭으로
+      // 홈 아이 MBTI 카드를 누르면 리포트의 기질·성격으로
       expect(find.byKey(const Key('home-temp-0')), findsOneWidget);
       await t.tap(find.byKey(const Key('home-temp-0')));
       await t.pumpAndSettle();
@@ -271,11 +311,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('정밀검사 결과'), findsOneWidget);
     expect(find.textContaining('예시 아이 콩이의 리포트예요'), findsOneWidget);
-    for (final x in ['자라는 힘', '양육자 비교', '달라진 점', '기질']) {
-      await t.tap(find.text(x).first);
-      await t.pumpAndSettle();
-      await walk(t);
-    }
+    await walk(t);
     // 2026-12-02: 맨 위 아이·양육자 줄은 없앴다(양육자 비교 탭에서 나란히 본다). 샘플에서는 검사하기도 없다
     expect(find.textContaining('누구의 답을 볼까요?'), findsNothing);
     expect(find.byKey(const Key('rep-test')), findsNothing);
@@ -289,10 +325,11 @@ void main() {
     tab.value = 2;
     await t.pumpAndSettle();
     // 2026-11-29 설정 단순하게: 줄 한 묶음, 홈과 겹치는 칸·설명 문단 없음
-    for (final x in ['내 계정', '언어 · Language', '가족 초대', '초대 코드 입력', '앱 추천', '검사 정보와 읽는 법', '앱 평가하기', '개인정보처리방침', '앱 정보']) {
+    // 2026-12-03 덜어내기: 가족 초대·코드 입력 → 가족, 검사 정보·평가·방침 → 앱 정보 안으로
+    for (final x in ['내 계정', '언어 · Language', '가족', '앱 추천', '앱 정보']) {
       expect(find.text(x), findsOneWidget, reason: x);
     }
-    for (final x in ['함께 보기', '내 정보', '양육자 초대', '결과 공유', '이용 안내', '받은 링크 열기']) {
+    for (final x in ['함께 보기', '내 정보', '양육자 초대', '결과 공유', '이용 안내', '받은 링크 열기', '가족 초대', '초대 코드 입력', '검사 정보와 읽는 법', '앱 평가하기', '개인정보처리방침']) {
       expect(find.text(x), findsNothing, reason: x);
     }
     expect(find.byKey(const Key('more-reset')), findsOneWidget);
@@ -300,6 +337,15 @@ void main() {
     await t.tap(find.text('앱 정보'));
     await t.pumpAndSettle();
     expect(find.textContaining('의학적 진단이 아닙니다'), findsOneWidget);
+    for (final k in ['about-info', 'about-rate', 'about-privacy']) {
+      expect(find.byKey(Key(k)), findsOneWidget);
+    }
+    await t.tap(find.byKey(const Key('popup-close')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('가족'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('fam-invite')), findsOneWidget);
+    expect(find.byKey(const Key('fam-code')), findsOneWidget);
     await t.tap(find.byKey(const Key('popup-close')));
     await t.pumpAndSettle();
     await t.tap(find.text('앱 추천'));
@@ -326,19 +372,18 @@ void main() {
     expect(find.textContaining('로그인과 동기화를 쓸 수 없어요'), findsOneWidget);
   });
 
-  testWidgets('오늘 탭: 미션 해 보고 스티커 받기 · 약속 적고 지키기 · 상황 카드 (360x640)', (t) async {
+  testWidgets('홈의 오늘의 미션: 다른 미션 · 해 보고 스티커 받기, 약속·상황 카드 화면은 없다 (360x640)', (t) async {
     await boot(t, const Size(360, 640));
     store.setInfo(name: '콩이');
     for (final it in C.items) {
       store.answer(it, 5);
     }
     await t.pumpAndSettle();
-    await t.tap(find.text('오늘').last);
-    await t.pumpAndSettle();
-    expect(tab.value, 3);
+    // 2026-12-03 원더: 오늘 탭을 홈과 합침. 아래 메뉴는 홈·리포트·더보기
     expect(find.text('엄마·아빠 스티커판'), findsOneWidget);
-    expect(find.textContaining('콩이에게 맞춘 미션'), findsOneWidget);
-    // 다른 미션으로 바꾸면 글이 바뀐다
+    expect(find.text('오늘'), findsNothing);
+    expect(find.text('약속·일정'), findsNothing);
+    expect(find.text('상황 카드'), findsNothing);
     final before = daily.mission(store.kid, missionDay).$1;
     await t.tap(find.text('다른 미션'));
     await t.pumpAndSettle();
@@ -352,39 +397,18 @@ void main() {
     await t.pumpAndSettle();
     expect(daily.streak(store.kid), 1);
     expect(find.text('오늘 스티커를 받았어요'), findsOneWidget);
-
-    // 약속 적기 → 지키기
-    await t.tap(find.text('약속·일정'));
-    await t.pump(const Duration(seconds: 5)); // 알림 글(toast)이 사라질 때까지
-    await t.pumpAndSettle();
-    await t.tap(find.text('+ 약속·일정 적기'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('놀이터 가기'));
-    await t.pump();
-    await t.ensureVisible(find.text('저장'));
-    await t.tap(find.text('저장'));
-    await t.pumpAndSettle();
-    expect(daily.plansOf(store.kid).length, 1);
+    // 스티커판을 누르면 잘 통한 말 기록
     await t.pump(const Duration(seconds: 5));
     await t.pumpAndSettle();
-    await t.tap(find.text('놀이터 가기'));
+    await t.tap(find.byKey(const Key('sticker-board')));
     await t.pumpAndSettle();
-    expect(find.textContaining('미리 알려 주기'), findsOneWidget);
-    await t.ensureVisible(find.text('약속 지켰어요'));
-    await t.tap(find.text('약속 지켰어요'));
+    expect(find.text('잘 통한 말 기록'), findsOneWidget);
+    // 예전 탭 번호 3(오늘)으로 와도 홈
+    await t.tap(find.byKey(const Key('popup-close')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(Key('sticker-${score(store.kid.cur.ans).code}')));
+    tab.value = 3;
     await t.pumpAndSettle();
-    expect(daily.plansOf(store.kid).first.done, true);
-    expect(daily.stickers(store.kid), 2);
-
-    // 상황 카드
-    await t.tap(find.text('상황 카드'));
-    await t.pumpAndSettle();
-    await t.tap(find.text(D.situations.first.t));
-    await t.pumpAndSettle();
-    expect(find.textContaining('콩이에게'), findsWidgets);
-    expect(find.textContaining('이렇게 말해 보세요'), findsWidgets);
+    expect(find.text('엄마·아빠 스티커판'), findsOneWidget);
   });
 
   testWidgets('리포트 형제 탭: 두 아이 궁합, 놀이·부딪히는 상황·칭찬 (360x640)', (t) async {
@@ -401,7 +425,8 @@ void main() {
     await t.pumpAndSettle();
     tab.value = 1;
     await t.pumpAndSettle();
-    await t.tap(find.text('형제'));
+    await t.ensureVisible(find.byKey(const Key('rtab-sib')));
+    await t.tap(find.byKey(const Key('rtab-sib')));
     await t.pumpAndSettle();
     expect(find.text('정반대 짝꿍'), findsOneWidget);
     expect(find.text('다름'), findsNWidgets(4));
@@ -433,8 +458,10 @@ void main() {
       final now = DateTime.now(), b = DateTime(now.year, now.month - 40);
       store.setInfo(name: '콩이', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}');
       await t.pumpAndSettle();
-      expect(find.text('검사 전 · 나이 맞춤 24문항'), findsOneWidget);
-      await t.tap(find.byKey(const Key('home-par-0')));
+      // 홈 → 아래 메뉴 리포트 → 육아 스타일
+      await t.tap(find.byKey(const Key('nav-1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('seg-5')));
       expect(tab.value, 5);
       await t.pumpAndSettle();
       expect(find.textContaining('만 2~3세'), findsWidgets);
@@ -461,6 +488,7 @@ void main() {
       expect(res.next.length, 3);
       expect(find.text(PV.types[res.type]!.n), findsWidgets);
       for (var i = 0; i < 6; i++) {
+        await t.ensureVisible(find.byKey(Key('par-d$i')));
         await t.tap(find.byKey(Key('par-d$i')));
         await t.pumpAndSettle();
         await t.tap(find.byKey(const Key('back')));
@@ -479,8 +507,10 @@ void main() {
       expect(store.kid.parLast!.goals, [res.next.first.id]);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
-      await t.ensureVisible(find.text('지난 기록'));
-      await t.tap(find.text('지난 기록'));
+      // 지난 기록은 ⋯ 안에
+      await t.tap(find.byKey(const Key('par-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('par-hist')));
       await t.pumpAndSettle();
       expect(find.textContaining('육아 스타일 검사 1번'), findsOneWidget);
     });
@@ -493,7 +523,9 @@ void main() {
       final now = DateTime.now(), b = DateTime(now.year, now.month - 30);
       store.setInfo(name: '콩이', birth: '${b.year}-${b.month.toString().padLeft(2, '0')}');
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('home-dev-0')));
+      await t.tap(find.byKey(const Key('nav-1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('seg-4')));
       expect(tab.value, 4);
       await t.pumpAndSettle();
       // 이미 넣은 아이 정보로 바로 시작한다(성별이 없어도 다시 묻지 않고 작게 안내만)
@@ -541,38 +573,42 @@ void main() {
         await t.tap(find.byKey(const Key('back')));
         await t.pumpAndSettle();
       }
-      await t.ensureVisible(find.text('키 · 몸무게'));
-      await t.tap(find.text('키 · 몸무게'));
+      await t.ensureVisible(find.byKey(const Key('dev-growth')));
+      await t.tap(find.byKey(const Key('dev-growth')));
       await t.pumpAndSettle();
       expect(find.textContaining('백분위'), findsWidgets);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
       statN = 3;
-      await t.ensureVisible(find.text('또래 평균'));
-      await t.tap(find.text('또래 평균'));
+      await t.tap(find.byKey(const Key('dev-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('dev-peer')));
       await t.pumpAndSettle();
       expect(find.textContaining('수집 중'), findsOneWidget);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
       devStats.clear();
       statN = 8;
-      await t.ensureVisible(find.text('또래 평균'));
-      await t.tap(find.text('또래 평균'));
+      await t.tap(find.byKey(const Key('dev-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('dev-peer')));
       await t.pumpAndSettle();
       expect(find.textContaining('(8명)'), findsNothing);
       expect(find.byKey(const Key('scope-*')), findsNothing);
       expect(find.textContaining('키 또래 평균 95.0cm'), findsOneWidget);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
-      await t.ensureVisible(find.text('지난 기록'));
-      await t.tap(find.text('지난 기록'));
+      await t.tap(find.byKey(const Key('dev-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('dev-hist')));
       await t.pumpAndSettle();
       expect(find.textContaining('발달 체크 1번'), findsOneWidget);
       await t.tap(find.byKey(const Key('back')));
       await t.pumpAndSettle();
       // 다시 체크하기는 시작 화면으로, 저장·불러오기 뒤에도 기록이 남는다
-      await t.ensureVisible(find.text('다시 체크하기'));
-      await t.tap(find.text('다시 체크하기'));
+      await t.tap(find.byKey(const Key('dev-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('dev-again')));
       await t.pumpAndSettle();
       expect(find.text('광고 보고 무료로 발달 체크 시작'), findsOneWidget);
       final j = store.toJson();
@@ -595,33 +631,29 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('home-kid-0')), findsOneWidget);
       expect(find.byKey(const Key('home-kid-1')), findsOneWidget);
-      expect(find.text('아직 검사 전 · 66문항 무료'), findsOneWidget);
-      // 둘째를 고르면 카드가 둘째로 바뀌고, 성장 발달 줄은 둘째로 탭을 연다
+      expect(find.text('MBTI 검사 시작 ›'), findsOneWidget);
+      // 둘째를 고르면 카드가 둘째로 바뀌고, 리포트도 둘째로 열린다
       await t.tap(find.byKey(const Key('home-kid-1')));
       await t.pumpAndSettle();
       expect(store.kid.id, second);
-      await t.tap(find.byKey(const Key('home-dev-1')));
+      await t.tap(find.byKey(const Key('nav-1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('seg-4')));
       await t.pumpAndSettle();
       expect(tab.value, 4);
       expect(store.kid.id, second);
-      expect(find.text('보리 ▸'), findsOneWidget);
-      // 이름을 누르면 홈(아이 고르기)으로
-      await t.tap(find.text('보리 ▸'));
+      expect(find.text('보리의 리포트'), findsOneWidget);
+      // '아이 바꾸기'를 누르면 홈(아이 고르기)으로
+      await t.tap(find.text('아이 바꾸기 ▸'));
       await t.pumpAndSettle();
       expect(tab.value, 0);
       await t.tap(find.byKey(const Key('home-kid-0')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('home-today-0')));
-      await t.pumpAndSettle();
-      expect(tab.value, 3);
       expect(store.kid.id, first);
-      expect(find.text('콩이 ▸'), findsOneWidget);
-      tab.value = 0;
-      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('home-temp-0')));
       await t.pumpAndSettle();
-      expect(tab.value, 1);
-      expect(find.text('광고 보고 무료로 검사 시작'), findsOneWidget);
+      // 검사 전이면 카드를 누르면 바로 검사 시작(결제 화면)
+      expect(find.text('광고 보고 무료로 검사 시작'), findsWidgets);
     });
   }
 
@@ -637,22 +669,23 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('좌우로 밀면 아래 메뉴 순서(홈·오늘·기질·성격·성장 발달·육아 스타일·더보기)대로 탭이 넘어간다', (t) async {
+  testWidgets('좌우로 밀면 아래 메뉴 순서(홈·리포트·더보기)대로 탭이 넘어간다', (t) async {
     await boot(t, const Size(360, 640));
+    store.setInfo(name: '콩이');
     await t.pumpAndSettle();
     tab.value = 0;
     await t.pumpAndSettle();
-    for (final want in [3, 1, 4, 5, 2, 2]) {
+    for (final want in [1, 2, 2]) {
       await t.flingFrom(const Offset(330, 200), const Offset(-250, 0), 1500);
       await t.pumpAndSettle();
       expect(tab.value, want);
     }
     await t.flingFrom(const Offset(30, 200), const Offset(250, 0), 1500);
     await t.pumpAndSettle();
-    expect(tab.value, 5);
+    expect(tab.value, 1);
   });
 
-  testWidgets('기질·성격: 맨 위 줄 없이 탭 막대, 검사하기 → 양육자 고르기 → 그 사람 검사', (t) async {
+  testWidgets('기질·성격: 위 탭 없이 줄, ⋯ 검사하기 → 양육자 고르기 → 그 사람 검사', (t) async {
     await boot(t, const Size(360, 640));
     store.setInfo(name: '콩이');
     for (final it in C.items) {
@@ -662,6 +695,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('+ 추가'), findsNothing);
     expect(find.byKey(const Key('rtab-grow')), findsOneWidget);
+    expect(find.byKey(const Key('rep-test')), findsNothing);
+    await t.tap(find.byKey(const Key('rep-menu')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('rep-test')));
     await t.pumpAndSettle();
     expect(find.text('누가 답하나요?'), findsOneWidget);

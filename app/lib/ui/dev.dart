@@ -48,10 +48,10 @@ class _DevScreenState extends State<DevScreen> {
   String kidId = '';
 
   /// 위 줄: 탭이면 제목 + 지금 아이 이름, 따로 연 화면이면 닫기 줄
-  Widget bar() {
+  Widget? bar() {
     if (!widget.inTab) return TopBar(tr('성장 발달 체크'), close: true);
-    // 아이는 홈에서 고른다
-    return tabTitle(tr('성장 발달'), right: kidTag(store.nm, many: store.kids.length > 1, onTap: () => tab.value = 0));
+    // 리포트 탭 안: 제목·아이 이름은 리포트 위 줄에 있다(2026-12-03)
+    return null;
   }
 
   Future<void> start() async {
@@ -175,7 +175,15 @@ class _DevScreenState extends State<DevScreen> {
           tabIndex: widget.inTab ? 4 : -1,
           (open) => {
                 'root': col([
-                  eyebrow(tr('{0} · {1} 문항 · {2} 답함', [r.date, bandLabel(r.band), cg(r.who)])),
+                  Row(children: [
+                    Expanded(child: eyebrow(tr('{0} · {1} 문항 · {2} 답함', [r.date, bandLabel(r.band), cg(r.who)]))),
+                    menuBtn(context, key: const Key('dev-menu'), [
+                      ('dev-hist', tr('지난 기록'), () => open('hist')),
+                      ('dev-peer', tr('또래 평균'), () => open('peer')),
+                      ('dev-info', tr('읽는 법'), info),
+                      ('dev-again', tr('다시 체크하기'), () => setState(() => fresh = true)),
+                    ]),
+                  ]),
                   Text(head, style: disp(23)),
                   for (var i = 0; i < res.ds.length; i++)
                     GestureDetector(
@@ -183,28 +191,21 @@ class _DevScreenState extends State<DevScreen> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => open('d$i'),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        padding: const EdgeInsets.symmetric(vertical: 3),
                         child: Row(children: [
                           SizedBox(width: isKo ? 58 : 92, child: Text(res.ds[i].d.n, maxLines: 1, overflow: TextOverflow.ellipsis, style: disp(isKo ? 18 : 15))),
                           Expanded(child: Track(res.ds[i].sc, 'g', thin: true, fill: true)),
                           const SizedBox(width: 8),
-                          SizedBox(width: 108, child: Pill(lvShort(res.ds[i].lv), kLvColor[res.ds[i].lv]!)),
+                          // 2026-12-03 덜어내기: 버튼처럼 보이던 칩 대신 색 점 + 글자
+                          Image.asset('assets/ui/dot_${kLvColor[res.ds[i].lv]}.webp', width: 10, height: 10),
+                          const SizedBox(width: 4),
+                          SizedBox(width: isKo ? 72 : 96, child: Text(lvShort(res.ds[i].lv), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, fontWeight: res.ds[i].lv == 'ok' ? FontWeight.w500 : FontWeight.w700, color: res.ds[i].lv == 'ok' ? kMuted : kFg))),
                           Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
                         ]),
                       ),
                     ),
                   if (res.regress) Note(Text(tr('해내던 것을 못 하게 된 적이 있다고 답했어요. 이런 변화는 소아청소년과에서 꼭 상담해 보세요.'))),
-                  if (growthLine(r).isNotEmpty) Text(growthLine(r), maxLines: 2, style: smallMuted),
-                  Row(children: [
-                    Expanded(child: Btn(tr('키 · 몸무게'), () => open('growth'), kind: BtnKind.ghost, dense: true)),
-                    const SizedBox(width: 8),
-                    Expanded(child: Btn(tr('또래 평균'), () => open('peer'), kind: BtnKind.ghost, dense: true, icon: peerIcon(20))),
-                  ]),
-                  Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, children: [
-                    linkBtn(tr('지난 기록'), () => open('hist')),
-                    linkBtn(tr('읽는 법'), info),
-                    linkBtn(tr('다시 체크하기'), () => setState(() => fresh = true)),
-                  ]),
+                  navRow(tr('키 · 몸무게'), growthLine(r).isNotEmpty ? growthLine(r) : tr('키 · 몸무게 넣기'), () => open('growth'), key: const Key('dev-growth')),
                 ], gap: 8),
                 for (var i = 0; i < res.ds.length; i++) 'd$i': domainPage(r, res.ds[i]),
                 'growth': growthPage(r),

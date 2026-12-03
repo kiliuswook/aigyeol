@@ -61,24 +61,48 @@ class MoreView extends StatelessWidget {
     }
   }
 
-  /// 앱 정보: 버전 · 이용 안내 · 참고용 안내 · 만든 사람
-  Future<void> about(BuildContext context, String? ver) => popup(context, title: tr('앱 정보'), (c, set) => [
-        if (ver != null) Text('${tr('내 아이의 MBTI')} $ver', style: body),
-        priceNote(),
-        muted(tr('양육 참고용이며 의학적 진단이 아닙니다. 검사는 광고를 보고 무료로 이용합니다.')),
-        Row(children: [
-          Image.asset('assets/img/wonderwheel.png', height: 30, errorBuilder: (_, _, _) => const SizedBox()),
-          const SizedBox(width: 8),
-          Flexible(child: Text('${tr('만든 사람')} ${tr('원더휠 WonderWheel')}', style: smallMuted)),
-        ]),
+  /// 앱 정보: 버전 · 검사 정보와 읽는 법 · 앱 평가하기 · 개인정보처리방침 · 만든 사람(2026-12-03 네 줄을 하나로)
+  Future<void> about(BuildContext context, String? ver) => popup(context, title: tr('앱 정보'), (c, set) {
+        Widget row(String k, String t, VoidCallback f) => navRow(t, '', () {
+              Navigator.of(c).pop();
+              f();
+            }, key: Key(k));
+        return [
+          if (ver != null) Text('${tr('내 아이의 MBTI')} $ver', style: body),
+          col([
+            row('about-info', tr('검사 정보와 읽는 법'), () => reportInfo(context)),
+            row('about-rate', tr('앱 평가하기'), upgrade.openStore),
+            row('about-privacy', tr('개인정보처리방침'), openPrivacy),
+          ], gap: 0),
+          priceNote(),
+          muted(tr('양육 참고용이며 의학적 진단이 아닙니다. 검사는 광고를 보고 무료로 이용합니다.')),
+          Row(children: [
+            Image.asset('assets/img/wonderwheel.png', height: 30, errorBuilder: (_, _, _) => const SizedBox()),
+            const SizedBox(width: 8),
+            Flexible(child: Text('${tr('만든 사람')} ${tr('원더휠 WonderWheel')}', style: smallMuted)),
+          ]),
+        ];
+      });
+
+  /// 가족: 초대하기 · 초대 코드 넣기(2026-12-03 두 줄을 하나로)
+  Future<void> family(BuildContext context) => popup(context, title: tr('가족'), icon: 'i_heart', (c, set) => [
+        muted(tr('같은 아이를 함께 키우는 가족과 결과를 나눠 봐요.')),
+        Btn(key: const Key('fam-invite'), tr('가족 초대'), () {
+          Navigator.of(c).pop();
+          inviteCg(context);
+        }, kind: BtnKind.dark),
+        Btn(key: const Key('fam-code'), tr('초대 코드 입력'), () {
+          Navigator.of(c).pop();
+          enterCode(context);
+        }, kind: BtnKind.ghost),
       ]);
 
   @override
   Widget build(BuildContext context) {
     final items = const ShareActions().items(context);
-    // 결과 공유는 홈 아이 카드에 있어 여기서는 빼고, 가족 초대·결과 보내기·앱 추천을 둔다
+    // 결과 공유는 홈 아이 카드에 있어 여기서는 빼고, 앱 추천만 둔다
     ShareItem? item(String t) => items.where((x) => x.title == t).firstOrNull;
-    final back = item(tr('결과 보내기')), rec = item(tr('앱 추천'));
+    final rec = item(tr('앱 추천'));
     return Frame(
       top: tabTitle(tr('더보기')),
       body: Fit(ListenableBuilder(
@@ -94,18 +118,12 @@ class MoreView extends StatelessWidget {
                   if (notify.supported) SetRow(tr('푸시 알림'), 'i_bulb', value: daily.anyAlarm ? tr('켜짐') : tr('꺼짐'), onTap: () => alarmPopup(context)),
                   // 다른 언어로 잘못 바뀌어도 찾을 수 있게 영어 이름을 함께 적는다
                   SetRow(langCode == 'en' ? 'Language' : '${tr('언어')} · Language', 'i_chat', value: kLangs[langCode], onTap: () => langPopup(context)),
-                  // 2026-12-02 원더: 가족 초대는 홈에서 이 탭으로 옮김
-                  SetRow(tr('가족 초대'), 'i_heart', onTap: () => inviteCg(context)),
-                  SetRow(tr('초대 코드 입력'), 'i_send', onTap: () => enterCode(context)),
-                  if (back != null) SetRow(back.title, 'i_send', onTap: back.onTap),
+                  // 2026-12-03 덜어내기: 가족 초대·초대 코드 입력 → '가족' 한 줄, 검사 정보·평가·방침·앱 정보 → '앱 정보' 한 줄
+                  SetRow(tr('가족'), 'i_heart', onTap: () => family(context)),
                   if (rec != null) SetRow(rec.title, 'i_share', onTap: rec.onTap),
-                  // 2026-12-02 원더: 기질·성격 탭에서 옮김
-                  SetRow(tr('검사 정보와 읽는 법'), 'i_doc', onTap: () => reportInfo(context)),
-                  SetRow(tr('앱 평가하기'), 'i_star', onTap: upgrade.openStore),
                   // 유럽·영국 등 광고 동의가 필요한 곳에서만 보인다
                   if (adOpt) SetRow(tr('광고 개인정보 설정'), 'i_lock', onTap: ads.showPrivacyOptions),
-                  SetRow(tr('개인정보처리방침'), 'i_doc', onTap: openPrivacy),
-                  SetRow(tr('앱 정보'), 'i_heart', value: ver, onTap: () => about(context, ver)),
+                  SetRow(tr('앱 정보'), 'i_doc', value: ver, onTap: () => about(context, ver)),
                 ];
                 return NineBox(nCard,
                     padding: const EdgeInsets.fromLTRB(16, 5, 14, 6),

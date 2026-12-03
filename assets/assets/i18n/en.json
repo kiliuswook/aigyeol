@@ -812,5 +812,12 @@
  "{0} 아이 양육자": "parents of kids ({0})",
  "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Average of {0} checks taken in this app by parents of children in the same age group.",
  "답하는 사람: {0} ▾": "Answering: {0} ▾",
- "검사하기": "Take the test"
+ "검사하기": "Take the test",
+ "MBTI 검사 시작 ›": "Start the MBTI test ›",
+ "{0} · {1} · {2} 답함": "{0} · {1} · answered by {2}",
+ "{0}가지 ›": "{0} ›",
+ "같은 아이를 함께 키우는 가족과 결과를 나눠 봐요.": "Share results with family raising the same child.",
+ "검사하기 (다른 양육자 · 다시 검사)": "Take the test (another caregiver · retest)",
+ "답하는 사람 바꾸기": "Change who answers",
+ "아이 바꾸기": "Switch child"
 }

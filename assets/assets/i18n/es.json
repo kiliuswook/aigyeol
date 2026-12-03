@@ -812,5 +812,12 @@
  "{0} 아이 양육자": "padres de niños de {0}",
  "이 앱으로 같은 나이 묶음 아이의 양육자들이 검사한 결과 {0}건의 평균입니다.": "Media de {0} tests hechos en esta app por padres de niños del mismo grupo de edad.",
  "답하는 사람: {0} ▾": "Responde: {0} ▾",
- "검사하기": "Hacer el test"
+ "검사하기": "Hacer el test",
+ "MBTI 검사 시작 ›": "Empezar el test MBTI ›",
+ "{0} · {1} · {2} 답함": "{0} · {1} · respondió {2}",
+ "{0}가지 ›": "{0} ›",
+ "같은 아이를 함께 키우는 가족과 결과를 나눠 봐요.": "Comparte los resultados con la familia que cría al mismo niño.",
+ "검사하기 (다른 양육자 · 다시 검사)": "Hacer el test (otro cuidador · repetir)",
+ "답하는 사람 바꾸기": "Cambiar quién responde",
+ "아이 바꾸기": "Cambiar de niño"
 }

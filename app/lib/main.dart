@@ -19,7 +19,6 @@ import 'ui/home.dart';
 import 'ui/intro.dart';
 import 'ui/report.dart';
 import 'ui/more.dart';
-import 'ui/today.dart';
 import 'ui/dev.dart' show DevScreen;
 import 'ui/par.dart' show ParScreen;
 import 'ui/sibling.dart' show sibOther;
@@ -83,13 +82,24 @@ Future<void> main() async {
   });
 }
 
-/// 아래 메뉴: 0 홈(모든 아이 요약·바로 가기), 1 기질·성격(검사·리포트), 2 더보기(가족 초대·공유, 계정, 안내),
-/// 3 오늘(미션·약속·상황 카드), 4 성장 발달(발달 체크·키 몸무게).
-/// 5 육아 스타일. 화면에 놓이는 순서는 kTabOrder: 홈 · 오늘 · 기질·성격 · 성장 발달 · 육아 스타일 · 더보기
-/// (2026-12-02 원더: 오늘을 홈 다음으로). 번호는 예전 그대로 두어 tab.value = 1 이 기질·성격, 5 가 육아 스타일.
+/// 아래 메뉴(2026-12-03 원더: 덜어내기, 오늘은 홈과 합침): 홈 · 리포트 · 더보기 세 칸.
+/// tab 값은 예전 번호를 그대로 쓴다: 0 홈, 1 리포트의 기질·성격, 4 리포트의 성장 발달, 5 리포트의 육아 스타일, 2 더보기.
+/// 3(예전 오늘 탭)은 홈으로 간다(미션·스티커판이 홈에 있음).
 final tab = ValueNotifier<int>(0);
-const kTabOrder = [0, 3, 1, 4, 5, 2];
-Map<int, (String, String)> get kTabLabel => {0: (tr('홈'), 'tab_home'), 3: (tr('오늘'), 'tab_today'), 1: (tr('기질·성격'), 'tab_temp'), 4: (tr('성장 발달'), 'tab_grow'), 5: (tr('육아 스타일'), 'tab_par'), 2: (tr('더보기'), 'tab_more')};
+const kTabOrder = [0, 1, 2];
+Map<int, (String, String)> get kTabLabel => {0: (tr('홈'), 'tab_home'), 1: (tr('리포트'), 'tab_temp'), 2: (tr('더보기'), 'tab_more')};
+
+/// tab 값 → 아래 메뉴 칸(0 홈, 1 리포트, 2 더보기)
+int navOf(int v) => v == 2 ? 2 : (v == 1 || v == 4 || v == 5) ? 1 : 0;
+
+/// 리포트 안에서 마지막으로 본 칸(1·4·5). 아래 메뉴 '리포트'를 누르면 그 칸으로
+int lastRep = 1;
+
+/// 처음 연 사람(아이 정보도 검사 기록도 없음): 아래 메뉴 없이 홈의 시작하기 하나만
+bool get isFresh {
+  final k = store.kid;
+  return store.demo == null && store.kids.length <= 1 && k.name.isEmpty && !k.cgs.any((e) => e.value.hasAny) && k.devs.isEmpty && k.pars.isEmpty;
+}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -125,63 +135,111 @@ class App extends StatelessWidget {
       ));
 }
 
+// 탭 화면은 일부러 const 없이 만든다(같은 객체면 플러터가 다시 그리지 않아 store 변화가 안 보인다)
+// ignore_for_file: prefer_const_constructors
 class Shell extends StatelessWidget {
   const Shell({super.key});
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-        valueListenable: tab,
-        builder: (ctx, i, _) => Scaffold(
-          body: SafeArea(
-            bottom: false,
-            child: ListenableBuilder(
-              listenable: Listenable.merge([store, sibOther]),
-              // 보고 있는 탭만 다시 그린다. 안 보이는 탭은 열 때 한 번 다시 그린다(검사 중 답할 때마다 세 탭을 모두 그리지 않게).
-              // 좌우로 밀면 아래 메뉴 순서대로 옆 탭으로(2026-12-02 원더 요청). 가로로 넘기는 줄(아이 고르기 등) 위에서는 그 줄이 먼저.
-              builder: (ctx, _) => GestureDetector(
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([tab, store, sibOther]),
+        builder: (ctx, _) {
+          final v = tab.value, i = navOf(v), fresh = isFresh;
+          if (i == 1) lastRep = v;
+          return Scaffold(
+            body: SafeArea(
+              bottom: false,
+              // 보고 있는 탭만 다시 그린다. 좌우로 밀면 아래 메뉴 순서대로 옆 칸으로(2026-12-02 원더 요청).
+              child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onHorizontalDragEnd: (d) {
-                  final v = d.primaryVelocity ?? 0;
-                  if (v.abs() < 300) return;
-                  final at = kTabOrder.indexOf(i), to = at + (v < 0 ? 1 : -1);
-                  if (to >= 0 && to < kTabOrder.length) tab.value = kTabOrder[to];
+                  final sp = d.primaryVelocity ?? 0;
+                  if (sp.abs() < 300 || fresh) return;
+                  final to = i + (sp < 0 ? 1 : -1);
+                  if (to >= 0 && to < kTabOrder.length) tab.value = to == 1 ? lastRep : kTabOrder[to];
                 },
                 child: IndexedStack(index: i, children: [
-                  for (var k = 0; k < 6; k++) _TabPage(active: i == k, build: () => switch (k) { 0 => HomeView(), 1 => ReportView(), 2 => MoreView(), 3 => TodayView(), 4 => DevScreen(inTab: true), _ => ParScreen(inTab: true) }),
+                  _TabPage(active: i == 0, build: () => HomeView()),
+                  _TabPage(active: i == 1, build: () => ReportHub()),
+                  _TabPage(active: i == 2, build: () => MoreView()),
                 ]),
               ),
             ),
-          ),
-          bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
-            const BannerBox(),
-            NineBox(nCard,
-              padding: const EdgeInsets.only(top: 6),
-              child: SafeArea(
-                top: false,
-                child: Row(children: [
-                  for (final k in kTabOrder)
-                    for (final (label, icon) in [kTabLabel[k]!])
-                    Expanded(
-                      child: InkWell(
-                        onTap: () => tab.value = k,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          child: Column(mainAxisSize: MainAxisSize.min, children: [
-                            Container(
-                              width: 52, height: 32,
-                              decoration: BoxDecoration(color: i == k ? kAccent : null, borderRadius: BorderRadius.circular(99)),
-                              child: Center(child: Opacity(opacity: i == k ? 1 : .55, child: Image.asset('assets/ui/$icon${i == k ? '' : '_off'}.webp', width: 28, height: 28))),
+            bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
+              const BannerBox(),
+              if (!fresh)
+                NineBox(nCard,
+                    padding: const EdgeInsets.only(top: 6),
+                    child: SafeArea(
+                      top: false,
+                      child: Row(children: [
+                        for (final k in kTabOrder)
+                          for (final (label, icon) in [kTabLabel[k]!])
+                            Expanded(
+                              child: InkWell(
+                                key: Key('nav-$k'),
+                                onTap: () => tab.value = k == 1 ? lastRep : k,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 6),
+                                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                    Container(
+                                      width: 56, height: 32,
+                                      decoration: BoxDecoration(color: i == k ? kAccent : null, borderRadius: BorderRadius.circular(99)),
+                                      child: Center(child: Opacity(opacity: i == k ? 1 : .55, child: Image.asset('assets/ui/$icon${i == k ? '' : '_off'}.webp', width: 28, height: 28))),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: TextStyle(fontSize: 13, fontWeight: i == k ? FontWeight.w700 : FontWeight.w500, color: i == k ? kFg : kMuted))),
+                                  ]),
+                                ),
+                              ),
                             ),
-                            const SizedBox(height: 2),
-                            FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: TextStyle(fontSize: 12, fontWeight: i == k ? FontWeight.w700 : FontWeight.w500, color: i == k ? kFg : kMuted))),
-                          ]),
-                        ),
-                      ),
-                    ),
-                ]),
-              )),
-          ]),
-        ),
+                      ]),
+                    )),
+            ]),
+          );
+        },
       );
+}
+
+/// 리포트 탭: 위에 아이 이름과 세 칸(기질·성격 | 성장 발달 | 육아 스타일), 아래에 그 칸의 화면.
+/// 예전에는 아래 메뉴 세 칸이던 것을 하나로 모았다(2026-12-03).
+class ReportHub extends StatelessWidget {
+  const ReportHub({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final v = tab.value, seg = (v == 4 || v == 5) ? v : 1;
+    Widget segBtn(int k, String t) {
+      final on = seg == k;
+      return Expanded(
+          child: GestureDetector(
+              key: Key('seg-$k'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => tab.value = k,
+              child: on
+                  ? NineBox(nChipOn, padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(t, maxLines: 1, style: disp(17, color: kOnAccent)))))
+                  : Padding(padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(t, maxLines: 1, style: disp(17, color: kMuted)))))));
+    }
+
+    return Column(children: [
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              tabTitle(tr('{0}의 리포트', [store.nm]), right: store.kids.length > 1 ? kidTag(tr('아이 바꾸기'), many: true, onTap: () => tab.value = 0) : null),
+              NineBox(nSoft, padding: const EdgeInsets.all(4), child: Row(children: [segBtn(1, tr('기질·성격')), segBtn(4, tr('성장 발달')), segBtn(5, tr('육아 스타일'))])),
+            ]),
+          ),
+        ),
+      ),
+      Expanded(
+          child: IndexedStack(index: [1, 4, 5].indexOf(seg), children: [
+        _TabPage(active: seg == 1, build: () => ReportView()),
+        _TabPage(active: seg == 4, build: () => DevScreen(inTab: true)),
+        _TabPage(active: seg == 5, build: () => ParScreen(inTab: true)),
+      ])),
+    ]);
+  }
 }
 
 /// 아래 메뉴 탭 한 칸. 한 번도 열지 않은 탭은 만들지 않고, 안 보이는 동안에는 전에 그린 것을 그대로 둔다.

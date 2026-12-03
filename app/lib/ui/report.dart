@@ -1,4 +1,5 @@
-// 정밀 리포트: 아이·양육자 고르기 + 결과 보고서 머리 + 4탭(기질 / 성격(자라는 힘) / 양육자 비교 / 달라진 점) + 아래 영역
+// 정밀 리포트(리포트 탭의 기질·성격): 유형 · 네 축 · 이렇게 말해 보세요 · 아래 줄(자라는 힘 / 양육자 비교 / 형제 / 달라진 점).
+// 2026-12-03 덜어내기: 위 탭 5칸 대신 줄, 돋보기·자세히 보기 대신 줄 누르기, 가끔 쓰는 것은 ⋯
 import '../i18n.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -22,8 +23,6 @@ class ReportView extends StatefulWidget {
 }
 
 class _ReportViewState extends State<ReportView> {
-  String rtab = 'temp';
-
   @override
   Widget build(BuildContext context) {
     final cur = store.cur;
@@ -31,7 +30,6 @@ class _ReportViewState extends State<ReportView> {
       final n = answered(cur.ans), nm = store.nm;
       final other = store.demo != null ? null : store.kid.recs.entries.where((e) => e.key != store.kid.who && fullDone(e.value.ans) && e.value.paid).firstOrNull;
       return Frame(
-        top: tabTitle(tr('기질·성격')),
         body: NineBox(nCard,
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
             child: Column(children: [
@@ -63,32 +61,26 @@ class _ReportViewState extends State<ReportView> {
       );
     }
     final r = score(cur.ans);
-    // 탭은 같은 폭으로 한 줄에 다 들어간다(360폭·긴 언어에서 넘치지 않게, 2026-11-28). 글자는 칸에 맞춰 줄어든다
-    // 2026-12-02 원더: 버튼처럼 보여 탭 같지 않다 → 한 줄 틀 안에서 고른 칸만 채운 탭 막대(세그먼트)로
-    Widget tabBtn(String id, String t) {
-      final on = rtab == id;
-      final label = Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(_twoLine(t), maxLines: 2, textAlign: TextAlign.center, style: disp(_twoLine(t) == t ? 17 : 15, color: on ? kOnAccent : kMuted).copyWith(height: 1.1))));
-      return Expanded(
-          child: GestureDetector(
-              key: Key('rtab-$id'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => setState(() => rtab = id),
-              child: on
-                  ? NineBox(nChipOn, padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: label)
-                  : Padding(padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2), child: label)));
+    // 2026-12-03 덜어내기: 위 탭 5칸(기질·자라는 힘·양육자 비교·달라진 점·형제)을 없애고, 기질 요약 아래 한 줄씩으로.
+    // 양육자 비교·달라진 점·형제는 볼 기록이 있을 때만 줄이 생긴다. 각 묶음은 같은 Drill 안에서 '이전'으로 돌아온다.
+    final kid = store.kid;
+    final cgN = kid.cgs.where((e) => fullDone(e.value.ans)).length;
+    final sib = store.kids.length > 1 && store.demo == null, chg = cur.prev != null;
+    Map<String, Widget> sub(String p, void Function(String) open, Map<String, Widget> Function(void Function(String)) f) {
+      final m = f((k) => open('$p:$k'));
+      return {for (final e in m.entries) '$p:${e.key}': e.value};
     }
+
     return Frame(
-      top: NineBox(nSoft,
-          padding: const EdgeInsets.all(4),
-          child: Row(children: [
-            tabBtn('temp', tr('기질')), tabBtn('grow', tr('자라는 힘')), tabBtn('cg', tr('양육자 비교')), tabBtn('chg', tr('달라진 점')),
-            // 아이가 둘 이상이면 형제 궁합
-            if (store.kids.length > 1 && store.demo == null) tabBtn('sib', tr('형제')),
-          ])),
-      // 탭·아이·양육자가 바뀌면 요약 화면부터
       body: Drill(
-          key: ValueKey('$rtab-${store.kid.id}-${store.kid.who}-${sibOther.value}'),
-          (open) => switch (rtab) { 'sib' => sibTab(context, open, hub), 'grow' => growTab(r, open), 'cg' => cgTab(open), 'chg' => changeTab(r, open), _ => tempTab(r, open) }),
+          key: ValueKey('rep-${kid.id}-${kid.who}-${sibOther.value}'),
+          (open) => {
+                ...tempTab(r, open, cgN: cgN, sib: sib, chg: chg),
+                ...sub('grow', open, (o) => growTab(r, o)),
+                ...sub('cg', open, cgTab),
+                if (chg) ...sub('chg', open, (o) => changeTab(r, o)),
+                if (sib) ...sub('sib', open, (o) => sibTab(context, o, hub)),
+              }),
     );
   }
 
@@ -106,53 +98,77 @@ class _ReportViewState extends State<ReportView> {
 
   // ---------- 기질 탭 ----------
   bool showWatch = false;
-  Map<String, Widget> tempTab(Result r, void Function(String) open) {
+  Map<String, Widget> tempTab(Result r, void Function(String) open, {int cgN = 0, bool sib = false, bool chg = false}) {
     final kid = store.kid, cur = store.cur;
+    // 첫 화면의 '이렇게 말해 보세요': 가장 뚜렷한 축의 한 문장
+    final top = r.ax.reduce((a, b) => b.d > a.d ? b : a);
+    final others = kid.cgs.where((e) => e.key != kid.who && fullDone(e.value.ans)).map((e) => cg(e.key)).toList();
     return {
-      // 요약: 유형과 네 축. 축마다 자세히 보기
+      // 요약: 유형 · 한 문장 · 네 축(줄을 누르면 상세) · 이렇게 말해 보세요 한 문장 · 아래 줄 링크. 가끔 쓰는 것은 ⋯
       'root': col([
-        Row(children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           // 홈·결과 공개와 같은 '글자 안기' 그림(2026-11-28)
-          hugImg(r.code, size: tight(context) ? 84 : 108),
+          hugImg(r.code, size: tight(context) ? 76 : 96),
           const SizedBox(width: 8),
           Expanded(
               child: col([
             eyebrow(tr('정밀검사 결과 · {0}', ['${cg(kid.who)} · ${cur.date}'])),
-            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: codeText(letters(r), size: 42)),
-            Text(C.nick[r.code]!, style: disp(23)),
+            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: codeText(letters(r), size: 40)),
+            Text(C.nick[r.code]!, style: disp(22)),
           ], gap: 0, x: CrossAxisAlignment.start)),
+          menuBtn(context, key: const Key('rep-menu'), [
+            ('rep-st', tr('강점 · 살펴볼 점'), () => open('st')),
+            ('rep-say', tr('{0}에게 잘 통하는 말', [store.nm]), () => open('say')),
+            if (store.demo == null) ('rep-test', tr('검사하기 (다른 양육자 · 다시 검사)'), () => testPicker(context)),
+            ('rep-info', tr('검사 정보와 읽는 법'), () => reportInfo(context)),
+          ]),
         ]),
         Text(tr('{0}{1} {2}', [store.nm, eun(store.nm), oneLine(r)]), style: small),
         for (var i = 0; i < r.ax.length; i++)
-          // 이름(막대와 같은 왼쪽 · 오른쪽 순서, 기운 쪽 진하게)과 막대를 한 묶음으로, 자세히 보기는 그 옆에(2026-11-29 한 화면에 담기)
-          Row(children: [
-            Expanded(
-                child: col([
-              Row(children: [
-                Flexible(
-                    child: Text.rich(
-                        TextSpan(children: [
-                          TextSpan(text: r.ax[i].a.lo, style: TextStyle(color: r.ax[i].sc < 50 ? kFg : kMuted)),
-                          const TextSpan(text: ' · ', style: TextStyle(color: kMuted)),
-                          TextSpan(text: r.ax[i].a.hi, style: TextStyle(color: r.ax[i].sc >= 50 ? kFg : kMuted)),
-                        ]),
-                        maxLines: 2,
-                        style: disp(17).copyWith(height: 1.1))),
-                avgBtn(r.ax[i].a.id, '${r.ax[i].a.hi} · ${r.ax[i].a.lo}', r.ax[i].sc, r.ax[i].a.c, lo: r.ax[i].a.lo, hi: r.ax[i].a.hi),
-              ]),
-              Track(r.ax[i].sc, r.ax[i].a.c, thin: tight(context), fill: true),
-            ], gap: 2)),
-            const SizedBox(width: 6),
-            MoreBtn(() => open('ax$i'), slim: true),
-          ]),
-        Row(children: [
-          Expanded(child: Btn(tr('잘 통하는 말'), () => open('say'), kind: BtnKind.ghost, dense: true)),
-          const SizedBox(width: 8),
-          Expanded(child: Btn(tr('강점 · 살펴볼 점'), () => open('st'), kind: BtnKind.ghost, dense: true)),
-        ]),
-        // 2026-12-02 원더: 공유는 홈 아이 카드, 검사 정보·읽는 법은 더보기로. 여기에는 양육자를 고르고 하는 '검사하기'만
-        if (store.demo == null) Btn(key: const Key('rep-test'), tr('검사하기'), () => testPicker(context), kind: BtnKind.ghost, dense: true),
-      ], gap: tight(context) ? 4 : 10),
+          GestureDetector(
+            key: Key('ax-$i'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => open('ax$i'),
+            child: Row(children: [
+              Expanded(
+                  child: col([
+                Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: r.ax[i].a.lo, style: TextStyle(color: r.ax[i].sc < 50 ? kFg : kMuted)),
+                      const TextSpan(text: ' · ', style: TextStyle(color: kMuted)),
+                      TextSpan(text: r.ax[i].a.hi, style: TextStyle(color: r.ax[i].sc >= 50 ? kFg : kMuted)),
+                    ]),
+                    maxLines: 1,
+                    style: disp(17).copyWith(height: 1.1)),
+                Track(r.ax[i].sc, r.ax[i].a.c, thin: tight(context), fill: true),
+              ], gap: 2)),
+              const SizedBox(width: 8),
+              Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
+            ]),
+          ),
+        // 이렇게 말해 보세요: 가장 뚜렷한 축의 한 문장. 누르면 그 축의 상세(상황별 말 4가지)
+        GestureDetector(
+          key: const Key('rep-say-box'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => open('ax${r.ax.indexOf(top)}'),
+          child: NineBox(nPink,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: col([
+                Row(children: [
+                  Image.asset('assets/ui/i_bulb.webp', width: 22, height: 22),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(tr('이렇게 말해 보세요'), style: disp(18))),
+                ]),
+                Text('“${me(C.poles[top.letter]!.say)}”', maxLines: 3, overflow: TextOverflow.ellipsis, style: disp(17, w: FontWeight.w400)),
+              ], gap: 4)),
+        ),
+        col([
+          navRow(tr('자라는 힘'), [for (final g in r.gr) if (g.sc != null) '${g.g.n} ${g.sc}'].join(' · '), () => open('grow:root'), key: const Key('rtab-grow')),
+          if (cgN >= 2) navRow(tr('양육자 비교'), others.join(listSep), () => open('cg:root'), key: const Key('rtab-cg')),
+          if (sib) navRow(tr('형제 궁합'), store.kids.where((k) => k.id != kid.id).map((k) => k.label(store.kids.indexOf(k))).join(listSep), () => open('sib:root'), key: const Key('rtab-sib')),
+          if (chg) navRow(tr('달라진 점'), tr('이전 검사와 비교'), () => open('chg:root'), key: const Key('rtab-chg')),
+        ], gap: 0),
+      ], gap: tight(context) ? 6 : 10),
       for (var i = 0; i < r.ax.length; i++) 'ax$i': axisPage(r.ax[i]),
       'say': col([
         h2(tr('{0}에게 잘 통하는 말', [store.nm])),
@@ -248,7 +264,7 @@ class _ReportViewState extends State<ReportView> {
   Widget axisPage(AxScore x) {
     final pl = C.poles[x.letter]!, bal = x.d < 8;
     return col([
-      Row(children: [Expanded(child: Text('${x.a.hi} · ${x.a.lo}', style: disp(23))), Flexible(child: Pill('${x.pole} ${x.clar}', x.a.c))]),
+      Row(children: [Expanded(child: Text('${x.a.hi} · ${x.a.lo}', style: disp(23))), avgBtn(x.a.id, '${x.a.hi} · ${x.a.lo}', x.sc, x.a.c, lo: x.a.lo, hi: x.a.hi), const SizedBox(width: 4), Flexible(child: Pill('${x.pole} ${x.clar}', x.a.c))]),
       axisBar(x.a, x.sc),
       Text(pl.sum, style: body),
       // 이렇게 말해 보세요: 크게 강조. 자세히 보기에서 상황 4가지
@@ -313,34 +329,34 @@ class _ReportViewState extends State<ReportView> {
         eyebrow(tr('성격 결과')),
         h2(tr('자라는 힘')),
         muted(tr('기질은 타고나지만 끈기, 스스로 힘, 함께 힘은 경험으로 자랍니다. 나이가 어릴수록 낮게 나오는 것이 자연스럽습니다.')),
+        // 2026-12-03 덜어내기: 돋보기·자세히 보기 대신 줄 전체를 누르면 상세(또래 평균은 상세 안에)
         for (var i = 0; i < r.gr.length; i++)
-          col([
-            Row(children: [
-              // 이름도 단계 글자도 줄이거나 자르지 않게 단계는 이름 아래 줄에(2026-11-29)
-              Expanded(
-                  child: col([
-                Row(children: [
-                  Flexible(child: Text(r.gr[i].g.n, style: disp(19).copyWith(height: 1.15))),
-                  if (r.gr[i].sc != null) avgBtn(r.gr[i].g.id, r.gr[i].g.n, r.gr[i].sc!, 'g'),
-                ]),
-                Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], style: smallMuted.copyWith(height: 1.2)),
-              ], gap: 0)),
-              MoreBtn(() => open('g$i')),
-            ]),
-            if (r.gr[i].sc != null)
+          GestureDetector(
+            key: Key('gr-$i'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => open('g$i'),
+            child: col([
               Row(children: [
-                Expanded(child: Track(r.gr[i].sc, 'g', fill: true)),
-                SizedBox(width: 40, child: Text('${r.gr[i].sc}', textAlign: TextAlign.right, style: disp(20))),
+                Expanded(child: Text(r.gr[i].g.n, style: disp(19).copyWith(height: 1.15))),
+                Text(r.gr[i].sc == null ? tr('정보 부족') : lvName[r.gr[i].lv!], style: smallMuted),
+                const SizedBox(width: 6),
+                Image.asset('assets/ui/i_tri.webp', width: 12, height: 12),
               ]),
-          ], gap: 4),
-        Row(children: [Expanded(child: Text(tr('지난번과 달라진 점'), style: disp(19))), MoreBtn(() => open('cmp'))]),
+              if (r.gr[i].sc != null)
+                Row(children: [
+                  Expanded(child: Track(r.gr[i].sc, 'g', fill: true)),
+                  SizedBox(width: 40, child: Text('${r.gr[i].sc}', textAlign: TextAlign.right, style: disp(20))),
+                ]),
+            ], gap: 4),
+          ),
+        if (store.cur.prev != null) navRow(tr('지난번과 달라진 점'), '', () => open('cmp'), key: const Key('gr-cmp')),
       ], gap: 14),
       for (var i = 0; i < r.gr.length; i++)
         'g$i': () {
           final x = r.gr[i];
           return col([
             eyebrow(tr('자라는 힘')),
-            Row(children: [Expanded(child: h2(x.g.n)), if (x.sc != null) Flexible(child: Pill(lvName[x.lv!], 'g'))]),
+            Row(children: [Expanded(child: h2(x.g.n)), if (x.sc != null) ...[avgBtn(x.g.id, x.g.n, x.sc!, 'g'), const SizedBox(width: 4), Flexible(child: Pill(lvName[x.lv!], 'g'))]]),
             muted(x.g.d),
             if (x.sc == null)
               Note(Text(tr("'잘 모르겠다'로 답한 문항이 많아 판단하지 않았습니다.")))
@@ -837,16 +853,6 @@ bool _jong(String n) {
   if (n.isEmpty) return false;
   final c = n.codeUnitAt(n.length - 1);
   return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0;
-}
-
-/// 탭 이름이 길면(영어·스페인어 등) 가운데 가까운 띄어쓰기에서 두 줄로 나눈다. 한 줄로 줄이면 글자가 너무 작아진다.
-String _twoLine(String t) {
-  if (isKo || t.length < 10 || !t.contains(' ')) return t;
-  var best = -1;
-  for (var i = 0; i < t.length; i++) {
-    if (t[i] == ' ' && (best < 0 || (i - t.length / 2).abs() < (best - t.length / 2).abs())) best = i;
-  }
-  return '${t.substring(0, best)}\n${t.substring(best + 1)}';
 }
 
 /// 검사 정보와 결과 읽는 법(2026-12-02 더보기 탭으로 옮김). 지금 아이·양육자의 결과가 있으면 그 응답 정보도.
