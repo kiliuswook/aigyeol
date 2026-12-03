@@ -15,6 +15,35 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // 가족 초대 이어 가기(deeplink.dart): 초대 페이지(go/)가 앱스토어로 보내기 전에 복사해 둔 초대 링크를 설치 뒤 처음 켤 때 한 번 읽는다.
+    // 복사된 것이 웹 주소일 때만 읽는다(주소가 아니면 붙여넣기 허용 창을 띄우지 않음).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "WWInviteClip") {
+      let clip = FlutterMethodChannel(name: "childmbti/clip", binaryMessenger: registrar.messenger())
+      clip.setMethodCallHandler { call, result in
+        guard call.method == "inviteUrl" else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        let pb = UIPasteboard.general
+        guard pb.hasStrings else {
+          result(nil)
+          return
+        }
+        if #available(iOS 15, *) {
+          pb.detectPatterns(for: [UIPasteboard.DetectionPattern.probableWebURL]) { r in
+            DispatchQueue.main.async {
+              if case .success(let found) = r, found.contains(UIPasteboard.DetectionPattern.probableWebURL) {
+                result(pb.string)
+              } else {
+                result(nil)
+              }
+            }
+          }
+        } else {
+          result(pb.string)
+        }
+      }
+    }
     // 앱 추적 허용(ATT) 창. 광고 SDK 를 켜기 전에 lib/ads.dart 가 부른다(애플 5.1.2).
     // 결과: 0 아직 안 정함, 1 제한됨, 2 거부, 3 허용
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "WWTracking") {

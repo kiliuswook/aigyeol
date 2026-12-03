@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8Z97K9QV65.kr.co.wonderwheel.childmbti"],
+        "components": [{ "/": "/go/*" }, { "/": "/go" }]
+      }
+    ]
+  }
+}

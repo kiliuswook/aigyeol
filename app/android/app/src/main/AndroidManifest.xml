@@ -36,6 +36,14 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="childmbti" android:host="open"/>
             </intent-filter>
+            <!-- 앱 링크(2026-12-03): https://childmbti.wonderwheel.co.kr/go/… 를 누르면 브라우저를 거치지 않고 앱이 바로 열린다.
+                 확인 파일은 저장소 루트 .well-known/assetlinks.json(플레이 앱 서명 키·업로드 키 SHA-256). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="childmbti.wonderwheel.co.kr" android:pathPrefix="/go"/>
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

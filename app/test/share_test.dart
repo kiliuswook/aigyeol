@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:childmbti/content.dart';
+import 'package:childmbti/deeplink.dart';
 import 'package:childmbti/fam.dart';
 import 'package:childmbti/scoring.dart';
 import 'package:childmbti/store.dart';
@@ -21,6 +22,15 @@ void main() {
     expect(Fam.find('엄마가 초대했어요\n초대 코드 KQ7MZ-P3XWA · 앱을 설치한 뒤'), 'KQ7MZP3XWA');
     expect(Fam.find('코드 없음 HELLO'), isNull);
     expect(Fam.show('KQ7MZP3XWA'), 'KQ7MZ-P3XWA');
+  });
+
+  test('아이폰 새 설치: 복사해 둔 초대 링크만 초대로 읽기', () {
+    expect(inviteFromClip('https://childmbti.wonderwheel.co.kr/go/#f=KQ7MZP3XWA')!.code, 'KQ7MZP3XWA');
+    expect(inviteFromClip('초대 https://childmbti.wonderwheel.co.kr/go/#f=KQ7MZP3XWA 입니다')!.kind, 'fam');
+    expect(inviteFromClip('https://childmbti.wonderwheel.co.kr/go/#t=ENFP'), isNull); // 결과 공유는 초대가 아님
+    expect(inviteFromClip('https://example.com/go/#f=KQ7MZP3XWA'), isNull);
+    expect(inviteFromClip('KQ7MZ-P3XWA'), isNull);
+    expect(inviteFromClip(null), isNull);
   });
 
   test('받은 링크 읽기: 앱 주소·설치 정보·연결 페이지', () {

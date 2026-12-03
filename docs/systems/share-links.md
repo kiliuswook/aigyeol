@@ -39,9 +39,18 @@
 - 양육자 초대 창에 초대 코드와 **코드 복사** 버튼(2026-11-22): 창을 열면 코드를 바로 받아 와 보여 주고, 버튼을 누르면 `ABCDE-FGH23` 꼴로 복사한다.
 - 인터넷이 없거나 Firebase 를 못 쓰면 예전 방식(아이 정보를 실은 `#i=` 링크 + 결과 링크 보내기)으로 대신한다.
 
-설치를 거쳐도 초대가 이어지는 방법:
-- 안드로이드: 플레이 설치 정보(Install Referrer, `MainActivity.kt` 의 `referrer`, 라이브러리 `com.android.installreferrer:installreferrer:2.2`). 설치 뒤 처음 켤 때 한 번 읽는다(`childmbti_ref_done`).
-- 아이폰: 앱스토어는 설치 정보를 넘겨주지 않는다. 초대 문구와 go/ 페이지에 초대 코드가 있고, 앱의 **더보기 › 초대 코드 입력** 또는 처음 화면 **가족에게 초대받았어요** 에 넣는다(초대 문구 전체를 붙여 넣어도 코드를 찾음).
+### 초대 링크로 자동 연동(2026-12-03 원더: "초대코드를 복사하지 않고 링크를 타고 앱을 실행하면 자동으로 연동")
+
+| 상황 | 방법 |
+|---|---|
+| 앱이 있음(안드로이드) | 앱 링크(App Links). `https://childmbti.wonderwheel.co.kr/go/…` 를 누르면 앱이 바로 열린다(AndroidManifest `autoVerify` intent-filter, pathPrefix `/go`). 확인 파일 `.well-known/assetlinks.json`: 플레이 앱 서명 키 SHA-256 `D5:DF:72:…:7E:A8` + 업로드 키 `D2:CA:3C:…:E1:F6`. 브라우저에서 열리면 go/ 페이지가 예전처럼 intent 로 앱을 연다. |
+| 앱이 있음(아이폰) | 유니버설 링크. `Runner.entitlements` 의 `applinks:childmbti.wonderwheel.co.kr`, 확인 파일 `.well-known/apple-app-site-association`(팀 ID 8Z97K9QV65, 경로 `/go/*`). App ID 에 Associated Domains 기능을 켰다(2026-12-03, ASC API). 브라우저에서 열리면 go/ 페이지의 '앱 열기'. |
+| 새 설치(안드로이드) | 플레이 설치 정보(Install Referrer, `MainActivity.kt` 의 `referrer`). 설치 뒤 처음 켤 때 한 번 읽는다(`childmbti_ref_done`). |
+| 새 설치(아이폰) | 앱스토어는 설치 정보를 넘겨주지 않는다. go/ 페이지의 '초대 코드 복사하고 앱스토어로' 버튼이 초대 링크(`https://childmbti.wonderwheel.co.kr/go/#f=코드`)를 복사한 뒤 앱스토어로 간다. 앱이 설치 뒤 처음 켜질 때 한 번(`childmbti_clip_done`), 기록이 하나도 없을 때만, 복사된 것이 웹 주소일 때만 읽는다(`AppDelegate.swift` 채널 `childmbti/clip`, `deeplink.dart` `_clip`·`inviteFromClip`). 이때 아이폰의 '붙여넣기 허용' 창이 한 번 뜬다. 안 되면 **더보기 › 초대 코드 입력** 또는 처음 화면 **가족에게 초대받았어요**. |
+
+- 링크가 카카오톡 안 브라우저로 열릴 때: 안드로이드는 go/ 페이지의 intent 로 앱이 열린다. 아이폰 카카오톡이 유니버설 링크를 바로 앱으로 넘기는지는 실기기 확인 전.
+- GitHub Pages 는 `.well-known` 을 그대로 내보낸다(`.nojekyll`). apple-app-site-association 은 확장자가 없어 application/octet-stream 으로 나간다.
+- 앱 쪽(앱 링크·유니버설 링크·클립보드 읽기)은 새 스토어 빌드부터. iOS 는 Associated Domains 를 켠 뒤 첫 빌드라 배포 프로파일이 새로 만들어져야 한다(Codemagic 자동 서명).
 
 ## 3. 결과 그림 공유
 

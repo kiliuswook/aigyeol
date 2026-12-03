@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.wonderwheel.childmbti",
+      "sha256_cert_fingerprints": [
+        "D5:DF:72:50:6F:18:B6:2C:E9:3D:9D:57:D2:89:43:FE:D6:79:CE:81:F9:DE:54:4F:0C:90:7B:B4:10:DE:7E:A8",
+        "D2:CA:3C:B3:63:69:91:17:1D:B3:80:64:E1:69:ED:0A:DF:25:38:77:BB:B4:A2:E1:61:09:63:60:44:78:E1:F6"
+      ]
+    }
+  }
+]
